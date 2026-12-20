@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { createServer } from 'node:http';
-import { handleApiRequest } from './router.ts';
+import { handleApiRequest } from './router.js';
 
 const PORT = Number(process.env.API_PORT || 3001);
 

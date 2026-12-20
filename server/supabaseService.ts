@@ -17,7 +17,7 @@ import type {
   ShareLinkRecord,
   StorageUsageSummary,
   UploadPreparationResponse,
-} from '../shared/types.ts';
+} from '../shared/types.js';
 import {
   bytesToGB,
   bytesToMB,
@@ -25,10 +25,10 @@ import {
   SHARE_DURATION_MS,
   slugifyOrgName,
   validateFileUploadInput,
-} from '../shared/validation.ts';
-import { generateShareToken, hashShareToken } from './crypto.ts';
-import { ApiError } from './errors.ts';
-import type { AuthContext, FileQueryOptions, VaultBackend } from './types.ts';
+} from '../shared/validation.js';
+import { generateShareToken, hashShareToken } from './crypto.js';
+import { ApiError } from './errors.js';
+import type { AuthContext, FileQueryOptions, VaultBackend } from './types.js';
 
 function getEnv(name: string, fallbackName?: string): string {
   const val = process.env[name] || (fallbackName ? process.env[fallbackName] : undefined);

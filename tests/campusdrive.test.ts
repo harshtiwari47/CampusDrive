@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { handleApiRequest } from '../server/router.ts';
-import { hashShareToken } from '../server/crypto.ts';
-import { validateFileUploadInput } from '../shared/validation.ts';
-import { InMemoryVaultBackend } from './inMemoryVaultBackend.ts';
+import { handleApiRequest } from '../server/router.js';
+import { hashShareToken } from '../server/crypto.js';
+import { validateFileUploadInput } from '../shared/validation.js';
+import { InMemoryVaultBackend } from './inMemoryVaultBackend.js';
 
 async function apiCall(
   backend: InMemoryVaultBackend,

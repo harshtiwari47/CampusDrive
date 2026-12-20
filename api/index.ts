@@ -1,4 +1,4 @@
-import { handleApiRequest } from '../server/router.ts';
+import { handleApiRequest } from '../server/router.js';
 
 export async function GET(request: Request): Promise<Response> {
   return handleApiRequest(request);

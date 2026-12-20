@@ -1,4 +1,4 @@
-import type { FileCategory, ShareDuration } from './types.ts';
+import type { FileCategory, ShareDuration } from './types.js';
 
 // Supabase Free Tier limits per single uploaded file object: 50 MB
 export const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024;

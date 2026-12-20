@@ -17,7 +17,7 @@ import type {
   ShareLinkRecord,
   StorageUsageSummary,
   UploadPreparationResponse,
-} from '../shared/types.ts';
+} from '../shared/types.js';
 import {
   bytesToGB,
   bytesToMB,
@@ -25,10 +25,10 @@ import {
   SHARE_DURATION_MS,
   slugifyOrgName,
   validateFileUploadInput,
-} from '../shared/validation.ts';
-import { generateShareToken, hashShareToken } from '../server/crypto.ts';
-import { ApiError } from '../server/errors.ts';
-import type { AuthContext, FileQueryOptions, VaultBackend } from '../server/types.ts';
+} from '../shared/validation.js';
+import { generateShareToken, hashShareToken } from '../server/crypto.js';
+import { ApiError } from '../server/errors.js';
+import type { AuthContext, FileQueryOptions, VaultBackend } from '../server/types.js';
 
 interface StoredShare extends ShareLinkRecord {
   token_hash: string;

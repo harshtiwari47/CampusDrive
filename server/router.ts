@@ -1,7 +1,7 @@
-import type { OrgRole, OrgStatus, OrgType, ShareDuration, SortField, SortOrder } from '../shared/types.ts';
-import { ApiError, handleRouteError, jsonResponse } from './errors.ts';
-import { SupabaseVaultBackend } from './supabaseService.ts';
-import type { AuthContext, VaultBackend } from './types.ts';
+import type { OrgRole, OrgStatus, OrgType, ShareDuration, SortField, SortOrder } from '../shared/types.js';
+import { ApiError, handleRouteError, jsonResponse } from './errors.js';
+import { SupabaseVaultBackend } from './supabaseService.js';
+import type { AuthContext, VaultBackend } from './types.js';
 
 const defaultBackend = new SupabaseVaultBackend();
 

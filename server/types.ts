@@ -17,7 +17,7 @@ import type {
   SortOrder,
   StorageUsageSummary,
   UploadPreparationResponse,
-} from '../shared/types.ts';
+} from '../shared/types.js';
 
 export interface AuthContext {
   userId: string;
