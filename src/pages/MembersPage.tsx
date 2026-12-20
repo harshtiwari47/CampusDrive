@@ -1,5 +1,5 @@
 import type { MemberRecord, OrgRole } from '@shared/types';
-import { Trash2, UserPlus } from 'lucide-react';
+import { Trash2, UserPlus, Users } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useParams } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
@@ -97,63 +97,89 @@ export function MembersPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <div className="border-b border-zinc-200 pb-4 dark:border-zinc-800">
-          <h1 className="ts-title text-2xl">Members</h1>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-            {members.length} members in this organization
-          </p>
+      <div className="space-y-6 animate-fade-in">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
+          <div>
+            <h1 className="ts-title text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Members
+            </h1>
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+              Manage access and upload/share permissions for {activeOrg?.name || 'this tenant'}.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600 tabular-nums dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+            <Users className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            {members.length} {members.length === 1 ? 'member' : 'members'}
+          </span>
         </div>
 
         {isAdmin && (
           <form
             onSubmit={handleAddMember}
-            className="grid gap-3 rounded-lg border border-zinc-200 p-4 sm:grid-cols-12 sm:items-end dark:border-zinc-800"
+            className="grid gap-4 rounded-xl border border-zinc-200 bg-white p-5 sm:grid-cols-12 sm:items-end dark:border-zinc-800 dark:bg-zinc-900"
           >
             <div className="sm:col-span-5">
-              <label className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              <label
+                htmlFor="invite-member-email"
+                className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              >
                 Registered user email
               </label>
               <input
+                id="invite-member-email"
                 type="email"
                 required
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 placeholder="member@abes.ac.in"
-                className="w-full rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs outline-none transition-colors focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-blue-500"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              <label
+                htmlFor="invite-member-role"
+                className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              >
                 Role
               </label>
               <select
+                id="invite-member-role"
                 value={inviteRole}
                 onChange={(e) => setInviteRole(e.target.value as OrgRole)}
-                className="w-full rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-xs outline-none dark:border-zinc-700 dark:bg-zinc-950"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-2 text-xs outline-none transition-colors focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950"
               >
                 <option value="member">Member</option>
                 <option value="org_admin">Org Admin</option>
               </select>
             </div>
 
-            <div className="flex items-center gap-4 pb-1.5 sm:col-span-3">
-              <label className="flex items-center gap-1.5 text-xs">
+            <div className="flex items-center gap-5 pb-2 sm:col-span-3">
+              <label
+                htmlFor="invite-can-upload"
+                className="flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              >
                 <input
+                  id="invite-can-upload"
                   type="checkbox"
                   checked={inviteRole === 'org_admin' || canUpload}
                   disabled={inviteRole === 'org_admin'}
                   onChange={(e) => setCanUpload(e.target.checked)}
+                  className="h-3.5 w-3.5 rounded accent-blue-600"
                 />
                 Upload
               </label>
-              <label className="flex items-center gap-1.5 text-xs">
+              <label
+                htmlFor="invite-can-share"
+                className="flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              >
                 <input
+                  id="invite-can-share"
                   type="checkbox"
                   checked={inviteRole === 'org_admin' || canShare}
                   disabled={inviteRole === 'org_admin'}
                   onChange={(e) => setCanShare(e.target.checked)}
+                  className="h-3.5 w-3.5 rounded accent-blue-600"
                 />
                 Share
               </label>
@@ -163,7 +189,7 @@ export function MembersPage() {
               <button
                 type="submit"
                 disabled={adding}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-50"
               >
                 <UserPlus className="h-3.5 w-3.5" />
                 <span>{adding ? 'Adding...' : 'Add member'}</span>
@@ -173,28 +199,31 @@ export function MembersPage() {
         )}
 
         {loading ? (
-          <div className="h-40 animate-pulse rounded bg-zinc-100 dark:bg-zinc-900" />
+          <div className="h-44 animate-pulse rounded-xl bg-zinc-200/70 dark:bg-zinc-900" />
         ) : error ? (
-          <div className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
+          <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
             {error}
           </div>
         ) : (
-          <div className="overflow-x-auto border-y border-zinc-200 dark:border-zinc-800">
+          <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
             <table className="tabular-nums w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+              <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
                 <tr>
-                  <th className="py-2.5 pr-4">Member</th>
-                  <th className="px-3 py-2.5">Role</th>
-                  <th className="px-3 py-2.5">Upload</th>
-                  <th className="px-3 py-2.5">Share</th>
-                  <th className="px-3 py-2.5">Joined</th>
-                  {isAdmin && <th className="py-2.5 pl-3 text-right">Remove</th>}
+                  <th className="py-3 pl-5 pr-4">Member</th>
+                  <th className="px-3 py-3">Role</th>
+                  <th className="px-3 py-3">Upload</th>
+                  <th className="px-3 py-3">Share</th>
+                  <th className="px-3 py-3">Joined</th>
+                  {isAdmin && <th className="py-3 pl-3 pr-5 text-right">Remove</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-900">
+              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
                 {members.map((m) => (
-                  <tr key={m.id}>
-                    <td className="py-3 pr-4">
+                  <tr
+                    key={m.id}
+                    className="transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-950/40"
+                  >
+                    <td className="py-3.5 pl-5 pr-4">
                       <div className="font-medium text-zinc-900 dark:text-zinc-100">
                         {m.profile.full_name || 'User'}
                       </div>
@@ -203,68 +232,92 @@ export function MembersPage() {
                         {m.profile.roll_number ? ` · ${m.profile.roll_number}` : ''}
                       </div>
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-3.5">
                       {isAdmin ? (
                         <select
+                          aria-label={`Role for ${m.profile.full_name || m.profile.email}`}
                           value={m.role}
                           onChange={(e) =>
                             void handleUpdateMember(m, { role: e.target.value as OrgRole })
                           }
-                          className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs dark:border-zinc-700 dark:bg-zinc-900"
+                          className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs outline-none focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950"
                         >
                           <option value="member">Member</option>
                           <option value="org_admin">Org Admin</option>
                         </select>
                       ) : (
-                        <span className="text-xs">
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                            m.role === 'org_admin'
+                              ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                              : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+                          }`}
+                        >
                           {m.role === 'org_admin' ? 'Org Admin' : 'Member'}
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-3 text-xs">
+                    <td className="px-3 py-3.5 text-xs">
                       {isAdmin ? (
                         <input
                           type="checkbox"
+                          aria-label={`Upload permission for ${m.profile.full_name || m.profile.email}`}
                           checked={m.role === 'org_admin' || m.can_upload}
                           disabled={m.role === 'org_admin'}
                           onChange={(e) =>
                             void handleUpdateMember(m, { canUpload: e.target.checked })
                           }
+                          className="h-3.5 w-3.5 rounded accent-blue-600"
                         />
-                      ) : m.can_upload ? (
-                        'Allowed'
                       ) : (
-                        'Disabled'
+                        <span
+                          className={
+                            m.can_upload
+                              ? 'font-medium text-emerald-600 dark:text-emerald-400'
+                              : 'text-zinc-400'
+                          }
+                        >
+                          {m.can_upload ? 'Allowed' : 'Disabled'}
+                        </span>
                       )}
                     </td>
-                    <td className="px-3 py-3 text-xs">
+                    <td className="px-3 py-3.5 text-xs">
                       {isAdmin ? (
                         <input
                           type="checkbox"
+                          aria-label={`Share permission for ${m.profile.full_name || m.profile.email}`}
                           checked={m.role === 'org_admin' || m.can_share}
                           disabled={m.role === 'org_admin'}
                           onChange={(e) =>
                             void handleUpdateMember(m, { canShare: e.target.checked })
                           }
+                          className="h-3.5 w-3.5 rounded accent-blue-600"
                         />
-                      ) : m.can_share ? (
-                        'Allowed'
                       ) : (
-                        'Disabled'
+                        <span
+                          className={
+                            m.can_share
+                              ? 'font-medium text-emerald-600 dark:text-emerald-400'
+                              : 'text-zinc-400'
+                          }
+                        >
+                          {m.can_share ? 'Allowed' : 'Disabled'}
+                        </span>
                       )}
                     </td>
-                    <td className="px-3 py-3 text-xs text-zinc-500 dark:text-zinc-400">
+                    <td className="px-3 py-3.5 text-xs text-zinc-500 dark:text-zinc-400">
                       {new Date(m.joined_at).toLocaleDateString()}
                     </td>
                     {isAdmin && (
-                      <td className="py-3 pl-3 text-right">
+                      <td className="py-3.5 pl-3 pr-5 text-right">
                         <button
                           type="button"
                           onClick={() => void handleRemove(m)}
-                          className="rounded p-1.5 text-zinc-400 hover:text-rose-600"
+                          aria-label={`Remove ${m.profile.full_name || m.profile.email}`}
+                          className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
                           title="Remove member"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4" />
                         </button>
                       </td>
                     )}

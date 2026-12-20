@@ -155,7 +155,7 @@ export function AuthPage() {
                 setMode('login');
                 setError(null);
               }}
-              className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-all ${
+              className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors ${
                 mode === 'login'
                   ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
                   : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400'
@@ -169,7 +169,7 @@ export function AuthPage() {
                 setMode('register');
                 setError(null);
               }}
-              className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-all ${
+              className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors ${
                 mode === 'register'
                   ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
                   : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400'
@@ -293,7 +293,7 @@ export function AuthPage() {
             <button
               type="submit"
               disabled={submitting || !configured}
-              className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-all hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-[background-color,transform] hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
                 ? mode === 'login'

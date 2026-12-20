@@ -118,7 +118,7 @@ export function OrganizationsPage() {
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                       <div
-                        className={`h-full rounded-full transition-all ${
+                        className={`h-full rounded-full transition-[width] ${
                           pct >= 90
                             ? 'bg-rose-600'
                             : pct >= 75

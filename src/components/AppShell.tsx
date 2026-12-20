@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-zinc-50/70 px-3 py-5 dark:bg-zinc-950">
+    <div className="flex h-full flex-col justify-between bg-white px-3 py-5 dark:bg-zinc-900">
       <div className="space-y-6">
         <div className="flex items-center justify-between px-2">
           <Link to="/orgs" className="flex items-center gap-2">
@@ -76,12 +76,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
             <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
               <div
-                className={`h-full transition-all ${
+                className={`h-full transition-[width] ${
                   usagePct >= 90
                     ? 'bg-rose-600'
                     : usagePct >= 75
                       ? 'bg-amber-500'
-                      : 'bg-zinc-900 dark:bg-zinc-100'
+                      : 'bg-blue-600 dark:bg-blue-500'
                 }`}
                 style={{ width: `${usagePct}%` }}
               />
@@ -103,10 +103,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                   to={item.to}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                    `flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
                       isActive
-                        ? 'bg-zinc-200/80 text-zinc-950 dark:bg-zinc-800 dark:text-zinc-50'
-                        : 'text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+                        ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100'
                     }`
                   }
                 >
@@ -123,10 +123,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             to="/orgs"
             onClick={() => setMobileOpen(false)}
             className={({ isActive }) =>
-              `flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+              `flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
                 isActive
-                  ? 'bg-zinc-200/80 text-zinc-950 dark:bg-zinc-800 dark:text-zinc-50'
-                  : 'text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+                  ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                  : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100'
               }`
             }
           >
@@ -186,7 +186,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="flex min-h-screen bg-zinc-50/70 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       <aside className="hidden w-56 shrink-0 border-r border-zinc-200 lg:block dark:border-zinc-800">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
