@@ -62,9 +62,9 @@ export function SharedLinksPage() {
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">Shared Links</h1>
+            <h1 className="ts-title text-xl">Shared links</h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Monitor active, expired, and revoked share links. Raw tokens are never stored in PostgreSQL—only SHA-256 token hashes.
+              Review active, expired, and revoked share links. Only SHA-256 token hashes are persisted.
             </p>
           </div>
           <div className="flex rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
@@ -75,7 +75,7 @@ export function SharedLinksPage() {
                 onClick={() => setFilter(tab)}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize ${
                   filter === tab
-                    ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                    ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
                     : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
                 }`}
               >
@@ -122,7 +122,7 @@ export function SharedLinksPage() {
                         {s.file ? (
                           <Link
                             to={`/orgs/${orgId}/files/${s.file.id}`}
-                            className="font-medium text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-400"
+                            className="font-medium text-slate-900 hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-400"
                           >
                             {s.file.name}
                           </Link>

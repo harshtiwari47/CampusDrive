@@ -171,7 +171,7 @@ export function FileDetailsPage() {
                     ? `/orgs/${orgId}/files/folder/${file.folder_id}`
                     : `/orgs/${orgId}/files`
                 }
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-indigo-600 dark:text-slate-400"
+                className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-blue-700 dark:text-slate-400"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Explorer</span>
@@ -183,12 +183,12 @@ export function FileDetailsPage() {
                       type="text"
                       value={draftName}
                       onChange={(e) => setDraftName(e.target.value)}
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-base font-semibold outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900"
+                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-base font-semibold outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900"
                     />
                     <button
                       type="button"
                       onClick={() => void handleSaveRename()}
-                      className="rounded-lg bg-indigo-600 p-1.5 text-white hover:bg-indigo-700"
+                      className="rounded-lg bg-blue-700 p-1.5 text-white hover:bg-blue-800"
                     >
                       <Check className="h-4 w-4" />
                     </button>
@@ -240,7 +240,7 @@ export function FileDetailsPage() {
               <button
                 type="button"
                 onClick={() => void handleDownload()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-medium text-white hover:bg-blue-800"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Download</span>
@@ -379,7 +379,7 @@ export function FileDetailsPage() {
                       onClick={() => setShareDuration(dur)}
                       className={`rounded-lg border px-3 py-2 text-xs font-medium ${
                         shareDuration === dur
-                          ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                          ? 'border-blue-700 bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
                           : 'border-slate-200 dark:border-slate-700'
                       }`}
                     >
@@ -398,7 +398,7 @@ export function FileDetailsPage() {
                   <button
                     type="button"
                     onClick={() => void handleShare()}
-                    className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+                    className="rounded-lg bg-blue-700 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-blue-800"
                   >
                     Generate
                   </button>
@@ -418,7 +418,7 @@ export function FileDetailsPage() {
                       void navigator.clipboard.writeText(shareUrl);
                       notify('Copied share link.', 'success');
                     }}
-                    className="inline-flex items-center gap-1 rounded bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white"
+                    className="inline-flex items-center gap-1 rounded bg-blue-700 px-2.5 py-1 text-xs font-medium text-white"
                   >
                     <Copy className="h-3 w-3" />
                     Copy

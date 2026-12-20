@@ -44,17 +44,17 @@ export function AnalyticsPage() {
       ) : (
         <div className="space-y-6">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">Storage Analytics</h1>
+            <h1 className="ts-title text-xl">Storage analytics</h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Detailed storage consumption across active files, historical immutable versions, and recent audit events.
+              Consumption reconciled across active head files, prior immutable versions, and recent audit events.
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="tabular-nums grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
                 <span>Total Consumed</span>
-                <HardDrive className="h-4 w-4 text-indigo-500" />
+                <HardDrive className="h-4 w-4 text-blue-600" />
               </div>
               <div className="mt-2 text-2xl font-semibold">
                 {data.usage.used_mb} MB
@@ -109,7 +109,7 @@ export function AnalyticsPage() {
                         <div className="flex items-center justify-between text-xs">
                           <Link
                             to={`/orgs/${orgId}/files/${file.id}`}
-                            className="truncate font-medium hover:text-indigo-600 dark:hover:text-indigo-400"
+                            className="truncate font-medium hover:text-blue-700 dark:hover:text-blue-400"
                           >
                             {file.name}
                           </Link>
@@ -119,7 +119,7 @@ export function AnalyticsPage() {
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                           <div
-                            className="h-full rounded-full bg-indigo-600"
+                            className="h-full rounded-full bg-blue-700"
                             style={{ width: `${Math.max(ratio, 2)}%` }}
                           />
                         </div>
@@ -133,7 +133,7 @@ export function AnalyticsPage() {
             {/* Audit Logs */}
             <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-2">
-                <Activity className="h-4 w-4 text-indigo-500" />
+                <Activity className="h-4 w-4 text-blue-600" />
                 <h2 className="text-sm font-semibold">Recent Audit Trail</h2>
               </div>
               {data.audit_logs.length === 0 ? (

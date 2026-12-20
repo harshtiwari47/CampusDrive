@@ -48,7 +48,7 @@ export function PublicSharePage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10 dark:bg-slate-950">
       <div className="mb-6 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-700 text-white">
           <Cloud className="h-4 w-4" />
         </div>
         <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
@@ -59,7 +59,7 @@ export function PublicSharePage() {
       <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         {loading ? (
           <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-500">
-            <div className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-700 border-t-transparent" />
             <span>Validating token...</span>
           </div>
         ) : error || !data ? (
@@ -71,7 +71,7 @@ export function PublicSharePage() {
             </p>
             <Link
               to="/auth"
-              className="mt-2 inline-block text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+              className="mt-2 inline-block text-xs font-medium text-blue-700 hover:underline dark:text-blue-400"
             >
               Sign in to CampusDrive
             </Link>
@@ -79,11 +79,11 @@ export function PublicSharePage() {
         ) : (
           <div className="space-y-5">
             <div className="flex items-start gap-3">
-              <div className="rounded-lg bg-indigo-50 p-2.5 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300">
+              <div className="rounded-lg bg-blue-50 p-2.5 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                 <FileText className="h-6 w-6" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                <div className="text-xs font-medium text-blue-700 dark:text-blue-400">
                   {data.organizationName}
                 </div>
                 <h1 className="truncate text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -109,7 +109,7 @@ export function PublicSharePage() {
               href={data.downloadUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-800"
             >
               <Download className="h-4 w-4" />
               <span>Download File</span>

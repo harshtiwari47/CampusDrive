@@ -124,16 +124,16 @@ export function VersionHistoryPage() {
           <div>
             <Link
               to={`/orgs/${orgId}/files/${fileId}`}
-              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-indigo-600 dark:text-slate-400"
+              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-blue-700 dark:text-slate-400"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to File Details</span>
             </Link>
-            <h1 className="mt-1 flex items-center gap-2 text-xl font-semibold tracking-tight">
-              <History className="h-5 w-5 text-indigo-600" />
-              <span>Version History{file ? `: ${file.name}` : ''}</span>
+            <h1 className="ts-title mt-1 flex items-center gap-2 text-xl">
+              <History className="h-5 w-5 text-blue-700 dark:text-blue-400" />
+              <span>Version history{file ? `: ${file.name}` : ''}</span>
             </h1>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="tabular-nums mt-1 text-xs text-slate-500 dark:text-slate-400">
               Every version is stored as an independent immutable cloud object. All versions ({formatBytes(totalVersionBytes)} total) count toward organization quota.
             </p>
           </div>
@@ -143,7 +143,7 @@ export function VersionHistoryPage() {
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-medium text-white hover:bg-blue-800"
               >
                 <UploadCloud className="h-4 w-4" />
                 <span>Upload New Version</span>
@@ -165,13 +165,13 @@ export function VersionHistoryPage() {
         </div>
 
         {uploadingPct !== null && (
-          <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3.5 dark:border-indigo-900/60 dark:bg-indigo-950/40">
+          <div className="rounded-xl border border-blue-200 bg-blue-50 p-3.5 dark:border-blue-900/60 dark:bg-blue-950/40">
             <div className="flex justify-between text-xs font-medium">
               <span>Uploading new version...</span>
               <span>{uploadingPct}%</span>
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-indigo-200 dark:bg-indigo-900">
-              <div className="h-full bg-indigo-600" style={{ width: `${uploadingPct}%` }} />
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-blue-200 dark:bg-blue-900">
+              <div className="h-full bg-blue-700" style={{ width: `${uploadingPct}%` }} />
             </div>
           </div>
         )}
@@ -211,7 +211,7 @@ export function VersionHistoryPage() {
                             </span>
                           )}
                           {ver.restored_from_version_id && (
-                            <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                            <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
                               Restored
                             </span>
                           )}
@@ -243,7 +243,7 @@ export function VersionHistoryPage() {
                             <button
                               type="button"
                               onClick={() => void handleRestore(ver)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100 dark:border-indigo-900/60 dark:bg-indigo-950/60 dark:text-indigo-300"
+                              className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800 hover:bg-blue-100 dark:border-blue-900/60 dark:bg-blue-950/60 dark:text-blue-300"
                             >
                               <RotateCcw className="h-3 w-3" />
                               Restore

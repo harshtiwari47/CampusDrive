@@ -15,5 +15,7 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Coverage
+# Coverage & local agent skills/scratch
 coverage/
+.taste-skill/
+.agents/

@@ -1,9 +1,9 @@
 import { AlertCircle, Cloud, Lock, Mail, Moon, Sun, User } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
+import { useFeedback } from '@/components/ToastAndConfirm';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { useFeedback } from '@/components/ToastAndConfirm';
 
 export function AuthPage() {
   const { session, configured, signIn, signUp } = useAuth();
@@ -33,10 +33,10 @@ export function AuthPage() {
     try {
       if (mode === 'login') {
         await signIn(email.trim(), password);
-        notify('Signed in to CampusDrive.', 'success');
+        notify('Signed in.', 'success');
       } else {
         if (!fullName.trim()) {
-          throw new Error('Full name is required for registration.');
+          throw new Error('Enter your full name to register.');
         }
         const res = await signUp({
           email: email.trim(),
@@ -46,7 +46,7 @@ export function AuthPage() {
         });
         if (res.needsEmailConfirmation) {
           setInfoMessage(
-            'Account created! Check your inbox to confirm your email address before signing in.'
+            'Account created. Confirm your email from your inbox before signing in.'
           );
           setMode('login');
         } else {
@@ -54,39 +54,46 @@ export function AuthPage() {
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Authentication failed.');
+      setError(err instanceof Error ? err.message : 'Sign-in failed. Check your email and password.');
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-slate-50 px-4 py-8 dark:bg-slate-950">
+    <div className="flex min-h-screen flex-col justify-between bg-stone-50 px-4 py-8 dark:bg-[#0b0d11]">
       <div className="mx-auto flex w-full max-w-md items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-700 text-white">
             <Cloud className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-              CampusDrive
-            </div>
+            <div className="ts-title text-base text-slate-900 dark:text-slate-100">CampusDrive</div>
             <div className="text-xs text-slate-500 dark:text-slate-400">
-              ABES Multi-Tenant Cloud File Vault
+              ABES Club & Department File Vault
             </div>
           </div>
         </div>
         <button
           type="button"
           onClick={toggleTheme}
-          className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="rounded-lg border border-stone-200 bg-white p-2 text-slate-600 hover:bg-stone-100 dark:border-slate-800 dark:bg-[#11141a] dark:text-slate-300 dark:hover:bg-slate-800"
           aria-label="Toggle theme"
         >
           {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
       </div>
 
-      <div className="mx-auto my-8 w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="mx-auto my-8 w-full max-w-md rounded-xl border border-stone-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#11141a]">
+        <div className="mb-5">
+          <h1 className="ts-title text-lg text-slate-900 dark:text-slate-100">
+            {mode === 'login' ? 'Sign in to your organization vault' : 'Create your CampusDrive account'}
+          </h1>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Access isolated files, version history, and expiring share links for your ABES club or department.
+          </p>
+        </div>
+
         {!configured && (
           <div className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-200">
             <div className="flex items-center gap-2 font-semibold">
@@ -96,13 +103,12 @@ export function AuthPage() {
             <p className="mt-1 leading-relaxed">
               Add <code className="font-mono">VITE_SUPABASE_URL</code> and{' '}
               <code className="font-mono">VITE_SUPABASE_ANON_KEY</code> to <code className="font-mono">.env</code>{' '}
-              (see <code className="font-mono">.env.example</code>) and apply the SQL migrations in{' '}
-              <code className="font-mono">supabase/migrations/</code>.
+              and run the migrations in <code className="font-mono">supabase/migrations/</code>.
             </p>
           </div>
         )}
 
-        <div className="mb-5 flex rounded-lg border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950">
+        <div className="mb-5 flex rounded-lg border border-stone-200 bg-stone-50 p-1 dark:border-slate-800 dark:bg-[#0b0d11]">
           <button
             type="button"
             onClick={() => {
@@ -160,7 +166,7 @@ export function AuthPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Harsh Tiwari"
-                    className="w-full rounded-lg border border-slate-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950"
+                    className="w-full rounded-lg border border-stone-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-[#0b0d11]"
                   />
                 </div>
               </div>
@@ -173,8 +179,8 @@ export function AuthPage() {
                   type="text"
                   value={rollNumber}
                   onChange={(e) => setRollNumber(e.target.value)}
-                  placeholder="2200320100047"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950"
+                  placeholder="e.g. 2200320100047"
+                  className="w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-[#0b0d11]"
                 />
               </div>
             </>
@@ -192,7 +198,7 @@ export function AuthPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="student@abes.ac.in"
-                className="w-full rounded-lg border border-slate-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950"
+                className="w-full rounded-lg border border-stone-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-[#0b0d11]"
               />
             </div>
           </div>
@@ -210,7 +216,7 @@ export function AuthPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 6 characters"
-                className="w-full rounded-lg border border-slate-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950"
+                className="w-full rounded-lg border border-stone-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-[#0b0d11]"
               />
             </div>
           </div>
@@ -218,7 +224,7 @@ export function AuthPage() {
           <button
             type="submit"
             disabled={submitting || !configured}
-            className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting
               ? mode === 'login'
@@ -232,7 +238,7 @@ export function AuthPage() {
       </div>
 
       <p className="mx-auto text-center text-xs text-slate-500 dark:text-slate-400">
-        Stateless multi-tenant cloud vault backed by Supabase Auth, PostgreSQL RLS, and Object Storage.
+        Tenant isolation enforced by PostgreSQL Row Level Security and private signed storage URLs.
       </p>
     </div>
   );

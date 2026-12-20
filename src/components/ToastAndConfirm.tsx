@@ -73,7 +73,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
             ) : t.variant === 'error' ? (
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
             ) : (
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" />
             )}
             <span className="flex-1 leading-snug">{t.message}</span>
             <button
@@ -111,7 +111,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
                 className={`rounded-lg px-3.5 py-2 text-sm font-medium text-white ${
                   pendingConfirm.options.destructive !== false
                     ? 'bg-rose-600 hover:bg-rose-700'
-                    : 'bg-indigo-600 hover:bg-indigo-700'
+                    : 'bg-blue-700 hover:bg-blue-800'
                 }`}
               >
                 {pendingConfirm.options.confirmLabel || 'Confirm'}
