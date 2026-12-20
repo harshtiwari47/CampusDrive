@@ -113,7 +113,7 @@ export function CircularQuotaGauge({
           r={radius}
           fill="none"
           strokeWidth={strokeWidth}
-          className="stroke-[#a4bbdb]/30 dark:stroke-[#a4bbdb]/18"
+          className="stroke-stone-900/8 dark:stroke-white/12"
         />
 
         {/* Inner hairline dial bezel */}

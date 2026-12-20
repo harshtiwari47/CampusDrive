@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="cd-dark-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1917" />
+      <stop offset="100%" stop-color="#0F0E0D" />
+    </linearGradient>
+    <radialGradient id="cd-dark-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(28 10) rotate(135) scale(28)">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cd-d-top" x1="10" y1="8" x2="30" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74" />
+      <stop offset="52%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="cd-d-mid" x1="10" y1="16" x2="30" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FED7AA" />
+      <stop offset="100%" stop-color="#FB923C" />
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#cd-dark-bg)" />
+  <rect width="40" height="40" rx="10" fill="url(#cd-dark-glow)" />
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" stroke="white" stroke-opacity="0.12" stroke-width="1.2" />
+  <path d="M10.5 24.4L20 29.8L29.5 24.4L20 19.2L10.5 24.4Z" fill="#FB923C" fill-opacity="0.24" stroke="#FDBA74" stroke-opacity="0.45" stroke-width="1.2" stroke-linejoin="round" />
+  <path d="M10.5 20L20 25.2L29.5 20L20 14.8L10.5 20Z" fill="url(#cd-d-mid)" fill-opacity="0.68" />
+  <path d="M10.5 15.6L20 20.8L29.5 15.6L20 10.4L10.5 15.6Z" fill="url(#cd-d-top)" />
+  <path d="M14.2 15.3L20 12.1L25.8 15.3" stroke="white" stroke-opacity="0.72" stroke-width="1.2" stroke-linecap="round" />
+</svg>

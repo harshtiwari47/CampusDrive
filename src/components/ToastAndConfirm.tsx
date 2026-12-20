@@ -61,14 +61,14 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
             key={t.id}
             className={`animate-toast-in pointer-events-auto flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-sm shadow-sm ${
               t.variant === 'success'
-                ? 'border-[#a4bbdb]/60 bg-white text-zinc-900 dark:border-[#a4bbdb]/30 dark:bg-zinc-900 dark:text-zinc-100'
+                ? 'border-orange-200 bg-white text-stone-900 dark:border-orange-900/60 dark:bg-stone-900 dark:text-stone-100'
                 : t.variant === 'error'
                   ? 'border-rose-200 bg-white text-zinc-900 dark:border-rose-900/60 dark:bg-zinc-900 dark:text-zinc-100'
                   : 'border-zinc-200 bg-white text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
             }`}
           >
             {t.variant === 'success' ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4d6f9a]" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" />
             ) : t.variant === 'error' ? (
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
             ) : (

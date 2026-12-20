@@ -94,7 +94,7 @@ export function PublicSharePage() {
 
             <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
               <div className="flex items-center gap-1.5 font-medium text-zinc-800 dark:text-zinc-200">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#5c7ea8]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-orange-600" />
                 <span>Time-limited Signed Download</span>
               </div>
               <p className="tabular-nums mt-1">

@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
   <defs>
-    <linearGradient id="cd-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#17191E" />
-      <stop offset="100%" stop-color="#221914" />
-    </linearGradient>
-    <linearGradient id="cd-orange" x1="10" y1="10" x2="30" y2="24" gradientUnits="userSpaceOnUse">
+    <linearGradient id="cd-top" x1="8" y1="6" x2="32" y2="21" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FDBA74" />
-      <stop offset="55%" stop-color="#F97316" />
+      <stop offset="52%" stop-color="#F97316" />
       <stop offset="100%" stop-color="#EA580C" />
     </linearGradient>
-    <linearGradient id="cd-steel" x1="10" y1="18" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#D2E0F2" />
-      <stop offset="100%" stop-color="#A4BBDB" />
+    <linearGradient id="cd-mid" x1="8" y1="15" x2="32" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FED7AA" />
+      <stop offset="100%" stop-color="#FB923C" />
     </linearGradient>
   </defs>
-  <rect width="40" height="40" rx="10" fill="url(#cd-bg)" />
-  <path d="M11 22.8L20 17.6L29 22.8L20 28L11 22.8Z" fill="url(#cd-steel)" fill-opacity="0.28" stroke="url(#cd-steel)" stroke-width="1.4" stroke-linejoin="round" />
-  <path d="M11 17.4L20 12.2L29 17.4L20 22.6L11 17.4Z" fill="url(#cd-orange)" />
-  <path d="M15.2 26.8L20 29.5L28.2 24.8" stroke="#A4BBDB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Bottom vault shadow plate (soft warm orange tint, fully transparent outer canvas) -->
+  <path d="M7.5 25.5L20 32.5L32.5 25.5L20 18.8L7.5 25.5Z" fill="#EA580C" fill-opacity="0.22" stroke="#EA580C" stroke-opacity="0.45" stroke-width="1.2" stroke-linejoin="round" />
+  <!-- Middle stacked vault layer -->
+  <path d="M7.5 20L20 26.8L32.5 20L20 13.4L7.5 20Z" fill="url(#cd-mid)" fill-opacity="0.72" />
+  <!-- Top primary orange prism vault -->
+  <path d="M7.5 14.5L20 21.2L32.5 14.5L20 7.6L7.5 14.5Z" fill="url(#cd-top)" />
+  <!-- Crisp top highlight edge -->
+  <path d="M12.2 14.2L20 10L27.8 14.2" stroke="white" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round" />
 </svg>

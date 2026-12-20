@@ -146,7 +146,7 @@ export function SharedLinksPage() {
                         <span
                           className={`rounded-md px-2 py-0.5 text-xs font-medium capitalize ${
                             s.status === 'active'
-                              ? 'bg-[#a4bbdb]/25 text-[#2d4666] dark:bg-[#a4bbdb]/15 dark:text-[#d6e3f5]'
+                              ? 'bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300'
                               : s.status === 'revoked'
                                 ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
                                 : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400'

@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { BrandLogo, BrandMark } from './BrandLogo';
 
 /**
- * Compact dual-arc SVG sync spinner harmonizing orange primary and #a4bbdb.
+ * Compact dual-tone orange SVG sync spinner.
  */
 export function CloudSyncSpinner({ size = 18 }: { size?: number }) {
   const uid = useId().replace(/:/g, '');
@@ -19,16 +19,16 @@ export function CloudSyncSpinner({ size = 18 }: { size?: number }) {
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#F97316" />
-          <stop offset="100%" stopColor="#A4BBDB" />
+          <stop offset="0%" stopColor="#FDBA74" />
+          <stop offset="100%" stopColor="#EA580C" />
         </linearGradient>
       </defs>
       <circle
         cx="12"
         cy="12"
         r="9"
-        stroke="#A4BBDB"
-        strokeOpacity="0.28"
+        stroke="currentColor"
+        strokeOpacity="0.14"
         strokeWidth="2.5"
       />
       <path
@@ -42,8 +42,8 @@ export function CloudSyncSpinner({ size = 18 }: { size?: number }) {
 }
 
 /**
- * Branded animated SVG splash / session loading screen used on first landing
- * and during async session verification.
+ * Branded animated SVG splash / session loading screen using pure white major
+ * and soft light orange minor radial gradient.
  */
 export function BrandSplashLoader({
   label = 'Preparing your workspace...',
@@ -56,15 +56,15 @@ export function BrandSplashLoader({
     <div
       role="status"
       aria-live="polite"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F6F8FB] transition-opacity duration-350 ease-out dark:bg-[#0E1014] ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white transition-opacity duration-350 ease-out dark:bg-[#11100F] ${
         exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
       style={{
         backgroundImage:
-          'radial-gradient(at 18% 20%, rgba(164, 187, 219, 0.36) 0px, transparent 50%), radial-gradient(at 82% 80%, rgba(254, 215, 170, 0.34) 0px, transparent 50%)',
+          'radial-gradient(circle at 82% 18%, rgba(254, 215, 170, 0.28) 0%, transparent 48%), radial-gradient(circle at 18% 84%, rgba(255, 237, 213, 0.26) 0%, transparent 46%)',
       }}
     >
-      {/* Orbiting SVG rings around custom BrandMark */}
+      {/* Orbiting SVG rings around transparent BrandMark */}
       <div className="relative flex h-36 w-36 items-center justify-center">
         <svg
           viewBox="0 0 160 160"
@@ -76,12 +76,12 @@ export function BrandSplashLoader({
             cx="80"
             cy="80"
             r="68"
-            stroke="#A4BBDB"
-            strokeOpacity="0.5"
+            stroke="#FDBA74"
+            strokeOpacity="0.55"
             strokeWidth="1.4"
             strokeDasharray="6 8"
           />
-          <circle cx="80" cy="12" r="4" fill="#A4BBDB" />
+          <circle cx="80" cy="12" r="4" fill="#FDBA74" />
         </svg>
 
         <svg
@@ -95,25 +95,24 @@ export function BrandSplashLoader({
             cy="80"
             r="50"
             stroke="#F97316"
-            strokeOpacity="0.38"
+            strokeOpacity="0.4"
             strokeWidth="1.4"
             strokeDasharray="10 10"
           />
           <circle cx="130" cy="80" r="3.5" fill="#F97316" />
         </svg>
 
-        <div className="animate-float-gentle relative rounded-2xl p-2 shadow-lg shadow-slate-900/10">
-          <BrandMark size={52} />
+        <div className="animate-float-gentle relative">
+          <BrandMark size={56} surface="transparent" />
         </div>
       </div>
 
-      {/* SVG Text Wordmark only (mark is rendered inside orbiting rings above) */}
-      <div className="mt-4 flex flex-col items-center gap-3">
+      {/* Centered SVG wordmark below orbiting mark */}
+      <div className="mt-3 flex flex-col items-center gap-3">
         <BrandLogo size="lg" variant="wordmark" />
 
-        {/* Shimmer progress bar */}
-        <div className="relative h-1 w-44 overflow-hidden rounded-full bg-[#A4BBDB]/25 dark:bg-white/10">
-          <div className="animate-shimmer-track absolute inset-y-0 w-24 rounded-full bg-gradient-to-r from-[#A4BBDB] via-[#FDBA74] to-[#F97316]" />
+        <div className="relative h-1 w-44 overflow-hidden rounded-full bg-orange-100 dark:bg-white/10">
+          <div className="animate-shimmer-track absolute inset-y-0 w-24 rounded-full bg-gradient-to-r from-orange-200 via-orange-400 to-orange-600" />
         </div>
 
         <p className="text-xs font-medium text-stone-500 dark:text-stone-400">{label}</p>
@@ -123,8 +122,7 @@ export function BrandSplashLoader({
 }
 
 /**
- * Custom decorative isometric multi-tenant SVG node constellation for
- * auth / landing backdrops.
+ * Custom decorative isometric multi-tenant SVG node constellation in white & orange.
  */
 export function VaultConstellationSvg({ className = '' }: { className?: string }) {
   return (
@@ -136,13 +134,12 @@ export function VaultConstellationSvg({ className = '' }: { className?: string }
     >
       <defs>
         <linearGradient id="vc-line" x1="40" y1="80" x2="330" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#A4BBDB" stopOpacity="0.7" />
-          <stop offset="50%" stopColor="#FDBA74" stopOpacity="0.75" />
-          <stop offset="100%" stopColor="#F97316" stopOpacity="0.7" />
+          <stop offset="0%" stopColor="#FED7AA" stopOpacity="0.8" />
+          <stop offset="50%" stopColor="#FB923C" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#EA580C" stopOpacity="0.8" />
         </linearGradient>
       </defs>
 
-      {/* Connector paths */}
       <path
         d="M52 106C104 42 152 132 198 76C236 30 282 94 322 52"
         stroke="url(#vc-line)"
@@ -150,11 +147,10 @@ export function VaultConstellationSvg({ className = '' }: { className?: string }
         strokeDasharray="4 6"
       />
 
-      {/* Isometric Mini Vault Nodes */}
       {[
-        { x: 52, y: 106, color: '#A4BBDB', label: 'CSE' },
+        { x: 52, y: 106, color: '#FDBA74', label: 'CSE' },
         { x: 198, y: 76, color: '#F97316', label: 'ACM' },
-        { x: 322, y: 52, color: '#A4BBDB', label: 'IOT' },
+        { x: 322, y: 52, color: '#FB923C', label: 'IOT' },
       ].map((node) => (
         <g key={node.label} transform={`translate(${node.x}, ${node.y})`}>
           <circle r="22" fill={node.color} fillOpacity="0.14" />
@@ -164,7 +160,7 @@ export function VaultConstellationSvg({ className = '' }: { className?: string }
             width="32"
             height="32"
             rx="10"
-            fill="#16191F"
+            fill="#1C1917"
             stroke={node.color}
             strokeOpacity="0.6"
             strokeWidth="1.2"

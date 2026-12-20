@@ -76,7 +76,7 @@ export function AuthPage() {
       <div className="animate-fade-in mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm lg:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900">
         {/* Left Architectural Showcase */}
         <div className="hidden flex-col justify-between border-r border-zinc-200 bg-zinc-900 p-8 text-zinc-100 lg:flex dark:border-zinc-800 dark:bg-zinc-950">
-          <BrandLogo variant="full" size="md" tone="light" subtitle="ABES Multi-Tenant Cloud Vault" />
+          <BrandLogo variant="full" size="md" tone="light" surface="dark" subtitle="ABES Multi-Tenant Cloud Vault" />
 
           <div className="space-y-6">
             <h2 className="ts-title text-2xl leading-snug text-white">
@@ -96,7 +96,7 @@ export function AuthPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="rounded-md bg-zinc-800 p-1.5 text-[#a4bbdb]">
+                <div className="rounded-md bg-zinc-800 p-1.5 text-orange-300">
                   <HardDrive className="h-4 w-4" />
                 </div>
                 <div>
@@ -207,7 +207,7 @@ export function AuthPage() {
           )}
 
           {infoMessage && (
-            <div className="mt-4 rounded-lg border border-[#a4bbdb]/60 bg-[#a4bbdb]/15 px-3 py-2 text-xs text-[#233852] dark:border-[#a4bbdb]/30 dark:bg-[#a4bbdb]/10 dark:text-[#d6e3f5]">
+            <div className="mt-4 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-xs text-orange-900 dark:border-orange-900/60 dark:bg-orange-950/50 dark:text-orange-200">
               {infoMessage}
             </div>
           )}

@@ -172,7 +172,7 @@ export function OrganizationsPage() {
                     {/* Top row: Type + Role */}
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-2 text-xs font-medium text-stone-600 dark:text-stone-300">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#a4bbdb]/22 text-[#2d4666] ring-1 ring-[#a4bbdb]/50 dark:bg-[#a4bbdb]/15 dark:text-[#d6e3f5] dark:ring-[#a4bbdb]/30">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-50 text-orange-700 ring-1 ring-orange-200/70 dark:bg-orange-950/50 dark:text-orange-300 dark:ring-orange-900/50">
                           {org.org_type === 'department' ? (
                             <Building2 className="h-3.5 w-3.5" />
                           ) : (
@@ -192,8 +192,8 @@ export function OrganizationsPage() {
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                             org.role === 'org_admin'
-                              ? 'bg-orange-100/80 text-orange-800 dark:bg-orange-950/70 dark:text-orange-300'
-                              : 'bg-[#a4bbdb]/22 text-[#2d4666] ring-1 ring-[#a4bbdb]/45 dark:bg-[#a4bbdb]/15 dark:text-[#d6e3f5] dark:ring-[#a4bbdb]/30'
+                              ? 'bg-orange-100/85 text-orange-800 dark:bg-orange-950/70 dark:text-orange-300'
+                              : 'bg-white/90 text-stone-700 ring-1 ring-stone-200/90 dark:bg-stone-800/80 dark:text-stone-300 dark:ring-stone-700'
                           }`}
                         >
                           {org.role === 'org_admin' ? 'Org Admin' : 'Member'}

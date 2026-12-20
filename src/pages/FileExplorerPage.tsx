@@ -47,7 +47,7 @@ function FileIcon({ mime, name }: { mime: string; name: string }) {
   const n = name.toLowerCase();
   if (m.startsWith('image/')) {
     return (
-      <div className="rounded-md bg-[#a4bbdb]/25 p-1.5 text-[#2d4666] dark:bg-[#a4bbdb]/15 dark:text-[#d6e3f5]">
+      <div className="rounded-md bg-stone-100 p-1.5 text-stone-700 dark:bg-stone-800 dark:text-stone-300">
         <FileImage className="h-4 w-4" />
       </div>
     );
