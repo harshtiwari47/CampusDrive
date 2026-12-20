@@ -93,8 +93,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     const compact = collapsed && !isMobile;
 
     return (
-      <div className="flex h-full flex-col justify-between bg-white px-3 py-4 dark:bg-stone-950">
-        <div className="space-y-4">
+      <div className="flex h-full max-h-dvh flex-col overflow-hidden bg-white px-3 py-3 dark:bg-stone-950">
+        {/* Pinned Top Section: Brand + Switcher */}
+        <div className="shrink-0 space-y-3 pb-3">
           {/* Brand + Desktop Collapse Toggle */}
           <div className={`flex items-center ${compact ? 'justify-center' : 'justify-between px-1.5'}`}>
             <Link
@@ -197,7 +198,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               )}
             </div>
           )}
+        </div>
 
+        {/* Scrollable Middle Navigation Region */}
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pr-0.5 pb-3">
           {/* Active Organization Quota Pill */}
           {!compact && activeOrg && (
             <Link
@@ -349,8 +353,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
         </div>
 
-        {/* User Profile Card + Theme / Logout Controls */}
-        <div className="space-y-2.5 border-t border-stone-200 pt-3 dark:border-stone-800">
+        {/* Pinned User Profile Card + Theme / Logout Controls */}
+        <div className="shrink-0 space-y-2 border-t border-stone-200 pt-3 dark:border-stone-800">
           {!compact ? (
             <div className="flex items-center gap-2.5 rounded-xl bg-stone-50 p-2 dark:bg-stone-900/80">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-xs font-bold text-white dark:bg-orange-600">
@@ -410,7 +414,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           collapsed ? 'w-[72px]' : 'w-64'
         }`}
       >
-        <div className="sticky top-0 h-screen">{renderSidebar(false)}</div>
+        <div className="sticky top-0 h-dvh overflow-hidden">{renderSidebar(false)}</div>
       </aside>
 
       {mobileOpen && (
@@ -419,7 +423,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             className="fixed inset-0 bg-stone-950/40 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-50 w-64 border-r border-stone-200 dark:border-stone-800">
+          <aside className="relative z-50 h-dvh w-64 overflow-hidden border-r border-stone-200 dark:border-stone-800">
             {renderSidebar(true)}
           </aside>
         </div>

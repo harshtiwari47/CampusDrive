@@ -228,10 +228,11 @@ export function DashboardPage() {
                     Vault activity
                   </div>
                   <div className="mt-2 text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">
-                    {usage.file_count} files
+                    {usage.file_count} {usage.file_count === 1 ? 'file' : 'files'}
                   </div>
                   <div className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
-                    {usage.member_count} members · {usage.version_count} objects
+                    {usage.member_count} {usage.member_count === 1 ? 'member' : 'members'} ·{' '}
+                    {usage.version_count} {usage.version_count === 1 ? 'version' : 'versions'}
                   </div>
                 </div>
               </div>

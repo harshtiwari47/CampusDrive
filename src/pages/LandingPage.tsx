@@ -2,7 +2,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock,
-  Cloud,
   Database,
   FileCheck2,
   FileText,
@@ -17,7 +16,6 @@ import {
   Menu,
   Moon,
   Search,
-  Server,
   ShieldCheck,
   Sun,
   UploadCloud,
@@ -67,16 +65,16 @@ export function LandingPage() {
                 Features
               </a>
               <a
-                href="#architecture"
+                href="#how-it-works"
                 className="rounded-full px-3.5 py-1.5 text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
-                Architecture
+                How it works
               </a>
               <a
-                href="#security"
+                href="#privacy"
                 className="rounded-full px-3.5 py-1.5 text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
-                Security
+                Privacy
               </a>
             </nav>
 
@@ -120,18 +118,18 @@ export function LandingPage() {
                   Features
                 </a>
                 <a
-                  href="#architecture"
+                  href="#how-it-works"
                   onClick={() => setMobileMenuOpen(false)}
                   className="rounded-lg px-3 py-2 font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
                 >
-                  Architecture
+                  How it works
                 </a>
                 <a
-                  href="#security"
+                  href="#privacy"
                   onClick={() => setMobileMenuOpen(false)}
                   className="rounded-lg px-3 py-2 font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
                 >
-                  Security
+                  Privacy
                 </a>
                 <Link
                   to={session ? '/orgs' : '/auth'}
@@ -168,7 +166,7 @@ export function LandingPage() {
                   ))}
                 </div>
                 <span className="truncate text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                  ABES Multi-Tenant Vault
+                  For ABES Clubs &amp; Departments
                 </span>
               </div>
 
@@ -192,7 +190,8 @@ export function LandingPage() {
               </h1>
 
               <p className="mt-5 max-w-xl break-words text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-                Organize department folders, enforce club storage quotas, preserve file versions, and share time-limited links from a stateless vault.
+                Keep event photos, notes, and department documents in one shared space — with
+                automatic backups of older versions and simple expiring links.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -218,10 +217,10 @@ export function LandingPage() {
                     <Clock className="h-4 w-4" />
                   </div>
                   <h2 className="ts-title mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    Save time
+                    Find files fast
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-                    Search, filter by media type, and sort club documents instantly.
+                    Search, filter by file type, and sort club folders in seconds.
                   </p>
                 </div>
 
@@ -230,10 +229,10 @@ export function LandingPage() {
                     <HardDrive className="h-4 w-4" />
                   </div>
                   <h2 className="ts-title mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    Enforce quotas
+                    Clear space limits
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-                    Atomic storage checks stop concurrent uploads at each MB/GB cap.
+                    Every club gets its own storage allowance so space stays fair.
                   </p>
                 </div>
 
@@ -242,10 +241,10 @@ export function LandingPage() {
                     <Lock className="h-4 w-4" />
                   </div>
                   <h2 className="ts-title mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    Tenant isolated
+                    Private to your team
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-                    Row-Level Security prevents any cross-organization metadata access.
+                    Only members of your club or department can view your files.
                   </p>
                 </div>
               </div>
@@ -343,10 +342,10 @@ export function LandingPage() {
 
                     <div className="flex flex-wrap gap-2 pt-0.5">
                       <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-medium text-zinc-100 backdrop-blur-sm">
-                        <FileCheck2 className="h-3 w-3 text-orange-300" /> 60s Signed URL
+                        <FileCheck2 className="h-3 w-3 text-orange-300" /> Auto-expiring link
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-medium text-zinc-100 backdrop-blur-sm">
-                        <Link2 className="h-3 w-3 text-sky-400" /> SHA-256 Token
+                        <Link2 className="h-3 w-3 text-orange-200" /> Revoke anytime
                       </span>
                     </div>
                   </div>
@@ -379,22 +378,21 @@ export function LandingPage() {
                 Built to invite action, not overwhelm.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                Every newly created club vault or subfolder opens with a clear, frosted upload
-                space—guiding coordinators with drag-and-drop uploads, size guardrails, and
-                automatic revision tracking from day one.
+                Every new club folder starts clean and ready for drag-and-drop uploads, so your
+                team always knows where to drop posters, reports, and class handouts.
               </p>
 
               <div className="mt-6 space-y-3">
                 {[
                   {
                     icon: History,
-                    title: 'Immutable version history',
-                    text: 'Every re-upload increments v1 → v2 without overwriting previous objects in Storage.',
+                    title: 'Keep older versions safe',
+                    text: 'Uploaded an updated sheet by mistake? View history and restore any earlier copy in one click.',
                   },
                   {
                     icon: Database,
-                    title: 'Real-time storage accounting',
-                    text: 'All versions count transparently toward your MB/GB organization allocation.',
+                    title: 'See your space at a glance',
+                    text: 'Track how much space your club uses and how much remains — including saved older versions.',
                   },
                 ].map((item) => {
                   const Icon = item.icon;
@@ -425,9 +423,9 @@ export function LandingPage() {
                 <EmptyStateBox
                   variant="vault"
                   compact
-                  title="This vault folder is ready for files"
-                  description="Drag and drop handouts, event assets, or lab reports directly here. Files are stored under tenant-isolated paths."
-                  badges={['Max 50 MB / file', 'Auto-versioned', 'Tenant isolated']}
+                  title="This folder is ready for your files"
+                  description="Drag and drop event posters, syllabus PDFs, or lab reports directly here. Only your club or department members can see them."
+                  badges={['Up to 50 MB per file', 'Old versions saved', 'Private to your club']}
                   primaryAction={{
                     label: session ? 'Open Explorer to Upload' : 'Sign in to Upload',
                     to: session ? '/orgs' : '/auth',
@@ -439,20 +437,19 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Architecture Pipeline Section */}
-      <section id="architecture" className="border-t border-zinc-200/80 py-16 dark:border-zinc-800">
+      {/* How It Works Section */}
+      <section id="how-it-works" className="border-t border-zinc-200/80 py-16 dark:border-zinc-800">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="text-xs font-semibold tracking-wider text-orange-600 uppercase dark:text-orange-400">
-                Stateless Cloud Architecture
+                How It Works
               </span>
               <h2 className="ts-title mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
-                Multi-tenant isolation from browser to object bucket.
+                Simple for every club, coordinator, and student.
               </h2>
               <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-                Zero server memory state. Every HTTP request carries a verified JWT through REST
-                endpoints into PostgreSQL RLS and private Supabase Storage.
+                No setup headaches. Get your team organized and sharing files in minutes.
               </p>
             </div>
             <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
@@ -460,33 +457,34 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: Globe, title: 'React Frontend', desc: 'SPA on Vercel with responsive UI' },
-              { icon: KeyRound, title: 'Supabase Auth', desc: 'JWT session & role claims' },
-              { icon: Server, title: 'REST API Layer', desc: 'Stateless validation & signed URLs' },
-              { icon: Database, title: 'PostgreSQL RLS', desc: 'Tenant-scoped metadata & quotas' },
-              { icon: HardDrive, title: 'Object Storage', desc: 'Private bucket isolated by org ID' },
+              { icon: KeyRound, title: 'Create your account', desc: 'Sign in with your college email to get started.' },
+              { icon: Globe, title: 'Open your club or dept', desc: 'Switch smoothly between every team you belong to.' },
+              { icon: UploadCloud, title: 'Upload & organize', desc: 'Create folders, star key files, and track versions.' },
+              { icon: Link2, title: 'Share with a timer', desc: 'Send a download link that expires automatically.' },
             ].map((node, i) => {
               const Icon = node.icon;
               return (
                 <div
                   key={node.title}
-                  className="relative flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+                  className="relative flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
                       <Icon className="h-4 w-4" />
                     </div>
-                    {i < 4 && (
+                    {i < 3 && (
                       <ArrowRight className="hidden h-3.5 w-3.5 text-zinc-300 lg:block dark:text-zinc-600" />
                     )}
                   </div>
-                  <div className="mt-3">
+                  <div className="mt-3.5">
                     <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                       {node.title}
                     </div>
-                    <div className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{node.desc}</div>
+                    <div className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                      {node.desc}
+                    </div>
                   </div>
                 </div>
               );
@@ -495,9 +493,9 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Security & Footer CTA */}
+      {/* Privacy & Peace of Mind */}
       <section
-        id="security"
+        id="privacy"
         className="border-t border-zinc-200/80 bg-white py-16 dark:border-zinc-800 dark:bg-zinc-900/40"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -505,23 +503,23 @@ export function LandingPage() {
             {[
               {
                 icon: ShieldCheck,
-                title: 'Zero Public Bucket URLs',
-                desc: 'All file downloads and previews mint short-lived 60-second signed URLs.',
+                title: 'Private by default',
+                desc: 'Files uploaded inside one club stay completely invisible to every other club.',
+              },
+              {
+                icon: Clock,
+                title: 'Links that expire',
+                desc: 'Choose 1 hour, 24 hours, 7 days, or 30 days — and cancel any link anytime.',
               },
               {
                 icon: Lock,
-                title: 'Hashed Share Tokens',
-                desc: 'Only SHA-256 hashes of 256-bit random tokens are persisted in the database.',
+                title: 'Control team access',
+                desc: 'Club admins decide who can upload new files, share links, or just download.',
               },
               {
                 icon: HardDrive,
-                title: 'Row-Level Quota Locks',
-                desc: 'Transactional RPCs lock the organization row so concurrent uploads stay under cap.',
-              },
-              {
-                icon: Cloud,
-                title: 'Zero-Cost Free Stack',
-                desc: 'Built strictly on Vercel, Supabase, and GitHub free tiers with zero paid add-ons.',
+                title: 'Never lose a file',
+                desc: 'Every update saves the previous version so you can restore it whenever needed.',
               },
             ].map((card) => {
               const Icon = card.icon;
