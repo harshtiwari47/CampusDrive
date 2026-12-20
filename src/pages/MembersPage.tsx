@@ -82,7 +82,7 @@ export function MembersPage() {
     if (!orgId) return;
     const ok = await confirm({
       title: `Remove ${member.profile.full_name || member.profile.email}?`,
-      description: 'They will immediately lose access to this organizationâ€™s files and metadata.',
+      description: 'They will immediately lose access to this organization’s files and metadata.',
       confirmLabel: 'Remove member',
     });
     if (!ok) return;
@@ -229,7 +229,7 @@ export function MembersPage() {
                       </div>
                       <div className="text-xs text-zinc-500 dark:text-zinc-400">
                         {m.profile.email}
-                        {m.profile.roll_number ? ` Â· ${m.profile.roll_number}` : ''}
+                        {m.profile.roll_number ? ` · ${m.profile.roll_number}` : ''}
                       </div>
                     </td>
                     <td className="px-3 py-3.5">

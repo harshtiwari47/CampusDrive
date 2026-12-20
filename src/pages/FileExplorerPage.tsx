@@ -531,8 +531,8 @@ export function FileExplorerPage() {
               )}
             </div>
             <span className="tabular-nums">
-              {currentFolders.length > 0 ? `${currentFolders.length} folders Â· ` : ''}
-              {files.length} {files.length === 1 ? 'file' : 'files'} Â· {formatBytes(filteredBytes)}
+              {currentFolders.length > 0 ? `${currentFolders.length} folders · ` : ''}
+              {files.length} {files.length === 1 ? 'file' : 'files'} · {formatBytes(filteredBytes)}
             </span>
           </div>
         </div>
@@ -664,7 +664,7 @@ export function FileExplorerPage() {
                       {file.name}
                     </Link>
                     <div className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                      {formatBytes(file.size_bytes)} Â· v{file.current_version_number}
+                      {formatBytes(file.size_bytes)} · v{file.current_version_number}
                     </div>
                   </div>
 
@@ -747,7 +747,7 @@ export function FileExplorerPage() {
                       </button>
                     </td>
                     <td className="px-3 py-3 text-xs text-zinc-400">Folder</td>
-                    <td className="px-3 py-3 text-xs text-zinc-400">â€”</td>
+                    <td className="px-3 py-3 text-xs text-zinc-400">—</td>
                     <td className="px-3 py-3 text-xs text-zinc-500 dark:text-zinc-400">
                       {new Date(folder.created_at).toLocaleDateString()}
                     </td>

@@ -90,7 +90,7 @@ export function PublicSharePage() {
                   {data.file.name}
                 </h1>
                 <div className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                  {formatBytes(data.file.size_bytes)} Â· v{data.file.current_version_number}
+                  {formatBytes(data.file.size_bytes)} · v{data.file.current_version_number}
                 </div>
               </div>
             </div>

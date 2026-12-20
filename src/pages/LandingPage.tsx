@@ -269,8 +269,8 @@ export function LandingPage() {
                   </div>
                   <div className="mt-2.5 space-y-1.5">
                     {[
-                      { name: 'OS_Unit3_Handout.pdf', meta: 'v2 Â· 2.4 MB', color: 'text-orange-600' },
-                      { name: 'Lab_Evaluation_Sheet.xlsx', meta: 'v4 Â· 640 KB', color: 'text-emerald-600' },
+                      { name: 'OS_Unit3_Handout.pdf', meta: 'v2 · 2.4 MB', color: 'text-orange-600' },
+                      { name: 'Lab_Evaluation_Sheet.xlsx', meta: 'v4 · 640 KB', color: 'text-emerald-600' },
                     ].map((row) => (
                       <div
                         key={row.name}
@@ -320,7 +320,7 @@ export function LandingPage() {
                           </span>
                           <div>
                             <div className="font-medium text-white">Ananya Verma</div>
-                            <div className="text-[10px] text-zinc-300">Org Admin Â· Upload &amp; Share</div>
+                            <div className="text-[10px] text-zinc-300">Org Admin · Upload &amp; Share</div>
                           </div>
                         </div>
                         <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200">
@@ -335,7 +335,7 @@ export function LandingPage() {
                           </span>
                           <div>
                             <div className="font-medium text-white">Rohan Gupta</div>
-                            <div className="text-[10px] text-zinc-300">Member Â· Read &amp; Download</div>
+                            <div className="text-[10px] text-zinc-300">Member · Read &amp; Download</div>
                           </div>
                         </div>
                         <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200">
@@ -383,7 +383,7 @@ export function LandingPage() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Every newly created club vault or subfolder opens with a clear, frosted upload
-                spaceâ€”guiding coordinators with drag-and-drop uploads, size guardrails, and
+                space—guiding coordinators with drag-and-drop uploads, size guardrails, and
                 automatic revision tracking from day one.
               </p>
 
@@ -392,7 +392,7 @@ export function LandingPage() {
                   {
                     icon: History,
                     title: 'Immutable version history',
-                    text: 'Every re-upload increments v1 â†’ v2 without overwriting previous objects in Storage.',
+                    text: 'Every re-upload increments v1 → v2 without overwriting previous objects in Storage.',
                   },
                   {
                     icon: Database,
@@ -548,7 +548,7 @@ export function LandingPage() {
                 <Cloud className="h-3.5 w-3.5" />
               </div>
               <span className="font-medium text-zinc-800 dark:text-zinc-200">CampusDrive</span>
-              <span>Â· ABES Clubs &amp; Departments Cloud Vault</span>
+              <span>· ABES Clubs &amp; Departments Cloud Vault</span>
             </div>
 
             <div className="flex items-center gap-4 text-xs font-medium">

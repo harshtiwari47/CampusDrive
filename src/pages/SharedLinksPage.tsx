@@ -65,7 +65,7 @@ export function SharedLinksPage() {
           <div>
             <h1 className="ts-title text-2xl">Shared links</h1>
             <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              SHA-256 hashed tokens Â· 60s signed download URLs Â· {filtered.length} shown
+              SHA-256 hashed tokens · 60s signed download URLs · {filtered.length} shown
             </p>
           </div>
           <div className="flex rounded-lg border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900">
@@ -140,7 +140,7 @@ export function SharedLinksPage() {
                         )}
                       </td>
                       <td className="px-4 py-3 font-mono text-xs text-zinc-500">
-                        {s.token_prefix}â€¢â€¢â€¢â€¢
+                        {s.token_prefix}••••
                       </td>
                       <td className="px-4 py-3">
                         <span

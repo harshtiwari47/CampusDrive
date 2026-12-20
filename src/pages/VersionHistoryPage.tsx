@@ -132,7 +132,7 @@ export function VersionHistoryPage() {
               <span>Version history{file ? `: ${file.name}` : ''}</span>
             </h1>
             <p className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              {versions.length} immutable objects Â· {formatBytes(totalVersionBytes)} counted toward quota
+              {versions.length} immutable objects · {formatBytes(totalVersionBytes)} counted toward quota
             </p>
           </div>
 

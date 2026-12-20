@@ -145,7 +145,7 @@ export function PlatformAdminPage() {
                   {stats.total_organizations}
                 </div>
                 <div className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                  {stats.active_organizations} active Â· {stats.suspended_organizations} suspended
+                  {stats.active_organizations} active · {stats.suspended_organizations} suspended
                 </div>
               </div>
 

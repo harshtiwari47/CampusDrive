@@ -300,7 +300,7 @@ export function FileDetailsPage() {
                   </div>
                   <p className="mt-3 text-sm font-medium">{file.name}</p>
                   <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                    {file.mime_type} Â· Signed download URL valid for 60 seconds
+                    {file.mime_type} · Signed download URL valid for 60 seconds
                   </p>
                 </div>
               )}
