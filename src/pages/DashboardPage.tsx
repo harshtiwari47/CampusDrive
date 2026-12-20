@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
 import { EmptyStateBox } from '@/components/EmptyStateBox';
+import { CircularQuotaGauge } from '@/components/VisualAssets';
 import { api } from '@/lib/api';
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -50,10 +51,11 @@ export function DashboardPage() {
     };
   }, [orgId]);
 
-  const activeSegments =
-    usage && usage.usage_percentage > 0
-      ? Math.max(1, Math.round((Math.min(100, usage.usage_percentage) / 100) * 6))
+  const rawPct =
+    usage && usage.storage_quota_bytes > 0
+      ? (usage.storage_used_bytes / usage.storage_quota_bytes) * 100
       : 0;
+  const barPct = usage && usage.storage_used_bytes > 0 ? Math.max(2, Math.min(100, rawPct)) : 0;
 
   return (
     <AppShell>
@@ -61,8 +63,8 @@ export function DashboardPage() {
         <div className="space-y-4">
           <div className="h-9 w-56 animate-pulse rounded-lg bg-stone-200 dark:bg-stone-800" />
           <div className="grid gap-5 lg:grid-cols-12">
-            <div className="h-80 animate-pulse rounded-3xl bg-stone-200 lg:col-span-5 dark:bg-stone-900" />
-            <div className="h-80 animate-pulse rounded-3xl bg-stone-200 lg:col-span-7 dark:bg-stone-900" />
+            <div className="h-80 animate-pulse rounded-2xl bg-stone-200 lg:col-span-5 dark:bg-stone-900" />
+            <div className="h-80 animate-pulse rounded-2xl bg-stone-200 lg:col-span-7 dark:bg-stone-900" />
           </div>
         </div>
       ) : error || !usage ? (
@@ -125,79 +127,81 @@ export function DashboardPage() {
             </div>
           )}
 
-          {/* Asymmetric Editorial Grid: Hero Dark Spotlight Card + Light Surface Ledger */}
+          {/* Asymmetric Grid: Animated Circular Quota Card + Storage Distribution */}
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Hero Dark Atmospheric Capacity Card (Eloqwnt-inspired) */}
-            <div
-              style={{
-                background:
-                  usage.usage_percentage >= 90
-                    ? 'radial-gradient(circle at 18% 10%, rgba(190, 18, 60, 0.55) 0%, rgba(136, 19, 55, 0.25) 40%, rgba(20, 18, 16, 1) 78%)'
-                    : 'radial-gradient(circle at 18% 10%, rgba(217, 83, 30, 0.58) 0%, rgba(124, 45, 18, 0.26) 40%, rgba(20, 18, 16, 1) 78%)',
-              }}
-              className="flex flex-col justify-between rounded-3xl border border-white/10 p-6 text-white shadow-sm lg:col-span-5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white">
+            {/* Solid Obsidian Quota Card with Crisp Border & Animated Circular Progress */}
+            <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-800 bg-[#161412] p-6 text-white shadow-sm lg:col-span-5">
+              {/* Subtle contained inner top-left copper glow (never leaks onto border) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -left-20 h-56 w-56 rounded-full bg-orange-600/20 blur-3xl"
+              />
+
+              <div className="relative flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-orange-400">
                     <HardDrive className="h-4 w-4" />
                   </div>
                   <span className="text-xs font-medium text-white/90">Storage Quota</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
-                    {usage.quota_gb} GB Ceiling
-                  </span>
-                  <Link
-                    to={`/orgs/${usage.organization_id}/analytics`}
-                    aria-label="Open analytics"
-                    className="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/85 transition-colors hover:border-white/40 hover:bg-white/15"
-                  >
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
+                <Link
+                  to={`/orgs/${usage.organization_id}/analytics`}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/85 transition-colors hover:bg-white/12"
+                >
+                  <span>Analytics</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              </div>
+
+              <div className="relative my-6 flex items-center gap-5">
+                <CircularQuotaGauge
+                  usedBytes={usage.storage_used_bytes}
+                  quotaBytes={usage.storage_quota_bytes}
+                  size={112}
+                  strokeWidth={8}
+                  darkSurface
+                />
+                <div className="tabular-nums min-w-0 space-y-1.5">
+                  <div className="text-2xl font-semibold tracking-tight text-white">
+                    {usage.used_mb} MB
+                  </div>
+                  <div className="text-xs text-stone-400">
+                    of {usage.quota_gb} GB ({usage.quota_mb} MB)
+                  </div>
+                  <div className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                    {usage.remaining_mb} MB remaining
+                  </div>
                 </div>
               </div>
 
-              <div className="my-7">
-                <div className="tabular-nums flex items-baseline gap-2">
-                  <span className="text-5xl font-semibold tracking-tight text-white">
-                    {usage.usage_percentage}%
-                  </span>
-                  <span className="text-sm text-white/65">allocated capacity used</span>
+              <div className="relative space-y-2.5 border-t border-white/10 pt-4">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/12">
+                  <div
+                    className={`h-full rounded-full transition-[width] duration-700 ease-out ${
+                      rawPct >= 90
+                        ? 'bg-rose-500'
+                        : rawPct >= 75
+                          ? 'bg-amber-400'
+                          : 'bg-orange-500'
+                    }`}
+                    style={{ width: `${barPct}%` }}
+                  />
                 </div>
-                <p className="tabular-nums mt-3 text-xs leading-relaxed text-white/70">
-                  {usage.used_mb} MB ({usage.used_gb} GB) stored across {usage.file_count} active{' '}
-                  {usage.file_count === 1 ? 'file' : 'files'} and {usage.version_count} immutable{' '}
-                  {usage.version_count === 1 ? 'object' : 'objects'}.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex flex-wrap gap-2">
-                  <span className="tabular-nums rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
-                    {usage.remaining_mb} MB free ({usage.remaining_gb} GB)
+                <div className="tabular-nums flex items-center justify-between text-[11px] text-stone-400">
+                  <span>
+                    {usage.file_count} active {usage.file_count === 1 ? 'file' : 'files'} ·{' '}
+                    {usage.version_count} objects
                   </span>
-                  <span className="tabular-nums rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
+                  <span>
                     {usage.member_count} {usage.member_count === 1 ? 'member' : 'members'}
                   </span>
-                </div>
-
-                <div className="grid grid-cols-6 gap-1.5" aria-label={`Quota ${usage.usage_percentage}%`}>
-                  {[0, 1, 2, 3, 4, 5].map((seg) => (
-                    <span
-                      key={seg}
-                      className={`h-1 rounded-full ${
-                        seg < activeSegments ? 'bg-white' : 'bg-white/20'
-                      }`}
-                    />
-                  ))}
                 </div>
               </div>
             </div>
 
             {/* Right Column: Compact Ledger Strip + Category Distribution */}
             <div className="flex flex-col gap-5 lg:col-span-7">
-              <div className="tabular-nums grid divide-y divide-stone-200 rounded-2xl border border-stone-200/90 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900">
+              <div className="tabular-nums grid divide-y divide-stone-200 rounded-2xl border border-stone-200/90 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-stone-800 dark:border-stone-800 dark:bg-[#161412]">
                 <div className="p-5">
                   <div className="text-xs font-medium text-stone-500 dark:text-stone-400">
                     Allocated ceiling
@@ -206,7 +210,7 @@ export function DashboardPage() {
                     {usage.quota_gb} GB
                   </div>
                   <div className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
-                    {usage.quota_mb} MB total quota
+                    {usage.quota_mb} MB hard limit
                   </div>
                 </div>
 
@@ -218,7 +222,7 @@ export function DashboardPage() {
                     {usage.used_mb} MB
                   </div>
                   <div className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
-                    Includes prior versions
+                    Includes all versions
                   </div>
                 </div>
 
@@ -235,8 +239,8 @@ export function DashboardPage() {
                 </div>
               </div>
 
-              {/* Category Composition Surface */}
-              <div className="flex flex-1 flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+              {/* Category Composition Chart */}
+              <div className="flex flex-1 flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 dark:border-stone-800 dark:bg-[#161412]">
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -255,7 +259,7 @@ export function DashboardPage() {
                   </div>
 
                   {usage.category_breakdown.length > 0 && usage.storage_used_bytes > 0 && (
-                    <div className="mt-4 flex h-2.5 w-full overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
+                    <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
                       {usage.category_breakdown.map((cat) => {
                         const width = Math.max(
                           3,
@@ -265,7 +269,7 @@ export function DashboardPage() {
                           <div
                             key={cat.category}
                             style={{ width: `${width}%` }}
-                            className={`h-full border-r border-white/60 last:border-r-0 dark:border-stone-900 ${
+                            className={`h-full border-r border-white/60 transition-[width] duration-700 ease-out last:border-r-0 dark:border-stone-900 ${
                               CATEGORY_COLORS[cat.category] || 'bg-stone-400'
                             }`}
                             title={`${cat.category}: ${formatBytes(cat.bytes)}`}
@@ -310,7 +314,7 @@ export function DashboardPage() {
           </div>
 
           {/* Recent Uploads */}
-          <div className="rounded-2xl border border-stone-200/90 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+          <div className="rounded-2xl border border-stone-200/90 bg-white p-5 dark:border-stone-800 dark:bg-[#161412]">
             <div className="flex items-center justify-between">
               <h2 className="ts-title text-sm font-semibold text-stone-900 dark:text-stone-100">
                 Recent uploads
