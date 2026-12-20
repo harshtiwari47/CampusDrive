@@ -16,6 +16,7 @@ import {
   Lock,
   Menu,
   Moon,
+  Search,
   Server,
   ShieldCheck,
   Sun,
@@ -262,8 +263,8 @@ export function LandingPage() {
                     <span className="font-medium text-zinc-700 dark:text-zinc-300">
                       CSE Dept / Semester Notes
                     </span>
-                    <span className="font-mono text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
-                      2 files · 3.04 MB
+                    <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[10px] font-medium text-zinc-600 shadow-2xs dark:bg-zinc-900 dark:text-zinc-300">
+                      <Search className="h-3 w-3" /> Quick find
                     </span>
                   </div>
                   <div className="mt-2.5 space-y-1.5">
