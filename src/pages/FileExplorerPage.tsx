@@ -418,14 +418,15 @@ export function FileExplorerPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 pb-2">
-              <div className="relative">
+              <div className="relative w-full sm:w-auto">
                 <Search className="pointer-events-none absolute top-2 left-2.5 h-3.5 w-3.5 text-zinc-400" />
                 <input
                   type="text"
+                  aria-label="Search files"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search..."
-                  className="w-40 rounded-md border border-zinc-200 bg-white py-1 pr-2.5 pl-8 text-xs outline-none focus:border-zinc-900 sm:w-52 dark:border-zinc-800 dark:bg-zinc-900 dark:focus:border-zinc-100"
+                  className="w-full rounded-md border border-zinc-200 bg-white py-1 pr-2.5 pl-8 text-xs outline-none focus:border-zinc-900 sm:w-52 dark:border-zinc-800 dark:bg-zinc-900 dark:focus:border-zinc-100"
                 />
               </div>
 

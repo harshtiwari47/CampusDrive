@@ -208,12 +208,16 @@ export function AuthPage() {
             {mode === 'register' && (
               <>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  <label
+                    htmlFor="auth-fullname"
+                    className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                  >
                     Full name
                   </label>
                   <div className="relative">
                     <User className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-400" />
                     <input
+                      id="auth-fullname"
                       type="text"
                       required
                       value={fullName}
@@ -225,10 +229,14 @@ export function AuthPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  <label
+                    htmlFor="auth-roll"
+                    className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                  >
                     Roll number (optional)
                   </label>
                   <input
+                    id="auth-roll"
                     type="text"
                     value={rollNumber}
                     onChange={(e) => setRollNumber(e.target.value)}
@@ -240,12 +248,16 @@ export function AuthPage() {
             )}
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              <label
+                htmlFor="auth-email"
+                className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              >
                 Email
               </label>
               <div className="relative">
                 <Mail className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-400" />
                 <input
+                  id="auth-email"
                   type="email"
                   required
                   value={email}
@@ -257,12 +269,16 @@ export function AuthPage() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              <label
+                htmlFor="auth-password"
+                className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              >
                 Password
               </label>
               <div className="relative">
                 <Lock className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-400" />
                 <input
+                  id="auth-password"
                   type="password"
                   required
                   minLength={6}
