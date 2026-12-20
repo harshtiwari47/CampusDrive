@@ -130,16 +130,13 @@ export function DashboardPage() {
                   {usage.status === 'active' ? 'Active' : 'Suspended'}
                 </span>
               </div>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                Real-time storage quota, object count, and recent tenant activity.
-              </p>
             </div>
             <Link
               to={`/orgs/${usage.organization_id}/files`}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700"
             >
               <FolderOpen className="h-4 w-4" />
-              <span>Open file explorer</span>
+              <span>Open files</span>
             </Link>
           </div>
 

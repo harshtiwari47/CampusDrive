@@ -25,7 +25,7 @@ export function OrganizationsPage() {
           <div>
             <h1 className="ts-title text-2xl">Organizations</h1>
             <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              Select a club or department workspace to manage files, members, and storage.
+              Choose a club or department.
             </p>
           </div>
           <div className="flex items-center gap-2">

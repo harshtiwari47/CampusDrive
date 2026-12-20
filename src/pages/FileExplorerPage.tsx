@@ -338,12 +338,12 @@ export function FileExplorerPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="ts-title text-2xl">Files</h1>
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              Max {MAX_FILE_SIZE_MB} MB per upload · All versions count toward quota
-            </p>
           </div>
           {canUpload && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                Max {MAX_FILE_SIZE_MB} MB per file
+              </span>
               <button
                 type="button"
                 onClick={() => setNewFolderOpen(true)}

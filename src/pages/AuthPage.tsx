@@ -75,7 +75,7 @@ export function AuthPage() {
 
           <div className="space-y-6">
             <h2 className="ts-title text-2xl leading-snug text-white">
-              Isolated cloud storage built for ABES clubs &amp; departments.
+              Shared file storage for ABES clubs and departments.
             </h2>
             <div className="space-y-4 text-xs text-zinc-300">
               <div className="flex items-start gap-3">
@@ -83,9 +83,9 @@ export function AuthPage() {
                   <ShieldCheck className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="font-medium text-white">Strict Tenant Isolation</div>
+                  <div className="font-medium text-white">Separate organization vaults</div>
                   <div className="mt-0.5 text-zinc-400">
-                    PostgreSQL Row Level Security and private storage paths keep every club&apos;s files separated.
+                    Members only see files, folders, and quotas for their own club or department.
                   </div>
                 </div>
               </div>
@@ -95,9 +95,9 @@ export function AuthPage() {
                   <HardDrive className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="font-medium text-white">Concurrency-Safe Quotas</div>
+                  <div className="font-medium text-white">Enforced storage quotas</div>
                   <div className="mt-0.5 text-zinc-400">
-                    Row-locked storage accounting ensures parallel uploads never exceed your allocated MB/GB limit.
+                    Uploads stop automatically once an organization reaches its MB or GB limit.
                   </div>
                 </div>
               </div>
@@ -107,18 +107,16 @@ export function AuthPage() {
                   <History className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="font-medium text-white">Immutable Versioning &amp; Share Links</div>
+                  <div className="font-medium text-white">Version history and expiring links</div>
                   <div className="mt-0.5 text-zinc-400">
-                    Restore any prior file version non-destructively and share via SHA-256 expiring links.
+                    Restore any previous file version or share time-limited download links.
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="text-[11px] text-zinc-500">
-            Powered by Supabase Auth, PostgreSQL RLS &amp; Private Object Storage
-          </div>
+          <div />
         </div>
 
         {/* Right Auth Form */}
@@ -142,12 +140,12 @@ export function AuthPage() {
           </div>
 
           <h1 className="ts-title text-xl text-zinc-900 dark:text-zinc-100">
-            {mode === 'login' ? 'Welcome back' : 'Create your account'}
+            {mode === 'login' ? 'Sign in to CampusDrive' : 'Create your account'}
           </h1>
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
             {mode === 'login'
-              ? 'Sign in to access your organization files and quotas.'
-              : 'Register with your ABES email to join a club or department vault.'}
+              ? 'Use your registered email and password.'
+              : 'Register with your email to join an organization.'}
           </p>
 
           <div className="mt-5 flex rounded-lg border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-800 dark:bg-zinc-950">
