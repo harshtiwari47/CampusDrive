@@ -124,7 +124,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               <BrandLogo
                 variant={compact ? 'mark' : 'full'}
                 size="sm"
-                subtitle={compact ? undefined : 'ABES Vault'}
               />
             </Link>
 
