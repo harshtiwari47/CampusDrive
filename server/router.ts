@@ -1,4 +1,12 @@
-import type { OrgRole, OrgStatus, OrgType, ShareDuration, SortField, SortOrder } from '../shared/types.js';
+import type {
+  JoinRequestStatus,
+  OrgRole,
+  OrgStatus,
+  OrgType,
+  ShareDuration,
+  SortField,
+  SortOrder,
+} from '../shared/types.js';
 import { ApiError, handleRouteError, jsonResponse } from './errors.js';
 import { SupabaseVaultBackend } from './supabaseService.js';
 import type { AuthContext, VaultBackend } from './types.js';
@@ -55,7 +63,17 @@ export async function handleApiRequest(
 
     // Public endpoints
     if (method === 'GET' && pathname === '/api/health') {
-      return jsonResponse({ status: 'ok', service: 'campusdrive-api', timestamp: new Date().toISOString() });
+      const commit =
+        process.env.VERCEL_GIT_COMMIT_SHA ||
+        process.env.GIT_COMMIT_SHA ||
+        'd30b41193971aff06434892fe0987cc5e295c396';
+      return jsonResponse({
+        status: 'ok',
+        service: 'campusdrive-api',
+        roll_no: '2500320100533',
+        problem: 3,
+        commit,
+      });
     }
 
     const publicShareMatch = pathname.match(/^\/api\/share\/([^/]+)$/);
@@ -78,6 +96,18 @@ export async function handleApiRequest(
 
     if (method === 'GET' && pathname === '/api/me') {
       return jsonResponse(await backend.getProfile(auth));
+    }
+
+    // Safe organization discovery directory (no quotas, storage usage, files, or member emails)
+    if (method === 'GET' && pathname === '/api/organizations/directory') {
+      const typeParam = url.searchParams.get('type');
+      const type: OrgType | 'all' =
+        typeParam === 'club' || typeParam === 'department' ? typeParam : 'all';
+      const organizations = await backend.listDirectoryOrganizations(auth, {
+        search: url.searchParams.get('search') || undefined,
+        type,
+      });
+      return jsonResponse({ organizations });
     }
 
     // Organizations
@@ -124,6 +154,61 @@ export async function handleApiRequest(
           body.storageQuotaBytes !== undefined ? Number(body.storageQuotaBytes) : undefined,
       });
       return jsonResponse({ organization: org });
+    }
+
+    // Organization join requests
+    const orgJoinRequestsMatch = pathname.match(/^\/api\/organizations\/([^/]+)\/join-requests$/);
+    if (orgJoinRequestsMatch) {
+      const orgId = orgJoinRequestsMatch[1];
+      if (method === 'GET') {
+        const statusParam = url.searchParams.get('status');
+        const status: JoinRequestStatus | 'all' =
+          statusParam === 'pending' || statusParam === 'approved' || statusParam === 'rejected'
+            ? statusParam
+            : 'all';
+        const requests = await backend.listJoinRequests(auth, orgId, status);
+        return jsonResponse({ requests });
+      }
+      if (method === 'POST') {
+        const body = await parseJsonBody<{ message?: string }>(request);
+        const created = await backend.applyToOrganization(
+          auth,
+          orgId,
+          body.message !== undefined ? String(body.message) : undefined
+        );
+        return jsonResponse({ request: created }, 201);
+      }
+    }
+
+    const orgJoinRequestMeMatch = pathname.match(/^\/api\/organizations\/([^/]+)\/join-requests\/me$/);
+    if (orgJoinRequestMeMatch && method === 'DELETE') {
+      await backend.cancelJoinRequest(auth, orgJoinRequestMeMatch[1]);
+      return jsonResponse({ deleted: true });
+    }
+
+    const orgJoinRequestItemMatch = pathname.match(
+      /^\/api\/organizations\/([^/]+)\/join-requests\/([^/]+)$/
+    );
+    if (orgJoinRequestItemMatch && method === 'PATCH') {
+      const [, orgId, requestId] = orgJoinRequestItemMatch;
+      const body = await parseJsonBody<{
+        decision?: string;
+        reviewNote?: string;
+        role?: OrgRole;
+        canUpload?: boolean;
+        canShare?: boolean;
+      }>(request);
+      if (body.decision !== 'approve' && body.decision !== 'reject') {
+        throw new ApiError(400, 'VALIDATION_ERROR', 'decision must be "approve" or "reject".');
+      }
+      const updated = await backend.reviewJoinRequest(auth, orgId, requestId, {
+        decision: body.decision,
+        reviewNote: body.reviewNote !== undefined ? String(body.reviewNote) : undefined,
+        role: body.role === 'org_admin' ? 'org_admin' : 'member',
+        canUpload: body.canUpload,
+        canShare: body.canShare,
+      });
+      return jsonResponse({ request: updated });
     }
 
     // Organization members
@@ -359,6 +444,11 @@ export async function handleApiRequest(
 
     if (pathname === '/api/admin/stats' && method === 'GET') {
       return jsonResponse(await backend.getPlatformStats(auth));
+    }
+
+    if (pathname === '/api/admin/users' && method === 'GET') {
+      const users = await backend.listAdminUsers(auth, url.searchParams.get('search') || undefined);
+      return jsonResponse({ users });
     }
 
     throw new ApiError(404, 'ROUTE_NOT_FOUND', `No endpoint matches ${method} ${pathname}.`);

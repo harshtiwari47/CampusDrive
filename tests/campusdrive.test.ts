@@ -416,4 +416,113 @@ describe('CampusDrive Core Multi-Tenant, Quota, Versioning, Share & Security Tes
     });
     expect(bigCheck.valid).toBe(false);
   });
+
+  it('13. Directory hides private quota data; students can apply, cancel, reapply, and org admins review', async () => {
+    const { backend, orgA } = setupFixture();
+
+    // Register a brand-new student with zero organization memberships
+    const now = new Date().toISOString();
+    backend.profiles.set('u-newbie', {
+      id: 'u-newbie',
+      email: 'newbie@abes.ac.in',
+      full_name: 'New Student',
+      roll_number: '2500320100999',
+      is_platform_admin: false,
+      created_at: now,
+      updated_at: now,
+    });
+    backend.tokens.set('tok-newbie', 'u-newbie');
+
+    // Directory exposes safe metadata only (no storage usage or quota leaks)
+    const dir = await apiCall(backend, 'GET', '/api/organizations/directory?search=Robotics', 'tok-newbie');
+    expect(dir.status).toBe(200);
+    expect(dir.data.organizations).toHaveLength(1);
+    expect(dir.data.organizations[0].name).toBe('ABES Robotics Club');
+    expect(dir.data.organizations[0].storage_used_bytes).toBeUndefined();
+    expect(dir.data.organizations[0].storage_quota_bytes).toBeUndefined();
+    expect(dir.data.organizations[0].membership_role).toBeNull();
+
+    // Apply to Org A
+    const applied = await apiCall(
+      backend,
+      'POST',
+      `/api/organizations/${orgA.id}/join-requests`,
+      'tok-newbie',
+      { message: 'Interested in robotics hardware.' }
+    );
+    expect(applied.status).toBe(201);
+    expect(applied.data.request.status).toBe('pending');
+
+    // Duplicate pending request rejected
+    const dup = await apiCall(
+      backend,
+      'POST',
+      `/api/organizations/${orgA.id}/join-requests`,
+      'tok-newbie',
+      { message: 'Again' }
+    );
+    expect(dup.status).toBe(409);
+
+    // Cancel and reapply
+    const cancelled = await apiCall(
+      backend,
+      'DELETE',
+      `/api/organizations/${orgA.id}/join-requests/me`,
+      'tok-newbie'
+    );
+    expect(cancelled.status).toBe(200);
+
+    const reapplied = await apiCall(
+      backend,
+      'POST',
+      `/api/organizations/${orgA.id}/join-requests`,
+      'tok-newbie',
+      { message: 'Second year CSE.' }
+    );
+    expect(reapplied.status).toBe(201);
+
+    // Regular member cannot list or review join requests
+    const memberList = await apiCall(
+      backend,
+      'GET',
+      `/api/organizations/${orgA.id}/join-requests`,
+      'tok-orgA-member'
+    );
+    expect(memberList.status).toBe(403);
+
+    // Org admin approves -> student immediately gains membership
+    const approve = await apiCall(
+      backend,
+      'PATCH',
+      `/api/organizations/${orgA.id}/join-requests/${reapplied.data.request.id}`,
+      'tok-orgA-admin',
+      { decision: 'approve', canUpload: true, canShare: false }
+    );
+    expect(approve.status).toBe(200);
+    expect(approve.data.request.status).toBe('approved');
+
+    const myOrgs = await apiCall(backend, 'GET', '/api/organizations', 'tok-newbie');
+    expect(myOrgs.status).toBe(200);
+    expect(myOrgs.data.organizations.map((o: { id: string }) => o.id)).toContain(orgA.id);
+
+    // Platform admin can inspect registered users; non-admins are blocked
+    const forbiddenUsers = await apiCall(backend, 'GET', '/api/admin/users', 'tok-orgA-admin');
+    expect(forbiddenUsers.status).toBe(403);
+
+    const adminUsers = await apiCall(backend, 'GET', '/api/admin/users?search=newbie', 'tok-platform');
+    expect(adminUsers.status).toBe(200);
+    expect(adminUsers.data.users).toHaveLength(1);
+    expect(adminUsers.data.users[0].memberships[0].organization_id).toBe(orgA.id);
+  });
+
+  it('14. Migration 007 enables RLS and isolates join_requests policies', () => {
+    const joinSql = readFileSync(
+      path.resolve(process.cwd(), 'supabase/migrations/007_join_requests.sql'),
+      'utf8'
+    );
+    expect(joinSql).toContain('create table if not exists public.join_requests');
+    expect(joinSql).toContain('alter table public.join_requests enable row level security');
+    expect(joinSql).toContain('public.is_org_admin(organization_id)');
+    expect(joinSql).toContain('public.is_platform_admin()');
+  });
 });

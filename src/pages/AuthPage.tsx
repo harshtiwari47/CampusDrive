@@ -1,7 +1,6 @@
-import { AlertCircle, ArrowLeft, HardDrive, History, Lock, Mail, Moon, ShieldCheck, Sun, User } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Lock, Mail, Moon, Sun, User } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
-import { VaultConstellationSvg } from '@/components/BrandAssets';
 import { BrandLogo } from '@/components/BrandLogo';
 import { useFeedback } from '@/components/ToastAndConfirm';
 import { useAuth } from '@/contexts/AuthContext';
@@ -26,6 +25,7 @@ export function AuthPage() {
       setMode('login');
     }
   }, [searchParams]);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
@@ -73,60 +73,47 @@ export function AuthPage() {
 
   return (
     <div className="bg-dot-grid flex min-h-screen flex-col justify-center bg-[#F5F4F0] px-4 py-10 dark:bg-[#0D0C0B]">
-      <div className="animate-fade-in mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:grid-cols-2 dark:border-stone-800 dark:bg-stone-900">
-        {/* Left Architectural Showcase */}
-        <div className="hidden flex-col justify-between border-r border-stone-200 bg-stone-900 p-8 text-stone-100 lg:flex dark:border-stone-800 dark:bg-stone-950">
-          <BrandLogo variant="full" size="md" tone="light" surface="dark" subtitle="ABES Multi-Tenant Cloud Vault" />
+      <div className="animate-fade-in mx-auto grid w-full max-w-4xl overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-sm lg:grid-cols-12 dark:border-stone-800 dark:bg-stone-900">
+        {/* Left Minimal Showcase Panel */}
+        <div
+          className="relative hidden flex-col justify-between overflow-hidden bg-[#141210] p-10 text-stone-100 lg:col-span-5 lg:flex"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 88% 14%, rgba(249, 115, 22, 0.22) 0%, rgba(20, 18, 16, 0) 52%), radial-gradient(circle at 12% 92%, rgba(234, 88, 12, 0.14) 0%, rgba(20, 18, 16, 0) 48%)',
+          }}
+        >
+          <Link to="/" className="inline-flex w-fit items-center">
+            <BrandLogo variant="full" size="md" tone="light" surface="dark" />
+          </Link>
 
-          <div className="space-y-6">
-            <h2 className="ts-title text-2xl leading-snug text-white">
-              Shared file storage for ABES clubs and departments.
+          <div className="my-12 space-y-6">
+            <h2 className="ts-title text-3xl leading-[1.15] tracking-tight text-white">
+              Simple file storage for every campus team.
             </h2>
-            <div className="space-y-4 text-xs text-stone-300">
-              <div className="flex items-start gap-3">
-                <div className="rounded-md bg-stone-800 p-1.5 text-orange-400">
-                  <ShieldCheck className="h-4 w-4" />
-                </div>
-                <div>
-                  <div className="font-medium text-white">Separate organization vaults</div>
-                  <div className="mt-0.5 text-stone-400">
-                    Members only see files, folders, and quotas for their own club or department.
-                  </div>
-                </div>
-              </div>
+            <p className="text-sm leading-relaxed text-stone-400">
+              Keep club folders, past versions, and timed links neatly organized in one private place.
+            </p>
 
-              <div className="flex items-start gap-3">
-                <div className="rounded-md bg-stone-800 p-1.5 text-orange-300">
-                  <HardDrive className="h-4 w-4" />
-                </div>
-                <div>
-                  <div className="font-medium text-white">Enforced storage quotas</div>
-                  <div className="mt-0.5 text-stone-400">
-                    Uploads stop automatically once an organization reaches its MB or GB limit.
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="rounded-md bg-stone-800 p-1.5 text-amber-400">
-                  <History className="h-4 w-4" />
-                </div>
-                <div>
-                  <div className="font-medium text-white">Version history and expiring links</div>
-                  <div className="mt-0.5 text-stone-400">
-                    Restore any previous file version or share time-limited download links.
-                  </div>
-                </div>
-              </div>
-            </div>
+            <ul className="space-y-3 pt-2 text-sm text-stone-300">
+              {[
+                'Private to each club or department',
+                'Older file versions kept safe',
+                'Links that expire automatically',
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <VaultConstellationSvg className="w-full opacity-90" />
+          <p className="text-xs text-stone-500">ABES Engineering College</p>
         </div>
 
         {/* Right Auth Form */}
-        <div className="p-6 sm:p-8">
-          <div className="mb-6 flex items-center justify-between">
+        <div className="p-7 sm:p-10 lg:col-span-7">
+          <div className="mb-8 flex items-center justify-between">
             <div className="lg:hidden">
               <BrandLogo variant="full" size="sm" />
             </div>
@@ -140,33 +127,35 @@ export function AuthPage() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="rounded-lg border border-stone-200 p-2 text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-800 dark:text-stone-300 dark:hover:bg-stone-800"
+              className="rounded-xl border border-stone-200 p-2 text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-800 dark:text-stone-300 dark:hover:bg-stone-800"
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
 
-          <h1 className="ts-title text-xl text-stone-900 dark:text-stone-100">
-            {mode === 'login' ? 'Sign in to CampusDrive' : 'Create your account'}
-          </h1>
-          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
-            {mode === 'login'
-              ? 'Use your registered email and password.'
-              : 'Register with your email to join an organization.'}
-          </p>
+          <div>
+            <h1 className="ts-title text-2xl tracking-tight text-stone-900 dark:text-stone-50">
+              {mode === 'login' ? 'Welcome back' : 'Create your account'}
+            </h1>
+            <p className="mt-1.5 text-sm text-stone-500 dark:text-stone-400">
+              {mode === 'login'
+                ? 'Sign in with your registered email.'
+                : 'Use your email to join a club or department.'}
+            </p>
+          </div>
 
-          <div className="mt-5 flex rounded-lg border border-stone-200 bg-stone-50 p-1 dark:border-stone-800 dark:bg-stone-950">
+          <div className="mt-6 flex rounded-xl border border-stone-200 bg-stone-50 p-1 dark:border-stone-800 dark:bg-stone-950">
             <button
               type="button"
               onClick={() => {
                 setMode('login');
                 setError(null);
               }}
-              className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors ${
+              className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors ${
                 mode === 'login'
                   ? 'bg-white text-stone-900 shadow-xs dark:bg-stone-800 dark:text-stone-100'
-                  : 'text-stone-500 hover:text-stone-800 dark:text-stone-400'
+                  : 'text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200'
               }`}
             >
               Sign in
@@ -177,10 +166,10 @@ export function AuthPage() {
                 setMode('register');
                 setError(null);
               }}
-              className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors ${
+              className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors ${
                 mode === 'register'
                   ? 'bg-white text-stone-900 shadow-xs dark:bg-stone-800 dark:text-stone-100'
-                  : 'text-stone-500 hover:text-stone-800 dark:text-stone-400'
+                  : 'text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200'
               }`}
             >
               Create account
@@ -188,7 +177,7 @@ export function AuthPage() {
           </div>
 
           {!configured && (
-            <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+            <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
               <div className="flex items-center gap-2 font-medium">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>Supabase environment not configured</span>
@@ -201,20 +190,20 @@ export function AuthPage() {
           )}
 
           {error && (
-            <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200">
+            <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200">
               {error}
             </div>
           )}
 
           {infoMessage && (
-            <div className="mt-4 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-xs text-orange-900 dark:border-orange-900/60 dark:bg-orange-950/50 dark:text-orange-200">
+            <div className="mt-5 rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-xs text-orange-900 dark:border-orange-900/60 dark:bg-orange-950/50 dark:text-orange-200">
               {infoMessage}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             {mode === 'register' && (
-              <>
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="auth-fullname"
@@ -223,15 +212,15 @@ export function AuthPage() {
                     Full name
                   </label>
                   <div className="relative">
-                    <User className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-stone-400" />
+                    <User className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-stone-400" />
                     <input
                       id="auth-fullname"
                       type="text"
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Harsh Tiwari"
-                      className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
+                      placeholder="Your full name"
+                      className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950 dark:focus:border-orange-500"
                     />
                   </div>
                 </div>
@@ -248,11 +237,11 @@ export function AuthPage() {
                     type="text"
                     value={rollNumber}
                     onChange={(e) => setRollNumber(e.target.value)}
-                    placeholder="e.g. 2200320100047"
-                    className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
+                    placeholder="e.g. 2500320100001"
+                    className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950 dark:focus:border-orange-500"
                   />
                 </div>
-              </>
+              </div>
             )}
 
             <div>
@@ -263,15 +252,15 @@ export function AuthPage() {
                 Email
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-stone-400" />
+                <Mail className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-stone-400" />
                 <input
                   id="auth-email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="student@abes.ac.in"
-                  className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
+                  placeholder="you@abes.ac.in"
+                  className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950 dark:focus:border-orange-500"
                 />
               </div>
             </div>
@@ -284,7 +273,7 @@ export function AuthPage() {
                 Password
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-stone-400" />
+                <Lock className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-stone-400" />
                 <input
                   id="auth-password"
                   type="password"
@@ -293,7 +282,7 @@ export function AuthPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
+                  className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950 dark:focus:border-orange-500"
                 />
               </div>
             </div>
@@ -301,7 +290,7 @@ export function AuthPage() {
             <button
               type="submit"
               disabled={submitting || !configured}
-              className="w-full rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-medium text-white transition-[background-color,transform] hover:bg-orange-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-2 w-full rounded-xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-orange-600 dark:hover:bg-orange-500"
             >
               {submitting
                 ? mode === 'login'

@@ -1,10 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import type {
+  AdminUserRecord,
   AnalyticsResponse,
   AuditLog,
+  DirectoryOrganization,
   FileItem,
   FileVersion,
   Folder,
+  JoinRequestRecord,
+  JoinRequestStatus,
   MemberRecord,
   Organization,
   OrganizationMembership,
@@ -44,6 +48,7 @@ export class InMemoryVaultBackend implements VaultBackend {
   tokens = new Map<string, string>(); // bearerToken -> userId
   organizations = new Map<string, Organization>();
   members = new Map<string, MemberRecord & { can_upload: boolean; can_share: boolean }>();
+  joinRequests = new Map<string, JoinRequestRecord>();
   folders = new Map<string, Folder>();
   files = new Map<string, FileItem>();
   versions = new Map<string, FileVersion>();
@@ -848,5 +853,223 @@ export class InMemoryVaultBackend implements VaultBackend {
       organizations: orgs,
       recent_audit_logs: this.auditLogs,
     };
+  }
+
+  async listDirectoryOrganizations(
+    auth: AuthContext,
+    opts?: { search?: string; type?: OrgType | 'all' }
+  ): Promise<DirectoryOrganization[]> {
+    const q = (opts?.search || '').trim().toLowerCase();
+    const out: DirectoryOrganization[] = [];
+    for (const org of this.organizations.values()) {
+      if (opts?.type && opts.type !== 'all' && org.org_type !== opts.type) continue;
+      if (
+        q &&
+        !org.name.toLowerCase().includes(q) &&
+        !org.slug.toLowerCase().includes(q) &&
+        !org.description.toLowerCase().includes(q)
+      ) {
+        continue;
+      }
+      const memberList = Array.from(this.members.values()).filter(
+        (m) => m.organization_id === org.id
+      );
+      const mine = memberList.find((m) => m.user_id === auth.userId);
+      const req = Array.from(this.joinRequests.values()).find(
+        (r) => r.organization_id === org.id && r.user_id === auth.userId
+      );
+      out.push({
+        id: org.id,
+        name: org.name,
+        slug: org.slug,
+        org_type: org.org_type,
+        description: org.description,
+        status: org.status,
+        member_count: memberList.length,
+        membership_role: mine ? mine.role : null,
+        join_request: req
+          ? {
+              id: req.id,
+              status: req.status,
+              message: req.message,
+              review_note: req.review_note,
+              created_at: req.created_at,
+              updated_at: req.updated_at,
+            }
+          : null,
+      });
+    }
+    return out;
+  }
+
+  async applyToOrganization(
+    auth: AuthContext,
+    orgId: string,
+    message?: string
+  ): Promise<JoinRequestRecord> {
+    const org = this.organizations.get(orgId);
+    if (!org) throw new ApiError(404, 'NOT_FOUND', 'Organization not found.');
+    if (org.status !== 'active') {
+      throw new ApiError(403, 'ORG_SUSPENDED', 'Organization is suspended.');
+    }
+    const alreadyMember = Array.from(this.members.values()).some(
+      (m) => m.organization_id === orgId && m.user_id === auth.userId
+    );
+    if (alreadyMember) {
+      throw new ApiError(409, 'ALREADY_MEMBER', 'Already a member.');
+    }
+    const existing = Array.from(this.joinRequests.values()).find(
+      (r) => r.organization_id === orgId && r.user_id === auth.userId
+    );
+    if (existing && existing.status === 'pending') {
+      throw new ApiError(409, 'DUPLICATE', 'Pending request already exists.');
+    }
+    const profile = this.profiles.get(auth.userId)!;
+    const now = this.now().toISOString();
+    const record: JoinRequestRecord = existing
+      ? {
+          ...existing,
+          message: (message || '').trim().slice(0, 500),
+          status: 'pending',
+          reviewed_by: null,
+          reviewed_at: null,
+          review_note: '',
+          updated_at: now,
+        }
+      : {
+          id: randomUUID(),
+          organization_id: orgId,
+          user_id: auth.userId,
+          message: (message || '').trim().slice(0, 500),
+          status: 'pending',
+          reviewed_by: null,
+          reviewed_at: null,
+          review_note: '',
+          created_at: now,
+          updated_at: now,
+          profile: {
+            id: profile.id,
+            email: profile.email,
+            full_name: profile.full_name,
+            roll_number: profile.roll_number,
+          },
+        };
+    this.joinRequests.set(record.id, record);
+    return record;
+  }
+
+  async cancelJoinRequest(auth: AuthContext, orgId: string): Promise<void> {
+    const existing = Array.from(this.joinRequests.values()).find(
+      (r) => r.organization_id === orgId && r.user_id === auth.userId && r.status === 'pending'
+    );
+    if (!existing) throw new ApiError(404, 'NOT_FOUND', 'No pending request found.');
+    this.joinRequests.delete(existing.id);
+  }
+
+  async listJoinRequests(
+    auth: AuthContext,
+    orgId: string,
+    status?: JoinRequestStatus | 'all'
+  ): Promise<JoinRequestRecord[]> {
+    this.requireOrgAdmin(orgId, auth);
+    return Array.from(this.joinRequests.values()).filter(
+      (r) => r.organization_id === orgId && (!status || status === 'all' || r.status === status)
+    );
+  }
+
+  async reviewJoinRequest(
+    auth: AuthContext,
+    orgId: string,
+    requestId: string,
+    input: {
+      decision: 'approve' | 'reject';
+      reviewNote?: string;
+      role?: OrgRole;
+      canUpload?: boolean;
+      canShare?: boolean;
+    }
+  ): Promise<JoinRequestRecord> {
+    this.requireOrgAdmin(orgId, auth);
+    const existing = this.joinRequests.get(requestId);
+    if (!existing || existing.organization_id !== orgId) {
+      throw new ApiError(404, 'NOT_FOUND', 'Join request not found.');
+    }
+    if (existing.status !== 'pending') {
+      throw new ApiError(409, 'ALREADY_REVIEWED', 'Already reviewed.');
+    }
+    const now = this.now().toISOString();
+    if (input.decision === 'approve') {
+      const assignedRole: OrgRole = input.role === 'org_admin' ? 'org_admin' : 'member';
+      const existingMem = Array.from(this.members.values()).find(
+        (m) => m.organization_id === orgId && m.user_id === existing.user_id
+      );
+      if (!existingMem) {
+        const memId = randomUUID();
+        this.members.set(memId, {
+          id: memId,
+          organization_id: orgId,
+          user_id: existing.user_id,
+          role: assignedRole,
+          can_upload: assignedRole === 'org_admin' ? true : (input.canUpload ?? true),
+          can_share: assignedRole === 'org_admin' ? true : (input.canShare ?? true),
+          joined_at: now,
+          profile: existing.profile,
+        });
+      }
+    }
+    const updated: JoinRequestRecord = {
+      ...existing,
+      status: input.decision === 'approve' ? 'approved' : 'rejected',
+      reviewed_by: auth.userId,
+      reviewed_at: now,
+      review_note: (input.reviewNote || '').trim().slice(0, 300),
+      updated_at: now,
+    };
+    this.joinRequests.set(requestId, updated);
+    return updated;
+  }
+
+  async listAdminUsers(auth: AuthContext, search?: string): Promise<AdminUserRecord[]> {
+    if (!auth.isPlatformAdmin) {
+      throw new ApiError(403, 'FORBIDDEN', 'Platform admin required.');
+    }
+    const q = (search || '').trim().toLowerCase();
+    const out: AdminUserRecord[] = [];
+    for (const p of this.profiles.values()) {
+      if (
+        q &&
+        !p.email.toLowerCase().includes(q) &&
+        !p.full_name.toLowerCase().includes(q) &&
+        !(p.roll_number || '').toLowerCase().includes(q)
+      ) {
+        continue;
+      }
+      const memberships = Array.from(this.members.values())
+        .filter((m) => m.user_id === p.id)
+        .map((m) => {
+          const org = this.organizations.get(m.organization_id)!;
+          return {
+            member_id: m.id,
+            organization_id: m.organization_id,
+            organization_name: org.name,
+            org_type: org.org_type,
+            role: m.role,
+          };
+        });
+      const pending_requests_count = Array.from(this.joinRequests.values()).filter(
+        (r) => r.user_id === p.id && r.status === 'pending'
+      ).length;
+      out.push({
+        id: p.id,
+        email: p.email,
+        full_name: p.full_name,
+        roll_number: p.roll_number,
+        is_platform_admin: p.is_platform_admin,
+        created_at: p.created_at,
+        memberships,
+        pending_requests_count,
+      });
+    }
+    return out;
   }
 }

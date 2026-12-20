@@ -1,8 +1,12 @@
 import type {
+  AdminUserRecord,
   AnalyticsResponse,
+  DirectoryOrganization,
   FileItem,
   FileVersion,
   Folder,
+  JoinRequestRecord,
+  JoinRequestStatus,
   MemberRecord,
   Organization,
   OrganizationMembership,
@@ -43,6 +47,33 @@ export interface VaultBackend {
   getProfile(auth: AuthContext): Promise<{ profile: Profile; memberships: OrganizationMembership[] }>;
 
   listOrganizations(auth: AuthContext): Promise<OrganizationMembership[]>;
+  listDirectoryOrganizations(
+    auth: AuthContext,
+    opts?: { search?: string; type?: OrgType | 'all' }
+  ): Promise<DirectoryOrganization[]>;
+  applyToOrganization(
+    auth: AuthContext,
+    orgId: string,
+    message?: string
+  ): Promise<JoinRequestRecord>;
+  cancelJoinRequest(auth: AuthContext, orgId: string): Promise<void>;
+  listJoinRequests(
+    auth: AuthContext,
+    orgId: string,
+    status?: JoinRequestStatus | 'all'
+  ): Promise<JoinRequestRecord[]>;
+  reviewJoinRequest(
+    auth: AuthContext,
+    orgId: string,
+    requestId: string,
+    input: {
+      decision: 'approve' | 'reject';
+      reviewNote?: string;
+      role?: OrgRole;
+      canUpload?: boolean;
+      canShare?: boolean;
+    }
+  ): Promise<JoinRequestRecord>;
   createOrganization(
     auth: AuthContext,
     input: {
@@ -154,4 +185,5 @@ export interface VaultBackend {
   getStorageUsage(auth: AuthContext, orgId: string): Promise<StorageUsageSummary>;
   getAnalytics(auth: AuthContext, orgId: string): Promise<AnalyticsResponse>;
   getPlatformStats(auth: AuthContext): Promise<PlatformStatsResponse>;
+  listAdminUsers(auth: AuthContext, search?: string): Promise<AdminUserRecord[]>;
 }

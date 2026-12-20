@@ -35,31 +35,50 @@ export function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<'top' | 'features' | 'how-it-works' | 'privacy'>('top');
 
-  // Highlight the current section in the pill navigation without main-thread scroll listeners
+  // Track active section deterministically without double-highlighting or missing short footer sections
   useEffect(() => {
     const ids = ['top', 'features', 'how-it-works', 'privacy'] as const;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveSection(visible.target.id as (typeof ids)[number]);
+    let raf = 0;
+
+    const updateActive = () => {
+      raf = 0;
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+      if (nearBottom) {
+        setActiveSection('privacy');
+        return;
+      }
+      let current: (typeof ids)[number] = 'top';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 160) {
+          current = id;
         }
-      },
-      { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.4, 0.7] }
-    );
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
+      }
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   const navLinkClass = (id: 'top' | 'features' | 'how-it-works' | 'privacy') =>
-    activeSection === id
-      ? 'inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-stone-900 shadow-xs transition-colors dark:bg-stone-800 dark:text-stone-100'
-      : 'rounded-full px-3.5 py-1.5 text-stone-600 transition-colors hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100';
+    `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors ${
+      activeSection === id
+        ? 'bg-white text-stone-900 shadow-xs dark:bg-stone-800 dark:text-stone-50'
+        : 'text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white'
+    }`;
 
   const primaryHref = session ? '/orgs' : '/auth?mode=register';
   const primaryLabel = session ? 'Open Vault' : 'Get Started';
@@ -78,17 +97,33 @@ export function LandingPage() {
               aria-label="Primary"
               className="hidden items-center gap-1 rounded-full border border-stone-200/80 bg-stone-100/70 p-1 text-xs font-medium md:flex dark:border-stone-800 dark:bg-stone-900/80"
             >
-              <a href="#top" className={navLinkClass('top')}>
+              <a
+                href="#top"
+                aria-current={activeSection === 'top' ? 'location' : undefined}
+                className={navLinkClass('top')}
+              >
                 <Home className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                 <span>Home</span>
               </a>
-              <a href="#features" className={navLinkClass('features')}>
+              <a
+                href="#features"
+                aria-current={activeSection === 'features' ? 'location' : undefined}
+                className={navLinkClass('features')}
+              >
                 Features
               </a>
-              <a href="#how-it-works" className={navLinkClass('how-it-works')}>
+              <a
+                href="#how-it-works"
+                aria-current={activeSection === 'how-it-works' ? 'location' : undefined}
+                className={navLinkClass('how-it-works')}
+              >
                 How it works
               </a>
-              <a href="#privacy" className={navLinkClass('privacy')}>
+              <a
+                href="#privacy"
+                aria-current={activeSection === 'privacy' ? 'location' : undefined}
+                className={navLinkClass('privacy')}
+              >
                 Privacy
               </a>
             </nav>

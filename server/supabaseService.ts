@@ -1,10 +1,14 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type {
+  AdminUserRecord,
   AnalyticsResponse,
   AuditLog,
+  DirectoryOrganization,
   FileItem,
   FileVersion,
   Folder,
+  JoinRequestRecord,
+  JoinRequestStatus,
   MemberRecord,
   Organization,
   OrganizationMembership,
@@ -233,6 +237,391 @@ export class SupabaseVaultBackend implements VaultBackend {
     }
 
     return mapped;
+  }
+
+  private isMissingJoinRequestsTable(error: { code?: string; message?: string } | null): boolean {
+    if (!error) return false;
+    const msg = (error.message || '').toLowerCase();
+    return (
+      error.code === '42P01' ||
+      error.code === 'PGRST205' ||
+      msg.includes('join_requests') && (msg.includes('does not exist') || msg.includes('schema cache'))
+    );
+  }
+
+  async listDirectoryOrganizations(
+    auth: AuthContext,
+    opts?: { search?: string; type?: OrgType | 'all' }
+  ): Promise<DirectoryOrganization[]> {
+    const admin = this.getAdmin();
+    let orgQuery = admin
+      .from('organizations')
+      .select('id, name, slug, org_type, description, status')
+      .order('name', { ascending: true });
+
+    if (opts?.type === 'club' || opts?.type === 'department') {
+      orgQuery = orgQuery.eq('org_type', opts.type);
+    }
+
+    const [{ data: orgs, error: orgErr }, { data: memberRows }, { data: myMemberships }, reqRes] =
+      await Promise.all([
+        orgQuery,
+        admin.from('organization_members').select('organization_id'),
+        admin
+          .from('organization_members')
+          .select('organization_id, role')
+          .eq('user_id', auth.userId),
+        admin
+          .from('join_requests')
+          .select('id, organization_id, status, message, review_note, created_at, updated_at')
+          .eq('user_id', auth.userId),
+      ]);
+
+    if (orgErr) throw new ApiError(500, 'DB_ERROR', orgErr.message);
+
+    const memberCountMap = new Map<string, number>();
+    for (const row of memberRows || []) {
+      const id = row.organization_id as string;
+      memberCountMap.set(id, (memberCountMap.get(id) || 0) + 1);
+    }
+
+    const myRoleMap = new Map<string, OrgRole>();
+    for (const row of myMemberships || []) {
+      myRoleMap.set(row.organization_id as string, row.role as OrgRole);
+    }
+
+    const myRequestMap = new Map<string, DirectoryOrganization['join_request']>();
+    if (!reqRes.error) {
+      for (const r of reqRes.data || []) {
+        myRequestMap.set(r.organization_id as string, {
+          id: r.id as string,
+          status: r.status as JoinRequestStatus,
+          message: (r.message as string) || '',
+          review_note: (r.review_note as string) || '',
+          created_at: r.created_at as string,
+          updated_at: r.updated_at as string,
+        });
+      }
+    }
+
+    const q = (opts?.search || '').trim().toLowerCase();
+    const mapped: DirectoryOrganization[] = [];
+    for (const org of orgs || []) {
+      const id = org.id as string;
+      const name = org.name as string;
+      const slug = org.slug as string;
+      const description = (org.description as string) || '';
+      if (
+        q &&
+        !name.toLowerCase().includes(q) &&
+        !slug.toLowerCase().includes(q) &&
+        !description.toLowerCase().includes(q)
+      ) {
+        continue;
+      }
+      mapped.push({
+        id,
+        name,
+        slug,
+        org_type: org.org_type as OrgType,
+        description,
+        status: org.status as OrgStatus,
+        member_count: memberCountMap.get(id) || 0,
+        membership_role: myRoleMap.get(id) || null,
+        join_request: myRequestMap.get(id) || null,
+      });
+    }
+
+    return mapped;
+  }
+
+  async applyToOrganization(
+    auth: AuthContext,
+    orgId: string,
+    message?: string
+  ): Promise<JoinRequestRecord> {
+    const admin = this.getAdmin();
+    await this.requireActiveOrg(orgId);
+
+    const trimmedMsg = (message || '').trim().slice(0, 500);
+
+    const { data: existingMember } = await admin
+      .from('organization_members')
+      .select('id')
+      .eq('organization_id', orgId)
+      .eq('user_id', auth.userId)
+      .maybeSingle();
+
+    if (existingMember) {
+      throw new ApiError(409, 'ALREADY_MEMBER', 'You are already a member of this organization.');
+    }
+
+    const { data: existingReq, error: findErr } = await admin
+      .from('join_requests')
+      .select('id, status')
+      .eq('organization_id', orgId)
+      .eq('user_id', auth.userId)
+      .maybeSingle();
+
+    if (findErr) {
+      if (this.isMissingJoinRequestsTable(findErr)) {
+        throw new ApiError(
+          503,
+          'MIGRATION_REQUIRED',
+          'Join requests require running migration 007_join_requests.sql in Supabase.'
+        );
+      }
+      throw new ApiError(500, 'DB_ERROR', findErr.message);
+    }
+
+    if (existingReq && existingReq.status === 'pending') {
+      throw new ApiError(409, 'DUPLICATE', 'You already have a pending request for this organization.');
+    }
+
+    let savedRow;
+    if (existingReq) {
+      const { data, error } = await admin
+        .from('join_requests')
+        .update({
+          message: trimmedMsg,
+          status: 'pending',
+          reviewed_by: null,
+          reviewed_at: null,
+          review_note: '',
+        })
+        .eq('id', existingReq.id)
+        .select(
+          'id, organization_id, user_id, message, status, reviewed_by, reviewed_at, review_note, created_at, updated_at, profiles!join_requests_user_id_fkey(id, email, full_name, roll_number)'
+        )
+        .single();
+      if (error) throw new ApiError(500, 'DB_ERROR', error.message);
+      savedRow = data;
+    } else {
+      const { data, error } = await admin
+        .from('join_requests')
+        .insert({
+          organization_id: orgId,
+          user_id: auth.userId,
+          message: trimmedMsg,
+          status: 'pending',
+        })
+        .select(
+          'id, organization_id, user_id, message, status, reviewed_by, reviewed_at, review_note, created_at, updated_at, profiles!join_requests_user_id_fkey(id, email, full_name, roll_number)'
+        )
+        .single();
+      if (error) {
+        if (this.isMissingJoinRequestsTable(error)) {
+          throw new ApiError(
+            503,
+            'MIGRATION_REQUIRED',
+            'Join requests require running migration 007_join_requests.sql in Supabase.'
+          );
+        }
+        throw new ApiError(500, 'DB_ERROR', error.message);
+      }
+      savedRow = data;
+    }
+
+    await this.writeAudit({
+      organizationId: orgId,
+      actorId: auth.userId,
+      action: 'join_request.created',
+      resourceType: 'join_request',
+      resourceId: savedRow.id as string,
+      metadata: { email: auth.email },
+    });
+
+    return {
+      id: savedRow.id as string,
+      organization_id: savedRow.organization_id as string,
+      user_id: savedRow.user_id as string,
+      message: (savedRow.message as string) || '',
+      status: savedRow.status as JoinRequestStatus,
+      reviewed_by: (savedRow.reviewed_by as string | null) || null,
+      reviewed_at: (savedRow.reviewed_at as string | null) || null,
+      review_note: (savedRow.review_note as string) || '',
+      created_at: savedRow.created_at as string,
+      updated_at: savedRow.updated_at as string,
+      profile: savedRow.profiles as unknown as JoinRequestRecord['profile'],
+    };
+  }
+
+  async cancelJoinRequest(auth: AuthContext, orgId: string): Promise<void> {
+    const admin = this.getAdmin();
+    const { data: existing, error: findErr } = await admin
+      .from('join_requests')
+      .select('id, status')
+      .eq('organization_id', orgId)
+      .eq('user_id', auth.userId)
+      .maybeSingle();
+
+    if (findErr) {
+      if (this.isMissingJoinRequestsTable(findErr)) {
+        throw new ApiError(
+          503,
+          'MIGRATION_REQUIRED',
+          'Join requests require running migration 007_join_requests.sql in Supabase.'
+        );
+      }
+      throw new ApiError(500, 'DB_ERROR', findErr.message);
+    }
+    if (!existing || existing.status !== 'pending') {
+      throw new ApiError(404, 'NOT_FOUND', 'No pending request found to cancel.');
+    }
+
+    const { error } = await admin.from('join_requests').delete().eq('id', existing.id);
+    if (error) throw new ApiError(500, 'DB_ERROR', error.message);
+
+    await this.writeAudit({
+      organizationId: orgId,
+      actorId: auth.userId,
+      action: 'join_request.cancelled',
+      resourceType: 'join_request',
+      resourceId: existing.id as string,
+    });
+  }
+
+  async listJoinRequests(
+    auth: AuthContext,
+    orgId: string,
+    status?: JoinRequestStatus | 'all'
+  ): Promise<JoinRequestRecord[]> {
+    await this.requireOrgAdmin(orgId, auth);
+
+    const admin = this.getAdmin();
+    let query = admin
+      .from('join_requests')
+      .select(
+        'id, organization_id, user_id, message, status, reviewed_by, reviewed_at, review_note, created_at, updated_at, profiles!join_requests_user_id_fkey(id, email, full_name, roll_number)'
+      )
+      .eq('organization_id', orgId)
+      .order('created_at', { ascending: false });
+
+    if (status === 'pending' || status === 'approved' || status === 'rejected') {
+      query = query.eq('status', status);
+    }
+
+    const { data, error } = await query;
+    if (error) {
+      if (this.isMissingJoinRequestsTable(error)) {
+        return [];
+      }
+      throw new ApiError(500, 'DB_ERROR', error.message);
+    }
+
+    return (data || []).map((row) => ({
+      id: row.id as string,
+      organization_id: row.organization_id as string,
+      user_id: row.user_id as string,
+      message: (row.message as string) || '',
+      status: row.status as JoinRequestStatus,
+      reviewed_by: (row.reviewed_by as string | null) || null,
+      reviewed_at: (row.reviewed_at as string | null) || null,
+      review_note: (row.review_note as string) || '',
+      created_at: row.created_at as string,
+      updated_at: row.updated_at as string,
+      profile: row.profiles as unknown as JoinRequestRecord['profile'],
+    }));
+  }
+
+  async reviewJoinRequest(
+    auth: AuthContext,
+    orgId: string,
+    requestId: string,
+    input: {
+      decision: 'approve' | 'reject';
+      reviewNote?: string;
+      role?: OrgRole;
+      canUpload?: boolean;
+      canShare?: boolean;
+    }
+  ): Promise<JoinRequestRecord> {
+    await this.requireOrgAdmin(orgId, auth);
+    await this.requireActiveOrg(orgId);
+
+    const admin = this.getAdmin();
+    const { data: existing, error: findErr } = await admin
+      .from('join_requests')
+      .select('id, organization_id, user_id, status')
+      .eq('id', requestId)
+      .eq('organization_id', orgId)
+      .maybeSingle();
+
+    if (findErr) {
+      if (this.isMissingJoinRequestsTable(findErr)) {
+        throw new ApiError(
+          503,
+          'MIGRATION_REQUIRED',
+          'Join requests require running migration 007_join_requests.sql in Supabase.'
+        );
+      }
+      throw new ApiError(500, 'DB_ERROR', findErr.message);
+    }
+    if (!existing) throw new ApiError(404, 'NOT_FOUND', 'Join request not found.');
+    if (existing.status !== 'pending') {
+      throw new ApiError(409, 'ALREADY_REVIEWED', 'This request has already been reviewed.');
+    }
+
+    const reviewNote = (input.reviewNote || '').trim().slice(0, 300);
+    const nextStatus: JoinRequestStatus = input.decision === 'approve' ? 'approved' : 'rejected';
+
+    if (input.decision === 'approve') {
+      const assignedRole: OrgRole = input.role === 'org_admin' ? 'org_admin' : 'member';
+      const { error: memErr } = await admin.from('organization_members').upsert(
+        {
+          organization_id: orgId,
+          user_id: existing.user_id,
+          role: assignedRole,
+          can_upload: assignedRole === 'org_admin' ? true : (input.canUpload ?? true),
+          can_share: assignedRole === 'org_admin' ? true : (input.canShare ?? true),
+          invited_by: auth.userId,
+        },
+        { onConflict: 'organization_id,user_id' }
+      );
+      if (memErr) throw new ApiError(500, 'DB_ERROR', memErr.message);
+    }
+
+    const { data: updated, error: updErr } = await admin
+      .from('join_requests')
+      .update({
+        status: nextStatus,
+        reviewed_by: auth.userId,
+        reviewed_at: new Date().toISOString(),
+        review_note: reviewNote,
+      })
+      .eq('id', requestId)
+      .select(
+        'id, organization_id, user_id, message, status, reviewed_by, reviewed_at, review_note, created_at, updated_at, profiles!join_requests_user_id_fkey(id, email, full_name, roll_number)'
+      )
+      .single();
+
+    if (updErr) throw new ApiError(500, 'DB_ERROR', updErr.message);
+
+    await this.writeAudit({
+      organizationId: orgId,
+      actorId: auth.userId,
+      action: input.decision === 'approve' ? 'join_request.approved' : 'join_request.rejected',
+      resourceType: 'join_request',
+      resourceId: requestId,
+      metadata: {
+        applicant_user_id: existing.user_id,
+        review_note: reviewNote || undefined,
+      },
+    });
+
+    return {
+      id: updated.id as string,
+      organization_id: updated.organization_id as string,
+      user_id: updated.user_id as string,
+      message: (updated.message as string) || '',
+      status: updated.status as JoinRequestStatus,
+      reviewed_by: (updated.reviewed_by as string | null) || null,
+      reviewed_at: (updated.reviewed_at as string | null) || null,
+      review_note: (updated.review_note as string) || '',
+      created_at: updated.created_at as string,
+      updated_at: updated.updated_at as string,
+      profile: updated.profiles as unknown as JoinRequestRecord['profile'],
+    };
   }
 
   async createOrganization(
@@ -1674,5 +2063,80 @@ export class SupabaseVaultBackend implements VaultBackend {
       organizations: orgList,
       recent_audit_logs: (logs || []) as unknown as AuditLog[],
     };
+  }
+
+  async listAdminUsers(auth: AuthContext, search?: string): Promise<AdminUserRecord[]> {
+    if (!auth.isPlatformAdmin) {
+      throw new ApiError(403, 'FORBIDDEN', 'Platform administrator role required.');
+    }
+
+    const admin = this.getAdmin();
+    const [{ data: profiles, error: profErr }, { data: memberships, error: memErr }, reqRes] =
+      await Promise.all([
+        admin
+          .from('profiles')
+          .select('id, email, full_name, roll_number, is_platform_admin, created_at')
+          .order('created_at', { ascending: false }),
+        admin
+          .from('organization_members')
+          .select('id, user_id, organization_id, role, organizations(name, org_type)'),
+        admin.from('join_requests').select('user_id').eq('status', 'pending'),
+      ]);
+
+    if (profErr) throw new ApiError(500, 'DB_ERROR', profErr.message);
+    if (memErr) throw new ApiError(500, 'DB_ERROR', memErr.message);
+
+    const membershipsByUser = new Map<string, AdminUserRecord['memberships']>();
+    for (const row of memberships || []) {
+      const org = row.organizations as unknown as { name: string; org_type: OrgType } | null;
+      if (!org) continue;
+      const uid = row.user_id as string;
+      const list = membershipsByUser.get(uid) || [];
+      list.push({
+        member_id: row.id as string,
+        organization_id: row.organization_id as string,
+        organization_name: org.name,
+        org_type: org.org_type,
+        role: row.role as OrgRole,
+      });
+      membershipsByUser.set(uid, list);
+    }
+
+    const pendingByUser = new Map<string, number>();
+    if (!reqRes.error) {
+      for (const r of reqRes.data || []) {
+        const uid = r.user_id as string;
+        pendingByUser.set(uid, (pendingByUser.get(uid) || 0) + 1);
+      }
+    }
+
+    const q = (search || '').trim().toLowerCase();
+    const users: AdminUserRecord[] = [];
+    for (const p of profiles || []) {
+      const email = (p.email as string) || '';
+      const fullName = (p.full_name as string) || '';
+      const roll = (p.roll_number as string | null) || null;
+      if (
+        q &&
+        !email.toLowerCase().includes(q) &&
+        !fullName.toLowerCase().includes(q) &&
+        !(roll || '').toLowerCase().includes(q)
+      ) {
+        continue;
+      }
+      const id = p.id as string;
+      users.push({
+        id,
+        email,
+        full_name: fullName,
+        roll_number: roll,
+        is_platform_admin: Boolean(p.is_platform_admin),
+        created_at: p.created_at as string,
+        memberships: membershipsByUser.get(id) || [],
+        pending_requests_count: pendingByUser.get(id) || 0,
+      });
+    }
+
+    return users;
   }
 }

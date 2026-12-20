@@ -1,8 +1,12 @@
 import type {
+  AdminUserRecord,
   AnalyticsResponse,
+  DirectoryOrganization,
   FileItem,
   FileVersion,
   Folder,
+  JoinRequestRecord,
+  JoinRequestStatus,
   MemberRecord,
   Organization,
   OrganizationMembership,
@@ -116,6 +120,55 @@ export const api = {
 
   listOrganizations: () =>
     apiFetch<{ organizations: OrganizationMembership[] }>('/api/organizations'),
+
+  listDirectory: (opts?: { search?: string; type?: OrgType | 'all' }) => {
+    const params = new URLSearchParams();
+    if (opts?.search) params.set('search', opts.search);
+    if (opts?.type && opts.type !== 'all') params.set('type', opts.type);
+    const qs = params.toString();
+    return apiFetch<{ organizations: DirectoryOrganization[] }>(
+      `/api/organizations/directory${qs ? `?${qs}` : ''}`
+    );
+  },
+
+  applyToOrganization: (orgId: string, message?: string) =>
+    apiFetch<{ request: JoinRequestRecord }>(`/api/organizations/${orgId}/join-requests`, {
+      method: 'POST',
+      body: JSON.stringify({ message }),
+    }),
+
+  cancelJoinRequest: (orgId: string) =>
+    apiFetch<{ deleted: boolean }>(`/api/organizations/${orgId}/join-requests/me`, {
+      method: 'DELETE',
+    }),
+
+  listJoinRequests: (orgId: string, status: JoinRequestStatus | 'all' = 'all') => {
+    const params = new URLSearchParams();
+    if (status !== 'all') params.set('status', status);
+    const qs = params.toString();
+    return apiFetch<{ requests: JoinRequestRecord[] }>(
+      `/api/organizations/${orgId}/join-requests${qs ? `?${qs}` : ''}`
+    );
+  },
+
+  reviewJoinRequest: (
+    orgId: string,
+    requestId: string,
+    input: {
+      decision: 'approve' | 'reject';
+      reviewNote?: string;
+      role?: OrgRole;
+      canUpload?: boolean;
+      canShare?: boolean;
+    }
+  ) =>
+    apiFetch<{ request: JoinRequestRecord }>(
+      `/api/organizations/${orgId}/join-requests/${requestId}`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify(input),
+      }
+    ),
 
   createOrganization: (input: {
     name: string;
@@ -312,4 +365,11 @@ export const api = {
     apiFetch<AnalyticsResponse>(`/api/analytics?organizationId=${orgId}`),
 
   getPlatformStats: () => apiFetch<PlatformStatsResponse>('/api/admin/stats'),
+
+  listAdminUsers: (search?: string) => {
+    const params = new URLSearchParams();
+    if (search) params.set('search', search);
+    const qs = params.toString();
+    return apiFetch<{ users: AdminUserRecord[] }>(`/api/admin/users${qs ? `?${qs}` : ''}`);
+  },
 };

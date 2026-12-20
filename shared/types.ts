@@ -1,6 +1,7 @@
 export type OrgType = 'club' | 'department';
 export type OrgStatus = 'active' | 'suspended';
 export type OrgRole = 'org_admin' | 'member';
+export type JoinRequestStatus = 'pending' | 'approved' | 'rejected';
 export type FileCategory = 'all' | 'document' | 'image' | 'archive' | 'media' | 'code' | 'other';
 export type SortField = 'name' | 'size' | 'date';
 export type SortOrder = 'asc' | 'desc';
@@ -35,6 +36,60 @@ export interface OrganizationMembership extends Organization {
   can_upload: boolean;
   can_share: boolean;
   joined_at: string;
+}
+
+/**
+ * Safe directory view shown to authenticated students searching for clubs/departments to join.
+ * Intentionally omits storage quotas, storage usage, files, folders, and member identities.
+ */
+export interface DirectoryOrganization {
+  id: string;
+  name: string;
+  slug: string;
+  org_type: OrgType;
+  description: string;
+  status: OrgStatus;
+  member_count: number;
+  membership_role: OrgRole | null;
+  join_request: {
+    id: string;
+    status: JoinRequestStatus;
+    message: string;
+    review_note: string;
+    created_at: string;
+    updated_at: string;
+  } | null;
+}
+
+export interface JoinRequestRecord {
+  id: string;
+  organization_id: string;
+  user_id: string;
+  message: string;
+  status: JoinRequestStatus;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  review_note: string;
+  created_at: string;
+  updated_at: string;
+  profile: Pick<Profile, 'id' | 'email' | 'full_name' | 'roll_number'>;
+}
+
+export interface AdminUserRecord {
+  id: string;
+  email: string;
+  full_name: string;
+  roll_number: string | null;
+  is_platform_admin: boolean;
+  created_at: string;
+  memberships: Array<{
+    member_id: string;
+    organization_id: string;
+    organization_name: string;
+    org_type: OrgType;
+    role: OrgRole;
+  }>;
+  pending_requests_count: number;
 }
 
 export interface MemberRecord {
