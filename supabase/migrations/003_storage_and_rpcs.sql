@@ -246,14 +246,15 @@ language plpgsql
 security definer
 set search_path = public
 as $$
+#variable_conflict use_column
 declare
   v_version public.file_versions%rowtype;
   v_org public.organizations%rowtype;
   v_delta bigint;
 begin
   select * into v_version
-  from public.file_versions
-  where id = p_version_id and file_id = p_file_id;
+  from public.file_versions fv
+  where fv.id = p_version_id and fv.file_id = p_file_id;
 
   if not found then
     raise exception 'NOT_FOUND: File version not found';

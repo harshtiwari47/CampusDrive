@@ -66,6 +66,7 @@ GitHub (main branch) ──▶ Vercel Auto-Build (npm run build + api/index.ts)
      3. `supabase/migrations/003_storage_and_rpcs.sql`
      4. `supabase/migrations/004_seed_demo.sql`
      5. `supabase/migrations/005_grants_and_rpc_hardening.sql`
+     6. `supabase/migrations/006_fix_rpc_ambiguity.sql`
    - Copy **Project URL**, **anon public key**, and **service_role secret key** from **Settings → API**.
 2. **Promote Initial Platform Admin**:
    - Sign up via the app (or create a user in Supabase Auth → Users).

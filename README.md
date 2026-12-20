@@ -52,6 +52,7 @@ Migrations are located in `supabase/migrations/`:
 - `003_storage_and_rpcs.sql`: Private `campusdrive` storage bucket (`50 MB` limit), `storage.objects` tenant isolation policies, and `FOR UPDATE` atomic quota RPCs (`prepare_file_upload`, `prepare_version_upload`, `commit_file_version`, `abort_file_version`, `restore_file_version_record`, `delete_file_with_usage_update`).
 - `004_seed_demo.sql`: Idempotent ABES demo clubs & departments (`CSE Department`, `ABES ACM Student Chapter`, `ABES Robotics & IoT Club`, `Training & Placement Cell`).
 - `005_grants_and_rpc_hardening.sql`: Explicit role grants for `service_role` and `authenticated`, plus `REVOKE EXECUTE` on privileged `SECURITY DEFINER` quota RPCs from `public`/`anon`/`authenticated`.
+- `006_fix_rpc_ambiguity.sql`: Resolves `file_id` output-variable ambiguity in `commit_file_version` (`#variable_conflict use_column` + table aliases).
 
 ## 7. Core Features
 
@@ -103,7 +104,7 @@ npm run dev
 See [docs/academic/PAGE_B_HOW_TO_BUILD_AND_DEPLOY.md](docs/academic/PAGE_B_HOW_TO_BUILD_AND_DEPLOY.md) for step-by-step Supabase + GitHub + Vercel Hobby deployment instructions.
 
 - **GitHub Repository**: `https://github.com/harshtiwari47/CampusDrive.git`
-- **Live Vercel URL**: `https://campusdrive-eight.vercel.app` *(frontend and `/api/health` live; requires Supabase environment variables in Vercel Project Settings to activate auth, PostgreSQL, and Storage).*
+- **Live Vercel URL**: `https://campusdrive-abes.vercel.app` *(connected to Supabase Auth, PostgreSQL RLS, and Private Object Storage).*
 
 ## 13. Testing Instructions
 
