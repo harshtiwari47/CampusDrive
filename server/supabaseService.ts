@@ -27,7 +27,7 @@ import {
   validateFileUploadInput,
 } from '../shared/validation.js';
 import { generateShareToken, hashShareToken } from './crypto.js';
-import { ApiError } from './errors.js';
+import { ApiError, throwRpcError } from './errors.js';
 import type { AuthContext, FileQueryOptions, VaultBackend } from './types.js';
 
 function getEnv(name: string, fallbackName?: string): string {
@@ -799,7 +799,7 @@ export class SupabaseVaultBackend implements VaultBackend {
       p_user_id: auth.userId,
     });
 
-    if (error) throw new ApiError(500, 'RPC_ERROR', error.message);
+    if (error) throwRpcError(error.message);
     const row = Array.isArray(data) ? data[0] : data;
     if (!row) throw new ApiError(500, 'RPC_ERROR', 'Upload reservation returned no data.');
 
@@ -919,7 +919,7 @@ export class SupabaseVaultBackend implements VaultBackend {
       p_user_id: auth.userId,
     });
 
-    if (error) throw new ApiError(500, 'RPC_ERROR', error.message);
+    if (error) throwRpcError(error.message);
     const row = Array.isArray(data) ? data[0] : data;
     const paths = (row?.storage_paths as string[] | undefined) || [];
 
@@ -1037,7 +1037,7 @@ export class SupabaseVaultBackend implements VaultBackend {
       p_user_id: auth.userId,
     });
 
-    if (error) throw new ApiError(500, 'RPC_ERROR', error.message);
+    if (error) throwRpcError(error.message);
     const row = Array.isArray(data) ? data[0] : data;
     if (!row) throw new ApiError(500, 'RPC_ERROR', 'Version reservation returned no data.');
 
@@ -1119,7 +1119,7 @@ export class SupabaseVaultBackend implements VaultBackend {
       p_user_id: auth.userId,
     });
 
-    if (error) throw new ApiError(500, 'RPC_ERROR', error.message);
+    if (error) throwRpcError(error.message);
     const row = Array.isArray(data) ? data[0] : data;
 
     return {
@@ -1147,7 +1147,7 @@ export class SupabaseVaultBackend implements VaultBackend {
       p_version_id: versionId,
       p_user_id: auth.userId,
     });
-    if (error) throw new ApiError(500, 'RPC_ERROR', error.message);
+    if (error) throwRpcError(error.message);
 
     await admin.storage.from(getBucketName()).remove([version.storage_path as string]);
   }
@@ -1172,7 +1172,7 @@ export class SupabaseVaultBackend implements VaultBackend {
       p_user_id: auth.userId,
     });
 
-    if (error) throw new ApiError(500, 'RPC_ERROR', error.message);
+    if (error) throwRpcError(error.message);
     const row = Array.isArray(data) ? data[0] : data;
 
     // Copy object immutably so each version keeps an independent storage object
@@ -1196,7 +1196,7 @@ export class SupabaseVaultBackend implements VaultBackend {
       p_user_id: auth.userId,
     });
 
-    if (commitErr) throw new ApiError(500, 'RPC_ERROR', commitErr.message);
+    if (commitErr) throwRpcError(commitErr.message);
 
     const { data: created, error: fetchErr } = await admin
       .from('file_versions')

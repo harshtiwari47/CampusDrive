@@ -32,6 +32,29 @@ export function jsonResponse(
   });
 }
 
+export function throwRpcError(message: string): never {
+  if (message.includes('QUOTA_EXCEEDED')) {
+    throw new ApiError(413, 'QUOTA_EXCEEDED', message.replace(/^.*QUOTA_EXCEEDED:\s*/, ''));
+  }
+  if (message.includes('ORG_SUSPENDED')) {
+    throw new ApiError(
+      403,
+      'ORG_SUSPENDED',
+      'This organization is currently suspended by a platform administrator.'
+    );
+  }
+  if (message.includes('FORBIDDEN')) {
+    throw new ApiError(403, 'FORBIDDEN', message.replace(/^.*FORBIDDEN:\s*/, ''));
+  }
+  if (message.includes('NOT_FOUND')) {
+    throw new ApiError(404, 'NOT_FOUND', message.replace(/^.*NOT_FOUND:\s*/, ''));
+  }
+  if (message.includes('INVALID_')) {
+    throw new ApiError(400, 'VALIDATION_ERROR', message.replace(/^.*INVALID_[A-Z_]+:\s*/, ''));
+  }
+  throw new ApiError(500, 'RPC_ERROR', message);
+}
+
 export function handleRouteError(err: unknown): Response {
   if (err instanceof ApiError) {
     return jsonResponse(
