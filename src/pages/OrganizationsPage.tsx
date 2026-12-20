@@ -166,13 +166,13 @@ export function OrganizationsPage() {
               return (
                 <div
                   key={org.id}
-                  className="org-card-mesh group flex flex-col justify-between rounded-2xl border border-stone-200/90 p-5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-orange-300/90 hover:shadow-md dark:border-stone-800 dark:hover:border-orange-800/70"
+                  className="org-card-mesh group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200/90 p-5 shadow-2xs transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-orange-300/90 hover:shadow-md dark:border-stone-800 dark:hover:border-orange-800/70"
                 >
                   <div>
                     {/* Top row: Type + Role */}
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 dark:text-stone-300">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-400">
+                      <span className="inline-flex items-center gap-2 text-xs font-medium text-stone-600 dark:text-stone-300">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/90 text-orange-700 ring-1 ring-orange-200/80 dark:bg-orange-950/60 dark:text-orange-400 dark:ring-orange-900/50">
                           {org.org_type === 'department' ? (
                             <Building2 className="h-3.5 w-3.5" />
                           ) : (
@@ -190,10 +190,10 @@ export function OrganizationsPage() {
                           </span>
                         )}
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                             org.role === 'org_admin'
-                              ? 'bg-orange-100/80 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300'
-                              : 'bg-white/80 text-stone-700 ring-1 ring-stone-200/80 dark:bg-stone-800/80 dark:text-stone-300 dark:ring-stone-700'
+                              ? 'bg-orange-100/90 text-orange-800 dark:bg-orange-950/70 dark:text-orange-300'
+                              : 'bg-white/90 text-stone-700 ring-1 ring-stone-200/80 dark:bg-stone-800/80 dark:text-stone-300 dark:ring-stone-700'
                           }`}
                         >
                           {org.role === 'org_admin' ? 'Org Admin' : 'Member'}
@@ -203,7 +203,7 @@ export function OrganizationsPage() {
 
                     {/* Organization Name & Purpose */}
                     <Link to={`/orgs/${org.id}/dashboard`} className="mt-4 block">
-                      <h2 className="ts-title text-lg font-semibold tracking-tight text-stone-900 transition-colors group-hover:text-orange-700 dark:text-stone-50 dark:group-hover:text-orange-400">
+                      <h2 className="ts-title text-lg tracking-tight text-stone-900 transition-colors group-hover:text-orange-700 dark:text-stone-50 dark:group-hover:text-orange-400">
                         {org.name}
                       </h2>
                       <p className="mt-1 line-clamp-2 min-h-[2.25rem] text-xs leading-relaxed text-stone-600 dark:text-stone-400">
@@ -211,38 +211,41 @@ export function OrganizationsPage() {
                       </p>
                     </Link>
 
-                    {/* Clean Minimal Storage Summary (No nested dark box, no redundant lines) */}
-                    <div className="mt-5 flex items-center gap-3.5 border-t border-stone-200/70 pt-4 dark:border-stone-800/80">
+                    {/* Instrument Dial Storage Row */}
+                    <div className="mt-4 flex items-center gap-3.5 rounded-xl border border-stone-200/75 bg-white/70 p-3 backdrop-blur-xs dark:border-stone-800/80 dark:bg-stone-900/60">
                       <CircularQuotaGauge
                         usedBytes={org.storage_used_bytes}
                         quotaBytes={org.storage_quota_bytes}
                         size="sm"
                       />
-                      <div className="tabular-nums min-w-0">
-                        <div className="text-xs font-semibold text-stone-900 dark:text-stone-100">
-                          {formatBytes(org.storage_used_bytes)} used
+                      <div className="tabular-nums min-w-0 flex-1">
+                        <div className="text-[11px] font-medium text-stone-500 dark:text-stone-400">
+                          Storage utilization
                         </div>
-                        <div className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
-                          of {formatBytes(org.storage_quota_bytes)} quota
+                        <div className="mt-0.5 font-mono text-sm font-semibold text-stone-900 dark:text-stone-100">
+                          {formatBytes(org.storage_used_bytes)}
+                        </div>
+                        <div className="text-[11px] text-stone-500 dark:text-stone-400">
+                          of {formatBytes(org.storage_quota_bytes)} cap
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Card Footer */}
-                  <div className="mt-4 flex items-center justify-between border-t border-stone-200/70 pt-3.5 text-xs dark:border-stone-800/80">
+                  {/* Card Footer Pills */}
+                  <div className="mt-4 flex items-center justify-between gap-2 pt-1 text-xs">
                     <Link
                       to={`/orgs/${org.id}/files`}
-                      className="inline-flex items-center gap-1.5 font-medium text-stone-600 transition-colors hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200/90 bg-white/85 px-3 py-1.5 font-medium text-stone-700 transition-colors hover:border-stone-300 hover:bg-white dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800"
                     >
                       <FolderOpen className="h-3.5 w-3.5" />
-                      <span>Files</span>
+                      <span>Browse files</span>
                     </Link>
                     <Link
                       to={`/orgs/${org.id}/dashboard`}
-                      className="inline-flex items-center gap-1 font-semibold text-orange-700 transition-colors hover:text-orange-800 dark:text-orange-400 dark:hover:text-orange-300"
+                      className="inline-flex items-center gap-1 rounded-lg bg-stone-900 px-3 py-1.5 font-semibold text-white transition-colors hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-500"
                     >
-                      <span>Open workspace</span>
+                      <span>Open vault</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </Link>
                   </div>
