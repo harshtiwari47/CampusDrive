@@ -1,4 +1,4 @@
-import { AlertCircle, Cloud, Lock, Mail, Moon, Sun, User } from 'lucide-react';
+import { AlertCircle, Moon, Sun } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useFeedback } from '@/components/ToastAndConfirm';
@@ -36,7 +36,7 @@ export function AuthPage() {
         notify('Signed in.', 'success');
       } else {
         if (!fullName.trim()) {
-          throw new Error('Enter your full name to register.');
+          throw new Error('Enter your full name.');
         }
         const res = await signUp({
           email: email.trim(),
@@ -45,12 +45,10 @@ export function AuthPage() {
           rollNumber: rollNumber.trim() || undefined,
         });
         if (res.needsEmailConfirmation) {
-          setInfoMessage(
-            'Account created. Confirm your email from your inbox before signing in.'
-          );
+          setInfoMessage('Account created. Confirm your email from your inbox before signing in.');
           setMode('login');
         } else {
-          notify('Account created and signed in.', 'success');
+          notify('Account created.', 'success');
         }
       }
     } catch (err) {
@@ -61,64 +59,40 @@ export function AuthPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-stone-50 px-4 py-8 dark:bg-[#0b0d11]">
-      <div className="mx-auto flex w-full max-w-md items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-700 text-white">
-            <Cloud className="h-5 w-5" />
-          </div>
+    <div className="flex min-h-screen flex-col justify-center bg-white px-4 py-12 dark:bg-zinc-950">
+      <div className="mx-auto w-full max-w-sm">
+        <div className="mb-8 flex items-center justify-between">
           <div>
-            <div className="ts-title text-base text-slate-900 dark:text-slate-100">CampusDrive</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">
-              ABES Club & Department File Vault
+            <div className="ts-title text-base text-zinc-900 dark:text-zinc-100">CampusDrive</div>
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">
+              ABES Club &amp; Department File Vault
             </div>
           </div>
-        </div>
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className="rounded-lg border border-stone-200 bg-white p-2 text-slate-600 hover:bg-stone-100 dark:border-slate-800 dark:bg-[#11141a] dark:text-slate-300 dark:hover:bg-slate-800"
-          aria-label="Toggle theme"
-        >
-          {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-        </button>
-      </div>
-
-      <div className="mx-auto my-8 w-full max-w-md rounded-xl border border-stone-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#11141a]">
-        <div className="mb-5">
-          <h1 className="ts-title text-lg text-slate-900 dark:text-slate-100">
-            {mode === 'login' ? 'Sign in to your organization vault' : 'Create your CampusDrive account'}
-          </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Access isolated files, version history, and expiring share links for your ABES club or department.
-          </p>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="rounded-md border border-zinc-200 p-2 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
         </div>
 
-        {!configured && (
-          <div className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-200">
-            <div className="flex items-center gap-2 font-semibold">
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>Supabase Environment Not Configured</span>
-            </div>
-            <p className="mt-1 leading-relaxed">
-              Add <code className="font-mono">VITE_SUPABASE_URL</code> and{' '}
-              <code className="font-mono">VITE_SUPABASE_ANON_KEY</code> to <code className="font-mono">.env</code>{' '}
-              and run the migrations in <code className="font-mono">supabase/migrations/</code>.
-            </p>
-          </div>
-        )}
+        <h1 className="ts-title text-xl text-zinc-900 dark:text-zinc-100">
+          {mode === 'login' ? 'Sign in' : 'Create account'}
+        </h1>
 
-        <div className="mb-5 flex rounded-lg border border-stone-200 bg-stone-50 p-1 dark:border-slate-800 dark:bg-[#0b0d11]">
+        <div className="mt-4 flex gap-5 border-b border-zinc-200 text-sm dark:border-zinc-800">
           <button
             type="button"
             onClick={() => {
               setMode('login');
               setError(null);
             }}
-            className={`flex-1 rounded-md py-1.5 text-sm font-medium transition-colors ${
+            className={`-mb-px border-b-2 pb-2.5 font-medium transition-colors ${
               mode === 'login'
-                ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-slate-100'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'border-zinc-900 text-zinc-900 dark:border-zinc-100 dark:text-zinc-100'
+                : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200'
             }`}
           >
             Sign in
@@ -129,102 +103,106 @@ export function AuthPage() {
               setMode('register');
               setError(null);
             }}
-            className={`flex-1 rounded-md py-1.5 text-sm font-medium transition-colors ${
+            className={`-mb-px border-b-2 pb-2.5 font-medium transition-colors ${
               mode === 'register'
-                ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-slate-100'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'border-zinc-900 text-zinc-900 dark:border-zinc-100 dark:text-zinc-100'
+                : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200'
             }`}
           >
-            Create account
+            Register
           </button>
         </div>
 
+        {!configured && (
+          <div className="mt-5 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+            <div className="flex items-center gap-2 font-medium">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>Supabase environment not configured</span>
+            </div>
+            <p className="mt-1">
+              Set <code className="font-mono">VITE_SUPABASE_URL</code> and{' '}
+              <code className="font-mono">VITE_SUPABASE_ANON_KEY</code>.
+            </p>
+          </div>
+        )}
+
         {error && (
-          <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-200">
+          <div className="mt-4 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200">
             {error}
           </div>
         )}
 
         {infoMessage && (
-          <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/60 dark:text-emerald-200">
+          <div className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-200">
             {infoMessage}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {mode === 'register' && (
             <>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
-                  Full Name
+                <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  Full name
                 </label>
-                <div className="relative">
-                  <User className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
-                  <input
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Harsh Tiwari"
-                    className="w-full rounded-lg border border-stone-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-[#0b0d11]"
-                  />
-                </div>
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Harsh Tiwari"
+                  className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:focus:border-zinc-100"
+                />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
-                  ABES Roll Number (Optional)
+                <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  Roll number (optional)
                 </label>
                 <input
                   type="text"
                   value={rollNumber}
                   onChange={(e) => setRollNumber(e.target.value)}
                   placeholder="e.g. 2200320100047"
-                  className="w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-[#0b0d11]"
+                  className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:focus:border-zinc-100"
                 />
               </div>
             </>
           )}
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
-              Email Address
+            <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              Email
             </label>
-            <div className="relative">
-              <Mail className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="student@abes.ac.in"
-                className="w-full rounded-lg border border-stone-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-[#0b0d11]"
-              />
-            </div>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="student@abes.ac.in"
+              className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:focus:border-zinc-100"
+            />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
               Password
             </label>
-            <div className="relative">
-              <Lock className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
-              <input
-                type="password"
-                required
-                minLength={6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimum 6 characters"
-                className="w-full rounded-lg border border-stone-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-[#0b0d11]"
-              />
-            </div>
+            <input
+              type="password"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="At least 6 characters"
+              className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:focus:border-zinc-100"
+            />
           </div>
 
           <button
             type="submit"
             disabled={submitting || !configured}
-            className="w-full rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             {submitting
               ? mode === 'login'
@@ -236,10 +214,6 @@ export function AuthPage() {
           </button>
         </form>
       </div>
-
-      <p className="mx-auto text-center text-xs text-slate-500 dark:text-slate-400">
-        Tenant isolation enforced by PostgreSQL Row Level Security and private signed storage URLs.
-      </p>
     </div>
   );
 }

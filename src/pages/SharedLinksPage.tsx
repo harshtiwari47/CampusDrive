@@ -1,6 +1,6 @@
 import type { ShareLinkRecord } from '@shared/types';
 import { formatBytes } from '@shared/validation';
-import { Ban, Link2 } from 'lucide-react';
+import { Ban } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
@@ -42,7 +42,7 @@ export function SharedLinksPage() {
   const handleRevoke = async (share: ShareLinkRecord) => {
     const ok = await confirm({
       title: 'Revoke share link?',
-      description: `Anyone holding the link (${share.token_prefix}...) will immediately lose download access.`,
+      description: `Anyone holding token ${share.token_prefix}... will lose download access immediately.`,
       confirmLabel: 'Revoke link',
     });
     if (!ok) return;
@@ -60,23 +60,23 @@ export function SharedLinksPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 border-b border-zinc-200 pb-4 sm:flex-row sm:items-end dark:border-zinc-800">
           <div>
-            <h1 className="ts-title text-xl">Shared links</h1>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Review active, expired, and revoked share links. Only SHA-256 token hashes are persisted.
+            <h1 className="ts-title text-2xl">Shared links</h1>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              SHA-256 hashed tokens · 60s signed download URLs · {filtered.length} shown
             </p>
           </div>
-          <div className="flex rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex gap-4 text-xs font-medium">
             {(['all', 'active', 'expired', 'revoked'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setFilter(tab)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize ${
+                className={`capitalize transition-colors ${
                   filter === tab
-                    ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
-                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                    ? 'text-zinc-900 underline underline-offset-8 dark:text-zinc-100'
+                    : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400'
                 }`}
               >
                 {tab}
@@ -86,81 +86,80 @@ export function SharedLinksPage() {
         </div>
 
         {loading ? (
-          <div className="h-40 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+          <div className="h-40 animate-pulse rounded bg-zinc-100 dark:bg-zinc-900" />
         ) : error ? (
-          <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200">
+          <div className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
             {error}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white py-12 text-center dark:border-slate-700 dark:bg-slate-900">
-            <Link2 className="mx-auto h-9 w-9 text-slate-400" />
-            <h2 className="mt-3 text-sm font-semibold">No share links found</h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Generate expiring links from any file in the File Explorer.
+          <div className="rounded-lg border border-dashed border-zinc-300 py-12 text-center dark:border-zinc-800">
+            <p className="text-sm font-medium">No share links found</p>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              Generate expiring links from any file in the explorer.
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+          <div className="overflow-x-auto border-y border-zinc-200 dark:border-zinc-800">
+            <table className="tabular-nums w-full text-left text-sm">
+              <thead className="border-b border-zinc-200 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
                 <tr>
-                  <th className="px-4 py-2.5">File</th>
-                  <th className="px-4 py-2.5">Token Prefix</th>
-                  <th className="px-4 py-2.5">Status</th>
-                  <th className="px-4 py-2.5">Expires</th>
-                  <th className="px-4 py-2.5">Downloads</th>
-                  <th className="px-4 py-2.5 text-right">Actions</th>
+                  <th className="py-2.5 pr-4">File</th>
+                  <th className="px-3 py-2.5">Token</th>
+                  <th className="px-3 py-2.5">Status</th>
+                  <th className="px-3 py-2.5">Expires</th>
+                  <th className="px-3 py-2.5">Downloads</th>
+                  <th className="py-2.5 pl-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-900">
                 {filtered.map((s) => {
                   const canRevoke =
                     s.status === 'active' && (isOrgAdmin || s.created_by === profile?.id);
                   return (
                     <tr key={s.id}>
-                      <td className="px-4 py-3">
+                      <td className="py-3 pr-4">
                         {s.file ? (
                           <Link
                             to={`/orgs/${orgId}/files/${s.file.id}`}
-                            className="font-medium text-slate-900 hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-400"
+                            className="font-medium text-zinc-900 hover:underline dark:text-zinc-100"
                           >
                             {s.file.name}
                           </Link>
                         ) : (
-                          <span className="text-slate-400">Deleted file</span>
+                          <span className="text-zinc-400">Deleted file</span>
                         )}
                         {s.file && (
-                          <div className="text-xs text-slate-400">
+                          <div className="text-xs text-zinc-400">
                             {formatBytes(s.file.size_bytes)}
                           </div>
                         )}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-400">
+                      <td className="px-3 py-3 font-mono text-xs text-zinc-500">
                         {s.token_prefix}••••
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3 text-xs capitalize">
                         <span
-                          className={`rounded-md px-2 py-0.5 text-xs font-medium capitalize ${
+                          className={
                             s.status === 'active'
-                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                              ? 'text-emerald-600 dark:text-emerald-400'
                               : s.status === 'revoked'
-                                ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
-                                : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                          }`}
+                                ? 'text-rose-600 dark:text-rose-400'
+                                : 'text-zinc-500'
+                          }
                         >
                           {s.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
+                      <td className="px-3 py-3 text-xs text-zinc-500 dark:text-zinc-400">
                         {new Date(s.expires_at).toLocaleString()}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs">{s.access_count}</td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-3 py-3 font-mono text-xs">{s.access_count}</td>
+                      <td className="py-3 pl-3 text-right">
                         {canRevoke && (
                           <button
                             type="button"
                             onClick={() => void handleRevoke(s)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300"
+                            className="inline-flex items-center gap-1 rounded-md border border-rose-200 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50 dark:border-rose-900/60 dark:text-rose-400 dark:hover:bg-rose-950/40"
                           >
                             <Ban className="h-3 w-3" />
                             Revoke

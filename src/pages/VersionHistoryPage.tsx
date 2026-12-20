@@ -1,6 +1,6 @@
 import type { FileItem, FileVersion } from '@shared/types';
 import { formatBytes, validateFileUploadInput } from '@shared/validation';
-import { ArrowLeft, Download, History, RotateCcw, UploadCloud } from 'lucide-react';
+import { ArrowLeft, Download, RotateCcw, UploadCloud } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
@@ -14,9 +14,7 @@ export function VersionHistoryPage() {
   const { notify, confirm } = useFeedback();
 
   const activeOrg = memberships.find((m) => m.id === orgId) || null;
-  const canUpload = Boolean(
-    activeOrg && (activeOrg.role === 'org_admin' || activeOrg.can_upload)
-  );
+  const canUpload = Boolean(activeOrg && (activeOrg.role === 'org_admin' || activeOrg.can_upload));
 
   const [file, setFile] = useState<FileItem | null>(null);
   const [versions, setVersions] = useState<FileVersion[]>([]);
@@ -79,7 +77,7 @@ export function VersionHistoryPage() {
       if (versionId) {
         await api.abortVersion(fileId, versionId).catch(() => undefined);
       }
-      notify(err instanceof Error ? err.message : 'Failed to upload new version.', 'error');
+      notify(err instanceof Error ? err.message : 'Failed to upload version.', 'error');
     } finally {
       setUploadingPct(null);
     }
@@ -100,7 +98,7 @@ export function VersionHistoryPage() {
     const ok = await confirm({
       title: `Restore version v${ver.version_number}?`,
       description:
-        'Restoring copies the older storage object into a new immutable version so no prior versions are overwritten. The new copy counts toward your organization quota.',
+        'Creates a new active version from this storage object without overwriting prior history. The copy counts toward quota.',
       confirmLabel: 'Restore version',
       destructive: false,
     });
@@ -108,7 +106,7 @@ export function VersionHistoryPage() {
 
     try {
       const res = await api.restoreVersion(fileId, ver.id);
-      notify(`Restored v${ver.version_number} as new active version v${res.version.version_number}.`, 'success');
+      notify(`Restored v${ver.version_number} as v${res.version.version_number}.`, 'success');
       await Promise.all([loadVersions(), refreshProfile()]);
     } catch (err) {
       notify(err instanceof Error ? err.message : 'Restore failed.', 'error');
@@ -120,21 +118,20 @@ export function VersionHistoryPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
           <div>
             <Link
               to={`/orgs/${orgId}/files/${fileId}`}
-              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-blue-700 dark:text-slate-400"
+              className="inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to File Details</span>
+              <span>File details</span>
             </Link>
-            <h1 className="ts-title mt-1 flex items-center gap-2 text-xl">
-              <History className="h-5 w-5 text-blue-700 dark:text-blue-400" />
-              <span>Version history{file ? `: ${file.name}` : ''}</span>
+            <h1 className="ts-title mt-1 text-2xl">
+              Version history{file ? `: ${file.name}` : ''}
             </h1>
-            <p className="tabular-nums mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Every version is stored as an independent immutable cloud object. All versions ({formatBytes(totalVersionBytes)} total) count toward organization quota.
+            <p className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              {versions.length} immutable objects · {formatBytes(totalVersionBytes)} counted toward quota
             </p>
           </div>
 
@@ -143,10 +140,10 @@ export function VersionHistoryPage() {
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-medium text-white hover:bg-blue-800"
+                className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
-                <UploadCloud className="h-4 w-4" />
-                <span>Upload New Version</span>
+                <UploadCloud className="h-3.5 w-3.5" />
+                <span>Upload new version</span>
               </button>
               <input
                 ref={inputRef}
@@ -165,76 +162,77 @@ export function VersionHistoryPage() {
         </div>
 
         {uploadingPct !== null && (
-          <div className="rounded-xl border border-blue-200 bg-blue-50 p-3.5 dark:border-blue-900/60 dark:bg-blue-950/40">
-            <div className="flex justify-between text-xs font-medium">
-              <span>Uploading new version...</span>
+          <div className="rounded-md border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="tabular-nums flex justify-between text-xs font-medium">
+              <span>Uploading new version</span>
               <span>{uploadingPct}%</span>
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-blue-200 dark:bg-blue-900">
-              <div className="h-full bg-blue-700" style={{ width: `${uploadingPct}%` }} />
+            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+              <div
+                className="h-full bg-zinc-900 dark:bg-zinc-100"
+                style={{ width: `${uploadingPct}%` }}
+              />
             </div>
           </div>
         )}
 
         {loading ? (
-          <div className="h-40 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+          <div className="h-40 animate-pulse rounded bg-zinc-100 dark:bg-zinc-900" />
         ) : error ? (
-          <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200">
+          <div className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
             {error}
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+          <div className="overflow-x-auto border-y border-zinc-200 dark:border-zinc-800">
+            <table className="tabular-nums w-full text-left text-sm">
+              <thead className="border-b border-zinc-200 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
                 <tr>
-                  <th className="px-4 py-2.5">Version</th>
-                  <th className="px-4 py-2.5">Uploaded By</th>
-                  <th className="px-4 py-2.5">Size</th>
-                  <th className="px-4 py-2.5">Timestamp</th>
-                  <th className="px-4 py-2.5">Storage Object Path</th>
-                  <th className="px-4 py-2.5 text-right">Actions</th>
+                  <th className="py-2.5 pr-4">Version</th>
+                  <th className="px-3 py-2.5">Uploader</th>
+                  <th className="px-3 py-2.5">Size</th>
+                  <th className="px-3 py-2.5">Created</th>
+                  <th className="px-3 py-2.5">Object key</th>
+                  <th className="py-2.5 pl-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-900">
                 {versions.map((ver) => {
                   const isCurrent = file?.current_version_id === ver.id;
                   return (
                     <tr key={ver.id}>
-                      <td className="px-4 py-3">
+                      <td className="py-3 pr-4">
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-xs font-semibold">
                             v{ver.version_number}
                           </span>
                           {isCurrent && (
-                            <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                            <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
                               Current
                             </span>
                           )}
                           {ver.restored_from_version_id && (
-                            <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
+                            <span className="text-xs text-zinc-500 dark:text-zinc-400">
                               Restored
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-xs">
+                      <td className="px-3 py-3 text-xs">
                         {ver.uploader?.full_name || ver.uploader?.email || 'Member'}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs">
-                        {formatBytes(ver.size_bytes)}
-                      </td>
-                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
+                      <td className="px-3 py-3 font-mono text-xs">{formatBytes(ver.size_bytes)}</td>
+                      <td className="px-3 py-3 text-xs text-zinc-500 dark:text-zinc-400">
                         {new Date(ver.created_at).toLocaleString()}
                       </td>
-                      <td className="max-w-xs truncate px-4 py-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                      <td className="max-w-xs truncate px-3 py-3 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
                         {ver.storage_path}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="py-3 pl-3 text-right">
                         <div className="inline-flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => void handleDownloadVersion(ver)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                            className="inline-flex items-center gap-1 rounded-md border border-zinc-200 px-2.5 py-1 text-xs font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900"
                           >
                             <Download className="h-3 w-3" />
                             Download
@@ -243,7 +241,7 @@ export function VersionHistoryPage() {
                             <button
                               type="button"
                               onClick={() => void handleRestore(ver)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800 hover:bg-blue-100 dark:border-blue-900/60 dark:bg-blue-950/60 dark:text-blue-300"
+                              className="inline-flex items-center gap-1 rounded-md bg-zinc-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950"
                             >
                               <RotateCcw className="h-3 w-3" />
                               Restore

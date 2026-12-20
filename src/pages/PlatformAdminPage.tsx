@@ -1,6 +1,6 @@
 import type { Organization, OrgType, PlatformStatsResponse } from '@shared/types';
 import { bytesToGB, bytesToMB, formatBytes } from '@shared/validation';
-import { Building2, HardDrive, Plus, ShieldCheck, Users } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
@@ -47,7 +47,7 @@ export function PlatformAdminPage() {
     e.preventDefault();
     const mb = Number(quotaMB);
     if (!name.trim() || !Number.isFinite(mb) || mb <= 0) {
-      notify('Provide a valid organization name and positive MB quota.', 'error');
+      notify('Enter a valid name and positive MB quota.', 'error');
       return;
     }
     setCreating(true);
@@ -77,8 +77,8 @@ export function PlatformAdminPage() {
       title: `${nextStatus === 'suspended' ? 'Suspend' : 'Activate'} "${org.name}"?`,
       description:
         nextStatus === 'suspended'
-          ? 'Suspending blocks all uploads, deletions, and public share downloads for this tenant.'
-          : 'Activating restores normal file operations and share link access.',
+          ? 'Blocks uploads, deletions, and public share downloads for this tenant.'
+          : 'Restores file operations and share link access.',
       confirmLabel: nextStatus === 'suspended' ? 'Suspend' : 'Activate',
       destructive: nextStatus === 'suspended',
     });
@@ -113,80 +113,63 @@ export function PlatformAdminPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <div className="flex items-center gap-2.5">
-          <ShieldCheck className="h-6 w-6 text-blue-700 dark:text-blue-400" />
-          <div>
-            <h1 className="ts-title text-xl">Platform administration</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Create ABES clubs or departments, set storage quotas, and suspend or activate tenants.
-            </p>
-          </div>
+      <div className="space-y-8">
+        <div>
+          <h1 className="ts-title text-2xl">Platform administration</h1>
+          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+            Create ABES clubs or departments, set storage quotas, and suspend or activate tenants.
+          </p>
         </div>
 
         {loading ? (
-          <div className="h-48 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+          <div className="h-48 animate-pulse rounded bg-zinc-100 dark:bg-zinc-900" />
         ) : error || !stats ? (
-          <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200">
+          <div className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
             {error || 'Unable to load platform administration.'}
           </div>
         ) : (
           <>
-            {/* Platform Metrics */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex justify-between text-xs font-medium text-slate-500">
-                  <span>Organizations</span>
-                  <Building2 className="h-4 w-4 text-blue-600" />
-                </div>
-                <div className="mt-2 text-2xl font-semibold">{stats.total_organizations}</div>
-                <div className="mt-0.5 text-xs text-slate-500">
+            <div className="tabular-nums grid grid-cols-2 divide-y divide-zinc-200 border-y border-zinc-200 sm:grid-cols-4 sm:divide-x sm:divide-y-0 dark:divide-zinc-800 dark:border-zinc-800">
+              <div className="py-4 pr-4">
+                <div className="text-xs text-zinc-500">Organizations</div>
+                <div className="mt-1.5 text-2xl font-semibold">{stats.total_organizations}</div>
+                <div className="mt-0.5 text-xs text-zinc-500">
                   {stats.active_organizations} active · {stats.suspended_organizations} suspended
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex justify-between text-xs font-medium text-slate-500">
-                  <span>Platform Storage Used</span>
-                  <HardDrive className="h-4 w-4 text-emerald-500" />
-                </div>
-                <div className="mt-2 text-2xl font-semibold">
+              <div className="py-4 pl-4 sm:px-6">
+                <div className="text-xs text-zinc-500">Platform used</div>
+                <div className="mt-1.5 text-2xl font-semibold">
                   {bytesToMB(stats.total_storage_used_bytes)} MB
                 </div>
-                <div className="mt-0.5 text-xs text-slate-500">
-                  {bytesToGB(stats.total_storage_quota_bytes)} GB total allocated
+                <div className="mt-0.5 text-xs text-zinc-500">
+                  {bytesToGB(stats.total_storage_quota_bytes)} GB allocated
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex justify-between text-xs font-medium text-slate-500">
-                  <span>Registered Users</span>
-                  <Users className="h-4 w-4 text-slate-400" />
-                </div>
-                <div className="mt-2 text-2xl font-semibold">{stats.total_users}</div>
-                <div className="mt-0.5 text-xs text-slate-500">Supabase Auth profiles</div>
+              <div className="py-4 pr-4 sm:px-6">
+                <div className="text-xs text-zinc-500">Users</div>
+                <div className="mt-1.5 text-2xl font-semibold">{stats.total_users}</div>
+                <div className="mt-0.5 text-xs text-zinc-500">Registered accounts</div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex justify-between text-xs font-medium text-slate-500">
-                  <span>Stored Files</span>
-                  <HardDrive className="h-4 w-4 text-slate-400" />
-                </div>
-                <div className="mt-2 text-2xl font-semibold">{stats.total_files}</div>
-                <div className="mt-0.5 text-xs text-slate-500">Across all tenants</div>
+              <div className="py-4 pl-4 sm:pl-6">
+                <div className="text-xs text-zinc-500">Stored files</div>
+                <div className="mt-1.5 text-2xl font-semibold">{stats.total_files}</div>
+                <div className="mt-0.5 text-xs text-zinc-500">Across all tenants</div>
               </div>
             </div>
 
-            {/* Create Organization */}
             <form
               onSubmit={handleCreateOrg}
-              className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+              className="rounded-lg border border-zinc-200 p-5 dark:border-zinc-800"
             >
-              <h2 className="text-sm font-semibold">Create Club or Department</h2>
+              <h2 className="ts-title text-sm">Create club or department</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-12">
                 <div className="sm:col-span-4">
-                  <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                    Organization Name
+                  <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                    Name
                   </label>
                   <input
                     type="text"
@@ -194,24 +177,24 @@ export function PlatformAdminPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Data Science Club"
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-950"
+                    className="w-full rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+                  <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                     Type
                   </label>
                   <select
                     value={orgType}
                     onChange={(e) => setOrgType(e.target.value as OrgType)}
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs outline-none dark:border-slate-700 dark:bg-slate-950"
+                    className="w-full rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-xs outline-none dark:border-zinc-700 dark:bg-zinc-950"
                   >
                     <option value="club">Club</option>
                     <option value="department">Department</option>
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+                  <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                     Quota (MB)
                   </label>
                   <input
@@ -220,19 +203,19 @@ export function PlatformAdminPage() {
                     required
                     value={quotaMB}
                     onChange={(e) => setQuotaMB(e.target.value)}
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-950"
+                    className="w-full rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950"
                   />
                 </div>
                 <div className="sm:col-span-4">
-                  <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                    Initial Org Admin Email (Optional)
+                  <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                    Initial admin email (optional)
                   </label>
                   <input
                     type="email"
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
                     placeholder="coordinator@abes.ac.in"
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-950"
+                    className="w-full rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950"
                   />
                 </div>
                 <div className="sm:col-span-9">
@@ -240,62 +223,61 @@ export function PlatformAdminPage() {
                     type="text"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Short description of club or department vault..."
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-950"
+                    placeholder="Optional description..."
+                    className="w-full rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950"
                   />
                 </div>
                 <div className="sm:col-span-3">
                   <button
                     type="submit"
                     disabled={creating}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950"
                   >
                     <Plus className="h-3.5 w-3.5" />
-                    <span>{creating ? 'Creating...' : 'Create Organization'}</span>
+                    <span>{creating ? 'Creating...' : 'Create organization'}</span>
                   </button>
                 </div>
               </div>
             </form>
 
-            {/* Organizations Table */}
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+            <div className="overflow-x-auto border-y border-zinc-200 dark:border-zinc-800">
+              <table className="tabular-nums w-full text-left text-sm">
+                <thead className="border-b border-zinc-200 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
                   <tr>
-                    <th className="px-4 py-2.5">Organization</th>
-                    <th className="px-4 py-2.5">Type</th>
-                    <th className="px-4 py-2.5">Status</th>
-                    <th className="px-4 py-2.5">Usage / Quota</th>
-                    <th className="px-4 py-2.5 text-right">Controls</th>
+                    <th className="py-2.5 pr-4">Organization</th>
+                    <th className="px-3 py-2.5">Type</th>
+                    <th className="px-3 py-2.5">Status</th>
+                    <th className="px-3 py-2.5">Usage / Quota</th>
+                    <th className="py-2.5 pl-3 text-right">Controls</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-zinc-100 dark:divide-zinc-900">
                   {stats.organizations.map((org) => (
                     <tr key={org.id}>
-                      <td className="px-4 py-3">
+                      <td className="py-3 pr-4">
                         <Link
                           to={`/orgs/${org.id}/dashboard`}
-                          className="font-medium text-slate-900 hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-400"
+                          className="font-medium text-zinc-900 hover:underline dark:text-zinc-100"
                         >
                           {org.name}
                         </Link>
-                        <div className="font-mono text-[11px] text-slate-400">{org.slug}</div>
+                        <div className="font-mono text-[11px] text-zinc-400">{org.slug}</div>
                       </td>
-                      <td className="px-4 py-3 text-xs uppercase text-slate-500">
+                      <td className="px-3 py-3 text-xs capitalize text-zinc-500">
                         {org.org_type}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3 text-xs capitalize">
                         <span
-                          className={`rounded-md px-2 py-0.5 text-xs font-medium ${
+                          className={
                             org.status === 'active'
-                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                              : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
-                          }`}
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-rose-600 dark:text-rose-400'
+                          }
                         >
                           {org.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs">
+                      <td className="px-3 py-3 text-xs">
                         {editingQuotaId === org.id ? (
                           <div className="flex items-center gap-1.5">
                             <input
@@ -303,20 +285,20 @@ export function PlatformAdminPage() {
                               min={1}
                               value={quotaInputMB}
                               onChange={(e) => setQuotaInputMB(e.target.value)}
-                              className="w-24 rounded border border-slate-300 px-2 py-1 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
+                              className="w-24 rounded border border-zinc-300 px-2 py-1 font-mono text-xs dark:border-zinc-700 dark:bg-zinc-950"
                             />
-                            <span className="text-slate-400">MB</span>
+                            <span className="text-zinc-400">MB</span>
                             <button
                               type="button"
                               onClick={() => void handleSaveQuota(org)}
-                              className="rounded bg-blue-700 px-2 py-1 text-white"
+                              className="rounded bg-zinc-900 px-2 py-1 text-white dark:bg-zinc-100 dark:text-zinc-950"
                             >
                               Save
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingQuotaId(null)}
-                              className="rounded border border-slate-200 px-2 py-1 dark:border-slate-700"
+                              className="rounded border border-zinc-200 px-2 py-1 dark:border-zinc-700"
                             >
                               Cancel
                             </button>
@@ -328,25 +310,27 @@ export function PlatformAdminPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="py-3 pl-3 text-right">
                         <div className="inline-flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => {
                               setEditingQuotaId(org.id);
-                              setQuotaInputMB(String(Math.round(bytesToMB(org.storage_quota_bytes))));
+                              setQuotaInputMB(
+                                String(Math.round(bytesToMB(org.storage_quota_bytes)))
+                              );
                             }}
-                            className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                            className="rounded-md border border-zinc-200 px-2.5 py-1 text-xs font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900"
                           >
-                            Edit Quota
+                            Edit quota
                           </button>
                           <button
                             type="button"
                             onClick={() => void handleToggleStatus(org)}
-                            className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
+                            className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
                               org.status === 'active'
-                                ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300'
-                                : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                ? 'border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-900/60 dark:text-rose-400'
+                                : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-900/60 dark:text-emerald-400'
                             }`}
                           >
                             {org.status === 'active' ? 'Suspend' : 'Activate'}
