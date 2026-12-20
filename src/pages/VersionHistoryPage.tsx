@@ -122,7 +122,7 @@ export function VersionHistoryPage() {
           <div>
             <Link
               to={`/orgs/${orgId}/files/${fileId}`}
-              className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>File details</span>
@@ -131,7 +131,7 @@ export function VersionHistoryPage() {
               <History className="h-5 w-5 text-orange-600 dark:text-orange-400" />
               <span>Version history{file ? `: ${file.name}` : ''}</span>
             </h1>
-            <p className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="tabular-nums mt-1 text-xs text-stone-500 dark:text-stone-400">
               {versions.length} immutable objects · {formatBytes(totalVersionBytes)} counted toward quota
             </p>
           </div>
@@ -175,15 +175,15 @@ export function VersionHistoryPage() {
         )}
 
         {loading ? (
-          <div className="h-40 animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-800" />
+          <div className="h-40 animate-pulse rounded-xl bg-stone-200 dark:bg-stone-800" />
         ) : error ? (
           <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
             {error}
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
             <table className="tabular-nums w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
+              <thead className="border-b border-stone-200 bg-stone-50 text-xs font-medium text-stone-500 dark:border-stone-800 dark:bg-stone-950/60 dark:text-stone-400">
                 <tr>
                   <th className="px-4 py-2.5">Version</th>
                   <th className="px-4 py-2.5">Uploader</th>
@@ -193,11 +193,11 @@ export function VersionHistoryPage() {
                   <th className="px-4 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+              <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
                 {versions.map((ver) => {
                   const isCurrent = file?.current_version_id === ver.id;
                   return (
-                    <tr key={ver.id} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
+                    <tr key={ver.id} className="hover:bg-stone-50/70 dark:hover:bg-stone-800/40">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-xs font-semibold">
@@ -219,10 +219,10 @@ export function VersionHistoryPage() {
                         {ver.uploader?.full_name || ver.uploader?.email || 'Member'}
                       </td>
                       <td className="px-4 py-3 font-mono text-xs">{formatBytes(ver.size_bytes)}</td>
-                      <td className="px-4 py-3 text-xs text-zinc-500 dark:text-zinc-400">
+                      <td className="px-4 py-3 text-xs text-stone-500 dark:text-stone-400">
                         {new Date(ver.created_at).toLocaleString()}
                       </td>
-                      <td className="max-w-xs truncate px-4 py-3 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                      <td className="max-w-xs truncate px-4 py-3 font-mono text-[11px] text-stone-500 dark:text-stone-400">
                         {ver.storage_path}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -230,7 +230,7 @@ export function VersionHistoryPage() {
                           <button
                             type="button"
                             onClick={() => void handleDownloadVersion(ver)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+                            className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
                           >
                             <Download className="h-3 w-3" />
                             Download

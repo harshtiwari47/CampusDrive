@@ -1,148 +1,158 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { BrandSplashLoader } from '@/components/BrandAssets';
+import { CloudSyncSpinner } from '@/components/BrandAssets';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { FeedbackProvider } from '@/components/ToastAndConfirm';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
-import { AnalyticsPage } from '@/pages/AnalyticsPage';
-import { AuthPage } from '@/pages/AuthPage';
-import { DashboardPage } from '@/pages/DashboardPage';
-import { FileDetailsPage } from '@/pages/FileDetailsPage';
-import { FileExplorerPage } from '@/pages/FileExplorerPage';
 import { LandingPage } from '@/pages/LandingPage';
-import { MembersPage } from '@/pages/MembersPage';
-import { OrganizationsPage } from '@/pages/OrganizationsPage';
-import { PlatformAdminPage } from '@/pages/PlatformAdminPage';
-import { PublicSharePage } from '@/pages/PublicSharePage';
-import { SharedLinksPage } from '@/pages/SharedLinksPage';
-import { VersionHistoryPage } from '@/pages/VersionHistoryPage';
+
+// Lazy-load secondary routes so the public landing page ships minimal JS
+const AuthPage = lazy(() => import('@/pages/AuthPage').then((m) => ({ default: m.AuthPage })));
+const PublicSharePage = lazy(() =>
+  import('@/pages/PublicSharePage').then((m) => ({ default: m.PublicSharePage }))
+);
+const OrganizationsPage = lazy(() =>
+  import('@/pages/OrganizationsPage').then((m) => ({ default: m.OrganizationsPage }))
+);
+const DashboardPage = lazy(() =>
+  import('@/pages/DashboardPage').then((m) => ({ default: m.DashboardPage }))
+);
+const FileExplorerPage = lazy(() =>
+  import('@/pages/FileExplorerPage').then((m) => ({ default: m.FileExplorerPage }))
+);
+const FileDetailsPage = lazy(() =>
+  import('@/pages/FileDetailsPage').then((m) => ({ default: m.FileDetailsPage }))
+);
+const VersionHistoryPage = lazy(() =>
+  import('@/pages/VersionHistoryPage').then((m) => ({ default: m.VersionHistoryPage }))
+);
+const SharedLinksPage = lazy(() =>
+  import('@/pages/SharedLinksPage').then((m) => ({ default: m.SharedLinksPage }))
+);
+const MembersPage = lazy(() =>
+  import('@/pages/MembersPage').then((m) => ({ default: m.MembersPage }))
+);
+const AnalyticsPage = lazy(() =>
+  import('@/pages/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage }))
+);
+const PlatformAdminPage = lazy(() =>
+  import('@/pages/PlatformAdminPage').then((m) => ({ default: m.PlatformAdminPage }))
+);
+
+function RouteFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-screen items-center justify-center bg-[#F5F4F0] dark:bg-[#0D0C0B]"
+    >
+      <div className="flex items-center gap-2.5 text-sm font-medium text-stone-500 dark:text-stone-400">
+        <CloudSyncSpinner size={18} />
+        <span>Loading...</span>
+      </div>
+    </div>
+  );
+}
 
 export function App() {
-  const [showSplash, setShowSplash] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
-    try {
-      return sessionStorage.getItem('campusdrive-splashed') !== '1';
-    } catch {
-      return false;
-    }
-  });
-  const [splashExiting, setSplashExiting] = useState(false);
-
-  useEffect(() => {
-    if (!showSplash) return;
-    try {
-      sessionStorage.setItem('campusdrive-splashed', '1');
-    } catch {
-      // ignore storage errors
-    }
-    const tExit = window.setTimeout(() => setSplashExiting(true), 650);
-    const tHide = window.setTimeout(() => setShowSplash(false), 1020);
-    return () => {
-      window.clearTimeout(tExit);
-      window.clearTimeout(tHide);
-    };
-  }, [showSplash]);
-
   return (
     <ThemeProvider>
       <FeedbackProvider>
         <AuthProvider>
-          {showSplash && (
-            <BrandSplashLoader label="Loading Campus Drive..." exiting={splashExiting} />
-          )}
           <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/auth" element={<AuthPage />} />
-              <Route path="/share/:token" element={<PublicSharePage />} />
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/auth" element={<AuthPage />} />
+                <Route path="/share/:token" element={<PublicSharePage />} />
 
-              <Route
-                path="/orgs"
-                element={
-                  <ProtectedRoute>
-                    <OrganizationsPage />
-                  </ProtectedRoute>
-                }
-              />
+                <Route
+                  path="/orgs"
+                  element={
+                    <ProtectedRoute>
+                      <OrganizationsPage />
+                    </ProtectedRoute>
+                  }
+                />
 
-              <Route
-                path="/orgs/:orgId/dashboard"
-                element={
-                  <ProtectedRoute>
-                    <DashboardPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/orgs/:orgId/files"
-                element={
-                  <ProtectedRoute>
-                    <FileExplorerPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/orgs/:orgId/files/folder/:folderId"
-                element={
-                  <ProtectedRoute>
-                    <FileExplorerPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/orgs/:orgId/files/:fileId"
-                element={
-                  <ProtectedRoute>
-                    <FileDetailsPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/orgs/:orgId/files/:fileId/versions"
-                element={
-                  <ProtectedRoute>
-                    <VersionHistoryPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/orgs/:orgId/shares"
-                element={
-                  <ProtectedRoute>
-                    <SharedLinksPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/orgs/:orgId/members"
-                element={
-                  <ProtectedRoute>
-                    <MembersPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/orgs/:orgId/analytics"
-                element={
-                  <ProtectedRoute>
-                    <AnalyticsPage />
-                  </ProtectedRoute>
-                }
-              />
+                <Route
+                  path="/orgs/:orgId/dashboard"
+                  element={
+                    <ProtectedRoute>
+                      <DashboardPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orgs/:orgId/files"
+                  element={
+                    <ProtectedRoute>
+                      <FileExplorerPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orgs/:orgId/files/folder/:folderId"
+                  element={
+                    <ProtectedRoute>
+                      <FileExplorerPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orgs/:orgId/files/:fileId"
+                  element={
+                    <ProtectedRoute>
+                      <FileDetailsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orgs/:orgId/files/:fileId/versions"
+                  element={
+                    <ProtectedRoute>
+                      <VersionHistoryPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orgs/:orgId/shares"
+                  element={
+                    <ProtectedRoute>
+                      <SharedLinksPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orgs/:orgId/members"
+                  element={
+                    <ProtectedRoute>
+                      <MembersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orgs/:orgId/analytics"
+                  element={
+                    <ProtectedRoute>
+                      <AnalyticsPage />
+                    </ProtectedRoute>
+                  }
+                />
 
-              <Route
-                path="/admin"
-                element={
-                  <ProtectedRoute requirePlatformAdmin>
-                    <PlatformAdminPage />
-                  </ProtectedRoute>
-                }
-              />
+                <Route
+                  path="/admin"
+                  element={
+                    <ProtectedRoute requirePlatformAdmin>
+                      <PlatformAdminPage />
+                    </ProtectedRoute>
+                  }
+                />
 
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
           </BrowserRouter>
         </AuthProvider>
       </FeedbackProvider>

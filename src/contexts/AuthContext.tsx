@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -36,19 +37,46 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [memberships, setMemberships] = useState<OrganizationMembership[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const loadProfileData = useCallback(async (activeSession: Session | null) => {
+  // Prevent duplicate /api/me requests when getSession() and onAuthStateChange(INITIAL_SESSION)
+  // both fire on mount for the same authenticated user.
+  const loadedUserIdRef = useRef<string | null>(null);
+  const inFlightPromiseRef = useRef<Promise<void> | null>(null);
+
+  const loadProfileData = useCallback(async (activeSession: Session | null, force = false) => {
     if (!activeSession) {
+      loadedUserIdRef.current = null;
+      inFlightPromiseRef.current = null;
       setProfile(null);
       setMemberships([]);
       return;
     }
-    try {
-      const me = await api.getMe();
-      setProfile(me.profile);
-      setMemberships(me.memberships);
-    } catch (err) {
-      console.error('[CampusDrive] Failed to load profile:', err);
+
+    const userId = activeSession.user.id;
+    if (!force && loadedUserIdRef.current === userId) {
+      return;
     }
+    if (!force && inFlightPromiseRef.current) {
+      return inFlightPromiseRef.current;
+    }
+
+    const task = api
+      .getMe()
+      .then((me) => {
+        loadedUserIdRef.current = userId;
+        setProfile(me.profile);
+        setMemberships(me.memberships);
+      })
+      .catch((err) => {
+        console.error('[CampusDrive] Failed to load profile:', err);
+      })
+      .finally(() => {
+        if (inFlightPromiseRef.current === task) {
+          inFlightPromiseRef.current = null;
+        }
+      });
+
+    inFlightPromiseRef.current = task;
+    return task;
   }, []);
 
   useEffect(() => {
@@ -65,10 +93,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (mounted) setLoading(false);
     });
 
-    const { data: sub } = supabase.auth.onAuthStateChange(async (_event, nextSession) => {
+    const { data: sub } = supabase.auth.onAuthStateChange(async (event, nextSession) => {
       if (!mounted) return;
       setSession(nextSession);
-      await loadProfileData(nextSession);
+      const shouldForce = event === 'USER_UPDATED';
+      if (event === 'SIGNED_OUT' || !nextSession) {
+        await loadProfileData(null);
+      } else if (event !== 'TOKEN_REFRESHED') {
+        await loadProfileData(nextSession, shouldForce);
+      }
       if (mounted) setLoading(false);
     });
 
@@ -108,15 +141,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = async () => {
     if (!supabase) return;
     await supabase.auth.signOut();
+    loadedUserIdRef.current = null;
+    inFlightPromiseRef.current = null;
     setProfile(null);
     setMemberships([]);
   };
 
-  const refreshProfile = async () => {
+  const refreshProfile = useCallback(async () => {
     if (!supabase) return;
     const { data } = await supabase.auth.getSession();
-    await loadProfileData(data.session);
-  };
+    await loadProfileData(data.session, true);
+  }, [loadProfileData]);
 
   return (
     <AuthContext.Provider

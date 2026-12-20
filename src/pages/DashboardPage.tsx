@@ -183,14 +183,14 @@ export function DashboardPage() {
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-stone-200/80 dark:bg-white/12">
                   <div
-                    className={`h-full rounded-full transition-[width] duration-700 ease-out ${
+                    className={`progress-gpu h-full w-full rounded-full ${
                       usage.usage_percentage >= 90
                         ? 'bg-rose-500'
                         : usage.usage_percentage >= 75
                           ? 'bg-amber-500'
                           : 'bg-orange-600 dark:bg-orange-500'
                     }`}
-                    style={{ width: `${quotaVisual?.visualPct ?? 0}%` }}
+                    style={{ transform: `scaleX(${(quotaVisual?.visualPct ?? 0) / 100})` }}
                   />
                 </div>
               </div>

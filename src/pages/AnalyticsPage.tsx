@@ -222,14 +222,14 @@ export function AnalyticsPage() {
                 <div className="flex h-3 w-full overflow-hidden rounded-full bg-stone-900/8 dark:bg-white/10">
                   {activeBarPct > 0 && (
                     <div
-                      className="h-full bg-orange-600 transition-[width] duration-700 ease-out"
+                      className="h-full bg-orange-600 transition-opacity duration-300"
                       style={{ width: `${Math.max(activeBarPct, 1.5)}%` }}
                       title={`Active files: ${formatBytes(data.active_versions_bytes)}`}
                     />
                   )}
                   {historyBarPct > 0 && (
                     <div
-                      className="h-full bg-amber-400 transition-[width] duration-700 ease-out"
+                      className="h-full bg-amber-400 transition-opacity duration-300"
                       style={{ width: `${Math.max(historyBarPct, 1.5)}%` }}
                       title={`Older versions: ${formatBytes(data.historical_versions_bytes)}`}
                     />
@@ -331,8 +331,8 @@ export function AnalyticsPage() {
                           </div>
                           <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
                             <div
-                              className={`h-full rounded-full transition-[width] duration-700 ease-out ${style.bar}`}
-                              style={{ width: `${Math.max(pct, 2)}%` }}
+                              className={`progress-gpu h-full w-full rounded-full ${style.bar}`}
+                              style={{ transform: `scaleX(${Math.max(pct, 2) / 100})` }}
                             />
                           </div>
                         </div>
@@ -398,8 +398,8 @@ export function AnalyticsPage() {
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-orange-400 to-orange-600 transition-[width] duration-700 ease-out"
-                            style={{ width: `${relWidth}%` }}
+                            className="progress-gpu h-full w-full rounded-full bg-gradient-to-r from-orange-400 to-orange-600"
+                            style={{ transform: `scaleX(${relWidth / 100})` }}
                           />
                         </div>
                       </Link>

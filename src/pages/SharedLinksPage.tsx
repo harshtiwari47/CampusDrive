@@ -64,11 +64,12 @@ export function SharedLinksPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="ts-title text-2xl">Shared links</h1>
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              SHA-256 hashed tokens · 60s signed download URLs · {filtered.length} shown
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+              Time-limited download links · {filtered.length}{' '}
+              {filtered.length === 1 ? 'link' : 'links'} shown
             </p>
           </div>
-          <div className="flex rounded-lg border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="flex rounded-lg border border-stone-200 bg-white p-1 dark:border-stone-800 dark:bg-stone-900">
             {(['all', 'active', 'expired', 'revoked'] as const).map((tab) => (
               <button
                 key={tab}
@@ -77,7 +78,7 @@ export function SharedLinksPage() {
                 className={`rounded-md px-3 py-1 text-xs font-medium capitalize transition-colors ${
                   filter === tab
                     ? 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300'
-                    : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400'
+                    : 'text-stone-500 hover:text-stone-800 dark:text-stone-400'
                 }`}
               >
                 {tab}
@@ -87,7 +88,7 @@ export function SharedLinksPage() {
         </div>
 
         {loading ? (
-          <div className="h-40 animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-800" />
+          <div className="h-40 animate-pulse rounded-xl bg-stone-200 dark:bg-stone-800" />
         ) : error ? (
           <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
             {error}
@@ -104,9 +105,9 @@ export function SharedLinksPage() {
             }}
           />
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
             <table className="tabular-nums w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
+              <thead className="border-b border-stone-200 bg-stone-50 text-xs font-medium text-stone-500 dark:border-stone-800 dark:bg-stone-950/60 dark:text-stone-400">
                 <tr>
                   <th className="px-4 py-2.5">File</th>
                   <th className="px-4 py-2.5">Token</th>
@@ -116,30 +117,30 @@ export function SharedLinksPage() {
                   <th className="px-4 py-2.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+              <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
                 {filtered.map((s) => {
                   const canRevoke =
                     s.status === 'active' && (isOrgAdmin || s.created_by === profile?.id);
                   return (
-                    <tr key={s.id} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
+                    <tr key={s.id} className="hover:bg-stone-50/70 dark:hover:bg-stone-800/40">
                       <td className="px-4 py-3">
                         {s.file ? (
                           <Link
                             to={`/orgs/${orgId}/files/${s.file.id}`}
-                            className="font-medium text-zinc-900 hover:text-orange-600 dark:text-zinc-100 dark:hover:text-orange-400"
+                            className="font-medium text-stone-900 hover:text-orange-600 dark:text-stone-100 dark:hover:text-orange-400"
                           >
                             {s.file.name}
                           </Link>
                         ) : (
-                          <span className="text-zinc-400">Deleted file</span>
+                          <span className="text-stone-400">Deleted file</span>
                         )}
                         {s.file && (
-                          <div className="text-xs text-zinc-400">
+                          <div className="text-xs text-stone-400">
                             {formatBytes(s.file.size_bytes)}
                           </div>
                         )}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-zinc-500">
+                      <td className="px-4 py-3 font-mono text-xs text-stone-500">
                         {s.token_prefix}••••
                       </td>
                       <td className="px-4 py-3">
@@ -149,13 +150,13 @@ export function SharedLinksPage() {
                               ? 'bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300'
                               : s.status === 'revoked'
                                 ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
-                                : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400'
+                                : 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-400'
                           }`}
                         >
                           {s.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-zinc-500 dark:text-zinc-400">
+                      <td className="px-4 py-3 text-xs text-stone-500 dark:text-stone-400">
                         {new Date(s.expires_at).toLocaleString()}
                       </td>
                       <td className="px-4 py-3 font-mono text-xs">{s.access_count}</td>

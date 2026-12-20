@@ -21,7 +21,7 @@ import {
   UploadCloud,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { VaultConstellationSvg } from '@/components/BrandAssets';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -33,6 +33,33 @@ export function LandingPage() {
   const { session } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<'top' | 'features' | 'how-it-works' | 'privacy'>('top');
+
+  // Highlight the current section in the pill navigation without main-thread scroll listeners
+  useEffect(() => {
+    const ids = ['top', 'features', 'how-it-works', 'privacy'] as const;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActiveSection(visible.target.id as (typeof ids)[number]);
+        }
+      },
+      { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.4, 0.7] }
+    );
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  const navLinkClass = (id: 'top' | 'features' | 'how-it-works' | 'privacy') =>
+    activeSection === id
+      ? 'inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-stone-900 shadow-xs transition-colors dark:bg-stone-800 dark:text-stone-100'
+      : 'rounded-full px-3.5 py-1.5 text-stone-600 transition-colors hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100';
 
   const primaryHref = session ? '/orgs' : '/auth?mode=register';
   const primaryLabel = session ? 'Open Vault' : 'Get Started';
@@ -41,7 +68,7 @@ export function LandingPage() {
     <div className="bg-dot-grid min-h-screen overflow-x-hidden bg-[#F5F4F0] text-stone-900 dark:bg-[#0D0C0B] dark:text-stone-100">
       <div className="bg-landing-canvas">
         {/* Top Floating Navigation Bar */}
-        <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/80">
+        <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-white/80 backdrop-blur-md dark:border-stone-800/80 dark:bg-stone-950/80">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
             <Link to="/" className="flex items-center">
               <BrandLogo variant="full" size="sm" />
@@ -49,31 +76,19 @@ export function LandingPage() {
 
             <nav
               aria-label="Primary"
-              className="hidden items-center gap-1 rounded-full border border-zinc-200/80 bg-zinc-100/70 p-1 text-xs font-medium md:flex dark:border-zinc-800 dark:bg-zinc-900/80"
+              className="hidden items-center gap-1 rounded-full border border-stone-200/80 bg-stone-100/70 p-1 text-xs font-medium md:flex dark:border-stone-800 dark:bg-stone-900/80"
             >
-              <a
-                href="#top"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100"
-              >
+              <a href="#top" className={navLinkClass('top')}>
                 <Home className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                 <span>Home</span>
               </a>
-              <a
-                href="#features"
-                className="rounded-full px-3.5 py-1.5 text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-              >
+              <a href="#features" className={navLinkClass('features')}>
                 Features
               </a>
-              <a
-                href="#how-it-works"
-                className="rounded-full px-3.5 py-1.5 text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-              >
+              <a href="#how-it-works" className={navLinkClass('how-it-works')}>
                 How it works
               </a>
-              <a
-                href="#privacy"
-                className="rounded-full px-3.5 py-1.5 text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-              >
+              <a href="#privacy" className={navLinkClass('privacy')}>
                 Privacy
               </a>
             </nav>
@@ -83,7 +98,7 @@ export function LandingPage() {
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Toggle color theme"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-600 transition-colors hover:bg-stone-50 hover:text-stone-900 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800"
               >
                 {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </button>
@@ -100,7 +115,7 @@ export function LandingPage() {
                 type="button"
                 onClick={() => setMobileMenuOpen((o) => !o)}
                 aria-label="Toggle navigation menu"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 md:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 md:hidden dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200"
               >
                 {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
@@ -108,26 +123,26 @@ export function LandingPage() {
           </div>
 
           {mobileMenuOpen && (
-            <div className="animate-fade-in border-t border-zinc-200 bg-white px-4 py-3 md:hidden dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="animate-fade-in border-t border-stone-200 bg-white px-4 py-3 md:hidden dark:border-stone-800 dark:bg-stone-950">
               <div className="flex flex-col gap-1 text-sm">
                 <a
                   href="#features"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                  className="rounded-lg px-3 py-2 font-medium text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-900"
                 >
                   Features
                 </a>
                 <a
                   href="#how-it-works"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                  className="rounded-lg px-3 py-2 font-medium text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-900"
                 >
                   How it works
                 </a>
                 <a
                   href="#privacy"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                  className="rounded-lg px-3 py-2 font-medium text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-900"
                 >
                   Privacy
                 </a>
@@ -149,28 +164,28 @@ export function LandingPage() {
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Editorial Column */}
             <div className="animate-fade-in min-w-0 lg:col-span-7 lg:pt-4">
-              <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-zinc-200/90 bg-white/80 py-1 pr-3.5 pl-1.5 shadow-xs backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/75">
+              <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-stone-200/90 bg-white/80 py-1 pr-3.5 pl-1.5 shadow-xs backdrop-blur-sm dark:border-stone-800 dark:bg-stone-900/75">
                 <div className="flex shrink-0 -space-x-2">
                   {[
                     { code: 'CS', bg: 'bg-orange-600' },
                     { code: 'IT', bg: 'bg-stone-800' },
                     { code: 'AC', bg: 'bg-amber-600' },
-                    { code: 'EC', bg: 'bg-indigo-600' },
+                    { code: 'EC', bg: 'bg-stone-600' },
                   ].map((b) => (
                     <span
                       key={b.code}
-                      className={`inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-[9px] font-bold tracking-tight text-white dark:border-zinc-900 ${b.bg}`}
+                      className={`inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-[9px] font-bold tracking-tight text-white dark:border-stone-900 ${b.bg}`}
                     >
                       {b.code}
                     </span>
                   ))}
                 </div>
-                <span className="truncate text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                <span className="truncate text-xs font-medium text-stone-700 dark:text-stone-300">
                   For ABES Clubs &amp; Departments
                 </span>
               </div>
 
-              <h1 className="mt-7 text-3xl leading-[1.1] font-medium tracking-tight text-zinc-900 sm:text-5xl lg:text-[3.4rem] dark:text-zinc-50">
+              <h1 className="mt-7 text-3xl leading-[1.1] font-medium tracking-tight text-stone-900 sm:text-5xl lg:text-[3.4rem] dark:text-stone-50">
                 Keep club{' '}
                 <span className="whitespace-nowrap">
                   files
@@ -189,7 +204,7 @@ export function LandingPage() {
                 .
               </h1>
 
-              <p className="mt-5 max-w-xl break-words text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p className="mt-5 max-w-xl break-words text-base leading-relaxed text-stone-600 dark:text-stone-400">
                 Keep event photos, notes, and department documents in one shared space — with
                 automatic backups of older versions and simple expiring links.
               </p>
@@ -197,53 +212,53 @@ export function LandingPage() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to={primaryHref}
-                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800 dark:bg-orange-600 dark:hover:bg-orange-700"
+                  className="inline-flex items-center gap-2 rounded-full bg-stone-950 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-stone-800 dark:bg-orange-600 dark:hover:bg-orange-700"
                 >
                   <span>{primaryLabel}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="#features"
-                  className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/85 px-6 py-3 text-sm font-medium text-zinc-700 backdrop-blur-sm transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white/85 px-6 py-3 text-sm font-medium text-stone-700 backdrop-blur-sm transition-colors hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900/80 dark:text-stone-200 dark:hover:bg-stone-800"
                 >
                   <span>Learn more</span>
                 </a>
               </div>
 
               {/* Bottom 3-Column Feature Highlights */}
-              <div className="mt-12 grid gap-6 border-t border-zinc-200/85 pt-7 sm:grid-cols-3 dark:border-zinc-800">
+              <div className="mt-12 grid gap-6 border-t border-stone-200/85 pt-7 sm:grid-cols-3 dark:border-stone-800">
                 <div>
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-950/50 dark:text-orange-400">
                     <Clock className="h-4 w-4" />
                   </div>
-                  <h2 className="ts-title mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <h2 className="ts-title mt-3 text-sm font-semibold text-stone-900 dark:text-stone-100">
                     Find files fast
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
                     Search, filter by file type, and sort club folders in seconds.
                   </p>
                 </div>
 
-                <div className="sm:border-l sm:border-zinc-200/85 sm:pl-6 dark:sm:border-zinc-800">
+                <div className="sm:border-l sm:border-stone-200/85 sm:pl-6 dark:sm:border-stone-800">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400">
                     <HardDrive className="h-4 w-4" />
                   </div>
-                  <h2 className="ts-title mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <h2 className="ts-title mt-3 text-sm font-semibold text-stone-900 dark:text-stone-100">
                     Clear space limits
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
                     Every club gets its own storage allowance so space stays fair.
                   </p>
                 </div>
 
-                <div className="sm:border-l sm:border-zinc-200/85 sm:pl-6 dark:sm:border-zinc-800">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400">
+                <div className="sm:border-l sm:border-stone-200/85 sm:pl-6 dark:sm:border-stone-800">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400">
                     <Lock className="h-4 w-4" />
                   </div>
-                  <h2 className="ts-title mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <h2 className="ts-title mt-3 text-sm font-semibold text-stone-900 dark:text-stone-100">
                     Private to your team
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
                     Only members of your club or department can view your files.
                   </p>
                 </div>
@@ -251,15 +266,15 @@ export function LandingPage() {
             </div>
 
             {/* Right Visual Showcase Rail */}
-            <div className="animate-fade-in space-y-5 lg:col-span-5">
+            <div className="space-y-5 lg:col-span-5">
               {/* Showcase Card 1: Effortless Navigation */}
-              <div className="rounded-2xl border border-zinc-200/90 bg-white/85 p-5 shadow-xs backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/80">
-                <div className="rounded-xl border border-zinc-100 bg-zinc-50/90 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
-                  <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-                    <span className="font-medium text-zinc-700 dark:text-zinc-300">
+              <div className="animate-fade-in stagger-2 rounded-2xl border border-stone-200/90 bg-white/85 p-5 shadow-xs backdrop-blur-md dark:border-stone-800 dark:bg-stone-900/80">
+                <div className="rounded-xl border border-stone-100 bg-stone-50/90 p-3 dark:border-stone-800 dark:bg-stone-950/70">
+                  <div className="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400">
+                    <span className="font-medium text-stone-700 dark:text-stone-300">
                       CSE Dept / Semester Notes
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[10px] font-medium text-zinc-600 shadow-2xs dark:bg-zinc-900 dark:text-zinc-300">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[10px] font-medium text-stone-600 shadow-2xs dark:bg-stone-900 dark:text-stone-300">
                       <Search className="h-3 w-3" /> Quick find
                     </span>
                   </div>
@@ -270,40 +285,40 @@ export function LandingPage() {
                     ].map((row) => (
                       <div
                         key={row.name}
-                        className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-xs shadow-2xs dark:bg-zinc-900"
+                        className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-xs shadow-2xs dark:bg-stone-900"
                       >
                         <div className="flex min-w-0 items-center gap-2">
                           <FileText className={`h-3.5 w-3.5 shrink-0 ${row.color}`} />
-                          <span className="truncate font-medium text-zinc-800 dark:text-zinc-200">
+                          <span className="truncate font-medium text-stone-800 dark:text-stone-200">
                             {row.name}
                           </span>
                         </div>
-                        <span className="tabular-nums shrink-0 font-mono text-[11px] text-zinc-400">
+                        <span className="tabular-nums shrink-0 font-mono text-[11px] text-stone-400">
                           {row.meta}
                         </span>
                       </div>
                     ))}
                   </div>
                 </div>
-                <h3 className="ts-title mt-4 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <h3 className="ts-title mt-4 text-sm font-semibold text-stone-900 dark:text-stone-100">
                   Effortless navigation
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
                   Quickly filter folders, switch between club vaults, and restore older file
                   revisions without breaking your flow.
                 </p>
               </div>
 
-              {/* Showcase Card 2: Share with Ease (Dark translucent glass over warm/blue glow) */}
-              <div className="rounded-2xl border border-zinc-200/90 bg-white/85 p-5 shadow-xs backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/80">
-                <div className="relative overflow-hidden rounded-xl bg-zinc-950 p-4 text-white">
+              {/* Showcase Card 2: Share with Ease (Dark translucent glass over warm orange glow) */}
+              <div className="animate-fade-in stagger-3 rounded-2xl border border-stone-200/90 bg-white/85 p-5 shadow-xs backdrop-blur-md dark:border-stone-800 dark:bg-stone-900/80">
+                <div className="relative overflow-hidden rounded-xl bg-stone-950 p-4 text-white">
                   <div className="pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-amber-500/30 blur-2xl" />
                   <div className="pointer-events-none absolute -bottom-12 -left-8 h-36 w-36 rounded-full bg-orange-600/35 blur-2xl" />
 
                   <div className="relative space-y-2.5">
-                    <div className="flex items-center justify-between rounded-full bg-white/95 py-1 pr-1 pl-3 text-[11px] text-zinc-700 shadow-sm">
+                    <div className="flex items-center justify-between rounded-full bg-white/95 py-1 pr-1 pl-3 text-[11px] text-stone-700 shadow-sm">
                       <span className="truncate font-mono">coordinator@abes.ac.in</span>
-                      <span className="rounded-full bg-zinc-900 px-3 py-1 text-[10px] font-semibold text-white">
+                      <span className="rounded-full bg-stone-900 px-3 py-1 text-[10px] font-semibold text-white">
                         Invite
                       </span>
                     </div>
@@ -316,44 +331,44 @@ export function LandingPage() {
                           </span>
                           <div>
                             <div className="font-medium text-white">Ananya Verma</div>
-                            <div className="text-[10px] text-zinc-300">Org Admin · Upload &amp; Share</div>
+                            <div className="text-[10px] text-stone-300">Org Admin · Upload &amp; Share</div>
                           </div>
                         </div>
-                        <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200">
+                        <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-stone-200">
                           Active
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between border-t border-white/10 pt-1.5 text-[11px]">
                         <div className="flex items-center gap-2">
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-zinc-950">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-stone-950">
                             RG
                           </span>
                           <div>
                             <div className="font-medium text-white">Rohan Gupta</div>
-                            <div className="text-[10px] text-zinc-300">Member · Read &amp; Download</div>
+                            <div className="text-[10px] text-stone-300">Member · Read &amp; Download</div>
                           </div>
                         </div>
-                        <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200">
+                        <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-stone-200">
                           24h TTL
                         </span>
                       </div>
                     </div>
 
                     <div className="flex flex-wrap gap-2 pt-0.5">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-medium text-zinc-100 backdrop-blur-sm">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-medium text-stone-100 backdrop-blur-sm">
                         <FileCheck2 className="h-3 w-3 text-orange-300" /> Auto-expiring link
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-medium text-zinc-100 backdrop-blur-sm">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-medium text-stone-100 backdrop-blur-sm">
                         <Link2 className="h-3 w-3 text-orange-200" /> Revoke anytime
                       </span>
                     </div>
                   </div>
                 </div>
-                <h3 className="ts-title mt-4 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <h3 className="ts-title mt-4 text-sm font-semibold text-stone-900 dark:text-stone-100">
                   Share with ease
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
                   Manage club roles or create expiring links (1h, 24h, 7d, 30d) and revoke access
                   in one click.
                 </p>
@@ -366,7 +381,7 @@ export function LandingPage() {
       {/* Features & Live Empty Vault Showcase */}
       <section
         id="features"
-        className="border-t border-zinc-200/80 bg-white py-16 dark:border-zinc-800 dark:bg-zinc-900/40"
+        className="border-t border-stone-200/80 bg-white py-16 dark:border-stone-800 dark:bg-stone-900/40"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-center gap-10 lg:grid-cols-12">
@@ -374,10 +389,10 @@ export function LandingPage() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">
                 <UploadCloud className="h-3.5 w-3.5" /> Clean workspace experience
               </span>
-              <h2 className="ts-title mt-4 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+              <h2 className="ts-title mt-4 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-stone-50">
                 Built to invite action, not overwhelm.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
                 Every new club folder starts clean and ready for drag-and-drop uploads, so your
                 team always knows where to drop posters, reports, and class handouts.
               </p>
@@ -399,16 +414,16 @@ export function LandingPage() {
                   return (
                     <div
                       key={item.title}
-                      className="flex items-start gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/70"
+                      className="flex items-start gap-3 rounded-xl border border-stone-200/80 bg-stone-50/70 p-3.5 dark:border-stone-800 dark:bg-stone-900/70"
                     >
-                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-orange-600 shadow-2xs dark:bg-zinc-800 dark:text-orange-400">
+                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-orange-600 shadow-2xs dark:bg-stone-800 dark:text-orange-400">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                        <div className="text-xs font-semibold text-stone-900 dark:text-stone-100">
                           {item.title}
                         </div>
-                        <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                        <div className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
                           {item.text}
                         </div>
                       </div>
@@ -419,7 +434,7 @@ export function LandingPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-zinc-50 via-orange-50/30 to-amber-50/30 p-5 sm:p-7 dark:border-zinc-800 dark:from-zinc-950 dark:via-orange-950/20 dark:to-zinc-900">
+              <div className="rounded-3xl border border-stone-200/90 bg-gradient-to-br from-stone-50 via-orange-50/30 to-amber-50/30 p-5 sm:p-7 dark:border-stone-800 dark:from-stone-950 dark:via-orange-950/20 dark:to-stone-900">
                 <EmptyStateBox
                   variant="vault"
                   compact
@@ -438,17 +453,17 @@ export function LandingPage() {
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="border-t border-zinc-200/80 py-16 dark:border-zinc-800">
+      <section id="how-it-works" className="border-t border-stone-200/80 py-16 dark:border-stone-800">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="text-xs font-semibold tracking-wider text-orange-600 uppercase dark:text-orange-400">
                 How It Works
               </span>
-              <h2 className="ts-title mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+              <h2 className="ts-title mt-2 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-stone-50">
                 Simple for every club, coordinator, and student.
               </h2>
-              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
                 No setup headaches. Get your team organized and sharing files in minutes.
               </p>
             </div>
@@ -468,21 +483,21 @@ export function LandingPage() {
               return (
                 <div
                   key={node.title}
-                  className="relative flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
+                  className="relative flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
                       <Icon className="h-4 w-4" />
                     </div>
                     {i < 3 && (
-                      <ArrowRight className="hidden h-3.5 w-3.5 text-zinc-300 lg:block dark:text-zinc-600" />
+                      <ArrowRight className="hidden h-3.5 w-3.5 text-stone-300 lg:block dark:text-stone-600" />
                     )}
                   </div>
                   <div className="mt-3.5">
-                    <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <div className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                       {node.title}
                     </div>
-                    <div className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                    <div className="mt-1 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
                       {node.desc}
                     </div>
                   </div>
@@ -496,7 +511,7 @@ export function LandingPage() {
       {/* Privacy & Peace of Mind */}
       <section
         id="privacy"
-        className="border-t border-zinc-200/80 bg-white py-16 dark:border-zinc-800 dark:bg-zinc-900/40"
+        className="border-t border-stone-200/80 bg-white py-16 dark:border-stone-800 dark:bg-stone-900/40"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -526,15 +541,15 @@ export function LandingPage() {
               return (
                 <div
                   key={card.title}
-                  className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-900/70"
+                  className="rounded-xl border border-stone-200 bg-stone-50/70 p-5 dark:border-stone-800 dark:bg-stone-900/70"
                 >
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h3 className="ts-title mt-3.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <h3 className="ts-title mt-3.5 text-sm font-semibold text-stone-900 dark:text-stone-100">
                     {card.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-1.5 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
                     {card.desc}
                   </p>
                 </div>
@@ -542,8 +557,8 @@ export function LandingPage() {
             })}
           </div>
 
-          <footer className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-200 pt-8 sm:flex-row sm:items-center dark:border-zinc-800">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+          <footer className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-stone-200 pt-8 sm:flex-row sm:items-center dark:border-stone-800">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-stone-500 dark:text-stone-400">
               <BrandLogo variant="full" size="sm" />
               <span>· ABES Clubs &amp; Departments Cloud Vault</span>
             </div>
@@ -551,7 +566,7 @@ export function LandingPage() {
             <div className="flex items-center gap-4 text-xs font-medium">
               <Link
                 to="/auth"
-                className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                className="text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
               >
                 Sign in
               </Link>

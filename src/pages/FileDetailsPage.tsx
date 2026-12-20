@@ -79,6 +79,15 @@ export function FileDetailsPage() {
     loadDetails();
   }, [loadDetails]);
 
+  useEffect(() => {
+    if (!shareOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShareOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [shareOpen]);
+
   const canEdit = Boolean(file && (isOrgAdmin || file.created_by === profile?.id));
 
   const handleDownload = async () => {
@@ -156,7 +165,7 @@ export function FileDetailsPage() {
   return (
     <AppShell>
       {loading ? (
-        <div className="h-48 animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-800" />
+        <div className="h-48 animate-pulse rounded-xl bg-stone-200 dark:bg-stone-800" />
       ) : error || !file ? (
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
           {error || 'File not found.'}
@@ -171,7 +180,7 @@ export function FileDetailsPage() {
                     ? `/orgs/${orgId}/files/folder/${file.folder_id}`
                     : `/orgs/${orgId}/files`
                 }
-                className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Files</span>
@@ -184,7 +193,7 @@ export function FileDetailsPage() {
                       aria-label="File name"
                       value={draftName}
                       onChange={(e) => setDraftName(e.target.value)}
-                      className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1 text-base font-semibold outline-none focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-900"
+                      className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-base font-semibold outline-none focus:border-orange-600 dark:border-stone-700 dark:bg-stone-900"
                     />
                     <button
                       type="button"
@@ -201,7 +210,7 @@ export function FileDetailsPage() {
                         setDraftName(file.name);
                       }}
                       aria-label="Cancel rename"
-                      className="rounded-lg border border-zinc-200 bg-white p-1.5 dark:border-zinc-700 dark:bg-zinc-900"
+                      className="rounded-lg border border-stone-200 bg-white p-1.5 dark:border-stone-700 dark:bg-stone-900"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -213,7 +222,7 @@ export function FileDetailsPage() {
                       <button
                         type="button"
                         onClick={() => setRenaming(true)}
-                        className="rounded-md p-1 text-zinc-400 hover:bg-zinc-200/60 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="rounded-md p-1 text-stone-400 hover:bg-stone-200/60 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-stone-100"
                         title="Rename file"
                         aria-label="Rename file"
                       >
@@ -223,7 +232,7 @@ export function FileDetailsPage() {
                   </>
                 )}
               </div>
-              <div className="text-xs text-zinc-500 dark:text-zinc-400">
+              <div className="text-xs text-stone-500 dark:text-stone-400">
                 Root{breadcrumbs.map((b) => ` / ${b.name}`).join('')} / {file.name}
               </div>
             </div>
@@ -232,11 +241,11 @@ export function FileDetailsPage() {
               <button
                 type="button"
                 onClick={() => void handleToggleStar()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-medium hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:hover:bg-stone-800"
               >
                 <Star
                   className={`h-3.5 w-3.5 ${
-                    file.is_starred ? 'fill-amber-400 text-amber-400' : 'text-zinc-400'
+                    file.is_starred ? 'fill-amber-400 text-amber-400' : 'text-stone-400'
                   }`}
                 />
                 <span>{file.is_starred ? 'Starred' : 'Star'}</span>
@@ -251,7 +260,7 @@ export function FileDetailsPage() {
               </button>
               <Link
                 to={`/orgs/${orgId}/files/${file.id}/versions`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-medium hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:hover:bg-stone-800"
               >
                 <History className="h-3.5 w-3.5" />
                 <span>Versions ({versionsCount})</span>
@@ -263,7 +272,7 @@ export function FileDetailsPage() {
                     setShareOpen(true);
                     setShareUrl(null);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-medium hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:hover:bg-stone-800"
                 >
                   <Share2 className="h-3.5 w-3.5" />
                   <span>Share</span>
@@ -273,7 +282,7 @@ export function FileDetailsPage() {
                 <button
                   type="button"
                   onClick={() => void handleDelete()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 py-2 text-xs font-medium text-rose-700 hover:bg-rose-50 dark:border-rose-900/60 dark:bg-zinc-900 dark:text-rose-400 dark:hover:bg-rose-950/40"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 py-2 text-xs font-medium text-rose-700 hover:bg-rose-50 dark:border-rose-900/60 dark:bg-stone-900 dark:text-rose-400 dark:hover:bg-rose-950/40"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Delete</span>
@@ -283,10 +292,10 @@ export function FileDetailsPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-3">
-            <div className="rounded-xl border border-zinc-200 bg-white p-5 lg:col-span-2 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="rounded-xl border border-stone-200 bg-white p-5 lg:col-span-2 dark:border-stone-800 dark:bg-stone-900">
               <h2 className="ts-title text-sm">Preview</h2>
               {previewUrl ? (
-                <div className="mt-4 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
+                <div className="mt-4 overflow-hidden rounded-lg border border-stone-200 bg-stone-50 dark:border-stone-800 dark:bg-stone-950">
                   <img
                     src={previewUrl}
                     alt={file.name}
@@ -294,54 +303,54 @@ export function FileDetailsPage() {
                   />
                 </div>
               ) : (
-                <div className="mt-4 flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-200 py-16 text-center dark:border-zinc-800">
+                <div className="mt-4 flex flex-col items-center justify-center rounded-lg border border-dashed border-stone-200 py-16 text-center dark:border-stone-800">
                   <div className="rounded-full bg-orange-50 p-3 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
                     <FileText className="h-7 w-7" />
                   </div>
                   <p className="mt-3 text-sm font-medium">{file.name}</p>
-                  <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
                     {file.mime_type} · Signed download URL valid for 60 seconds
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="space-y-4 rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="space-y-4 rounded-xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
               <h2 className="ts-title text-sm">Details</h2>
-              <dl className="tabular-nums divide-y divide-zinc-100 text-xs dark:divide-zinc-800">
+              <dl className="tabular-nums divide-y divide-stone-100 text-xs dark:divide-stone-800">
                 <div className="flex justify-between gap-2 py-2.5">
-                  <dt className="text-zinc-500 dark:text-zinc-400">Current version</dt>
+                  <dt className="text-stone-500 dark:text-stone-400">Current version</dt>
                   <dd className="font-mono font-medium">v{file.current_version_number}</dd>
                 </div>
                 <div className="flex justify-between gap-2 py-2.5">
-                  <dt className="text-zinc-500 dark:text-zinc-400">Size</dt>
+                  <dt className="text-stone-500 dark:text-stone-400">Size</dt>
                   <dd className="font-mono">{formatBytes(file.size_bytes)}</dd>
                 </div>
                 <div className="flex justify-between gap-2 py-2.5">
-                  <dt className="text-zinc-500 dark:text-zinc-400">MIME type</dt>
+                  <dt className="text-stone-500 dark:text-stone-400">MIME type</dt>
                   <dd className="truncate font-mono">{file.mime_type}</dd>
                 </div>
                 <div className="flex justify-between gap-2 py-2.5">
-                  <dt className="text-zinc-500 dark:text-zinc-400">Uploaded by</dt>
+                  <dt className="text-stone-500 dark:text-stone-400">Uploaded by</dt>
                   <dd className="truncate">
                     {file.uploader?.full_name || file.uploader?.email || 'Member'}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2 py-2.5">
-                  <dt className="text-zinc-500 dark:text-zinc-400">Created</dt>
+                  <dt className="text-stone-500 dark:text-stone-400">Created</dt>
                   <dd>{new Date(file.created_at).toLocaleDateString()}</dd>
                 </div>
                 <div className="flex justify-between gap-2 py-2.5">
-                  <dt className="text-zinc-500 dark:text-zinc-400">Modified</dt>
+                  <dt className="text-stone-500 dark:text-stone-400">Modified</dt>
                   <dd>{new Date(file.updated_at).toLocaleDateString()}</dd>
                 </div>
               </dl>
 
               {canEdit && (
-                <div className="border-t border-zinc-100 pt-4 dark:border-zinc-800">
+                <div className="border-t border-stone-100 pt-4 dark:border-stone-800">
                   <label
                     htmlFor="move-folder-select"
-                    className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                    className="mb-1.5 block text-xs font-medium text-stone-700 dark:text-stone-300"
                   >
                     Move to folder
                   </label>
@@ -352,7 +361,7 @@ export function FileDetailsPage() {
                       setMoveFolderId(e.target.value);
                       void handleMove(e.target.value);
                     }}
-                    className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-2 text-xs outline-none focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
+                    className="w-full rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-2 text-xs outline-none focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
                   >
                     <option value="">Root</option>
                     {folders.map((f) => (
@@ -369,12 +378,23 @@ export function FileDetailsPage() {
       )}
 
       {shareOpen && file && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/40 p-4 backdrop-blur-xs">
-          <div className="animate-modal-in w-full max-w-md rounded-xl border border-zinc-200 bg-white p-5 shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+        <div
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-stone-950/45 p-4 backdrop-blur-xs"
+          onClick={() => setShareOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="details-share-title"
+            onClick={(e) => e.stopPropagation()}
+            className="animate-modal-in w-full max-w-md rounded-2xl border border-stone-200 bg-white p-5 shadow-xl dark:border-stone-800 dark:bg-stone-900"
+          >
             <div className="flex items-center justify-between">
-              <h3 className="ts-title text-sm">Create share link</h3>
+              <h3 id="details-share-title" className="ts-title text-sm">
+                Create share link
+              </h3>
               <button type="button" onClick={() => setShareOpen(false)} aria-label="Close">
-                <X className="h-4 w-4 text-zinc-400" />
+                <X className="h-4 w-4 text-stone-400" />
               </button>
             </div>
             {!shareUrl ? (
@@ -388,7 +408,7 @@ export function FileDetailsPage() {
                       className={`rounded-lg border px-3 py-2 text-xs font-medium ${
                         shareDuration === dur
                           ? 'border-orange-600 bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300'
-                          : 'border-zinc-200 dark:border-zinc-700'
+                          : 'border-stone-200 dark:border-stone-700'
                       }`}
                     >
                       {SHARE_DURATION_LABELS[dur]}
@@ -399,7 +419,7 @@ export function FileDetailsPage() {
                   <button
                     type="button"
                     onClick={() => setShareOpen(false)}
-                    className="rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium dark:border-zinc-700"
+                    className="rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-medium dark:border-stone-700"
                   >
                     Cancel
                   </button>
@@ -414,7 +434,7 @@ export function FileDetailsPage() {
               </div>
             ) : (
               <div className="mt-4 space-y-3">
-                <div className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-700 dark:bg-zinc-950">
+                <div className="flex items-center gap-2 rounded-lg border border-stone-200 bg-stone-50 p-2 dark:border-stone-700 dark:bg-stone-950">
                   <input
                     readOnly
                     aria-label="Share URL"

@@ -54,7 +54,7 @@ function FileIcon({ mime, name }: { mime: string; name: string }) {
   }
   if (m.startsWith('video/') || m.startsWith('audio/')) {
     return (
-      <div className="rounded-md bg-violet-50 p-1.5 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400">
+      <div className="rounded-md bg-rose-50 p-1.5 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">
         <FileVideo className="h-4 w-4" />
       </div>
     );
@@ -68,7 +68,7 @@ function FileIcon({ mime, name }: { mime: string; name: string }) {
   }
   if (/\.(ts|tsx|js|py|java|cpp|json|sql|md)$/.test(n)) {
     return (
-      <div className="rounded-md bg-sky-50 p-1.5 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400">
+      <div className="rounded-md bg-stone-200/80 p-1.5 text-stone-700 dark:bg-stone-800 dark:text-stone-300">
         <FileCode2 className="h-4 w-4" />
       </div>
     );
@@ -94,6 +94,7 @@ export function FileExplorerPage() {
   const [tab, setTab] = useState<'browse' | 'recent' | 'starred'>('browse');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [category, setCategory] = useState<FileCategory>('all');
   const [sortField, setSortField] = useState<SortField>('date');
   const [sortOrder, setSortOrder] = useState<SortOrder>('desc');
@@ -117,6 +118,13 @@ export function FileExplorerPage() {
   const [creatingShare, setCreatingShare] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const requestIdRef = useRef(0);
+
+  // Debounce search queries to prevent firing an API request on every keystroke
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedSearch(search.trim()), 220);
+    return () => window.clearTimeout(timer);
+  }, [search]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -131,6 +139,7 @@ export function FileExplorerPage() {
 
   const loadExplorer = useCallback(async () => {
     if (!orgId) return;
+    const reqId = ++requestIdRef.current;
     setLoading(true);
     setError(null);
     try {
@@ -139,7 +148,7 @@ export function FileExplorerPage() {
         api.listFiles({
           organizationId: orgId,
           folderId: tab === 'browse' ? folderId || null : undefined,
-          search: search.trim() || undefined,
+          search: debouncedSearch || undefined,
           category,
           sort: sortField,
           order: sortOrder,
@@ -147,21 +156,23 @@ export function FileExplorerPage() {
           recent: tab === 'recent',
         }),
       ]);
+      if (reqId !== requestIdRef.current) return;
       setAllFolders(foldersRes.folders);
       setFiles(filesRes.files);
     } catch (err) {
+      if (reqId !== requestIdRef.current) return;
       setError(err instanceof Error ? err.message : 'Failed to load files.');
     } finally {
-      setLoading(false);
+      if (reqId === requestIdRef.current) setLoading(false);
     }
-  }, [orgId, folderId, tab, search, category, sortField, sortOrder]);
+  }, [orgId, folderId, tab, debouncedSearch, category, sortField, sortOrder]);
 
   useEffect(() => {
     loadExplorer();
   }, [loadExplorer]);
 
   const currentFolders =
-    tab === 'browse' && !search.trim() && category === 'all'
+    tab === 'browse' && !debouncedSearch && category === 'all'
       ? allFolders.filter((f) => (folderId ? f.parent_id === folderId : f.parent_id === null))
       : [];
 
@@ -336,24 +347,24 @@ export function FileExplorerPage() {
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
       >
-        <div className="flex flex-col justify-between gap-4 border-b border-zinc-200 pb-5 sm:flex-row sm:items-end dark:border-zinc-800">
+        <div className="flex flex-col justify-between gap-4 border-b border-stone-200 pb-5 sm:flex-row sm:items-end dark:border-stone-800">
           <div>
-            <h1 className="ts-title text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <h1 className="ts-title text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
               Files
             </h1>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              Browse folders, upload new objects, and generate expiring links.
+            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+              Browse folders, upload files, and create expiring share links.
             </p>
           </div>
           {canUpload && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">
+              <span className="text-xs text-stone-500 dark:text-stone-400">
                 Max {MAX_FILE_SIZE_MB} MB per file
               </span>
               <button
                 type="button"
                 onClick={() => setNewFolderOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800"
               >
                 <FolderPlus className="h-3.5 w-3.5" />
                 <span>New folder</span>
@@ -383,15 +394,15 @@ export function FileExplorerPage() {
         </div>
 
         {uploadProgress && (
-          <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="tabular-nums flex justify-between text-xs font-medium text-zinc-800 dark:text-zinc-200">
+          <div className="rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
+            <div className="tabular-nums flex justify-between text-xs font-medium text-stone-800 dark:text-stone-200">
               <span>Uploading {uploadProgress.fileName}</span>
               <span>{uploadProgress.percent}%</span>
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
               <div
-                className="h-full rounded-full bg-orange-600 transition-[width] dark:bg-orange-500"
-                style={{ width: `${uploadProgress.percent}%` }}
+                className="progress-gpu h-full w-full rounded-full bg-orange-600 dark:bg-orange-500"
+                style={{ transform: `scaleX(${uploadProgress.percent / 100})` }}
               />
             </div>
           </div>
@@ -406,7 +417,7 @@ export function FileExplorerPage() {
         {/* Single unified toolbar + segmented tabs */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-lg border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="inline-flex rounded-lg border border-stone-200 bg-white p-1 dark:border-stone-800 dark:bg-stone-900">
               {(['browse', 'recent', 'starred'] as const).map((t) => (
                 <button
                   key={t}
@@ -415,7 +426,7 @@ export function FileExplorerPage() {
                   className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
                     tab === t
                       ? 'bg-orange-600 text-white'
-                      : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                      : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100'
                   }`}
                 >
                   {t === 'browse' ? 'All files' : t}
@@ -425,22 +436,35 @@ export function FileExplorerPage() {
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative w-full sm:w-auto">
-                <Search className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 text-zinc-400" />
+                <Search className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 text-stone-400" />
                 <input
                   type="text"
                   aria-label="Search files"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search..."
-                  className="w-full rounded-lg border border-zinc-200 bg-white py-1.5 pr-2.5 pl-8 text-xs outline-none transition-colors focus:border-orange-600 sm:w-52 dark:border-zinc-800 dark:bg-zinc-900 dark:focus:border-orange-500"
+                  placeholder="Search files..."
+                  className="w-full rounded-lg border border-stone-200 bg-white py-1.5 pr-7 pl-8 text-xs outline-none transition-colors focus:border-orange-600 sm:w-52 dark:border-stone-800 dark:bg-stone-900 dark:focus:border-orange-500"
                 />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearch('');
+                      setDebouncedSearch('');
+                    }}
+                    aria-label="Clear search"
+                    className="absolute top-1 right-1 rounded p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800 dark:hover:text-stone-200"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
               </div>
 
               <select
                 aria-label="Filter by file type"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as FileCategory)}
-                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-orange-600 dark:border-zinc-800 dark:bg-zinc-900"
+                className="rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-orange-600 dark:border-stone-800 dark:bg-stone-900"
               >
                 <option value="all">All types</option>
                 <option value="document">Documents</option>
@@ -454,7 +478,7 @@ export function FileExplorerPage() {
                 aria-label="Sort files by"
                 value={sortField}
                 onChange={(e) => setSortField(e.target.value as SortField)}
-                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-orange-600 dark:border-zinc-800 dark:bg-zinc-900"
+                className="rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-orange-600 dark:border-stone-800 dark:bg-stone-900"
               >
                 <option value="date">Date</option>
                 <option value="name">Name</option>
@@ -464,21 +488,21 @@ export function FileExplorerPage() {
               <button
                 type="button"
                 onClick={() => setSortOrder((o) => (o === 'asc' ? 'desc' : 'asc'))}
-                className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs text-stone-600 transition-colors hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800"
                 title="Toggle sort direction"
               >
                 <ArrowDownUp className="h-3.5 w-3.5" />
                 <span>{sortOrder === 'asc' ? 'Asc' : 'Desc'}</span>
               </button>
 
-              <div className="flex overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="flex overflow-hidden rounded-lg border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
                 <button
                   type="button"
                   onClick={() => setViewMode('list')}
                   className={`p-1.5 transition-colors ${
                     viewMode === 'list'
                       ? 'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400'
-                      : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
+                      : 'text-stone-400 hover:text-stone-700 dark:hover:text-stone-200'
                   }`}
                   title="List view"
                   aria-label="List view"
@@ -491,7 +515,7 @@ export function FileExplorerPage() {
                   className={`p-1.5 transition-colors ${
                     viewMode === 'grid'
                       ? 'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400'
-                      : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
+                      : 'text-stone-400 hover:text-stone-700 dark:hover:text-stone-200'
                   }`}
                   title="Grid view"
                   aria-label="Grid view"
@@ -502,24 +526,24 @@ export function FileExplorerPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
             <div className="flex flex-wrap items-center gap-1">
               {tab === 'browse' ? (
                 <>
                   <button
                     type="button"
                     onClick={() => navigate(`/orgs/${orgId}/files`)}
-                    className="font-medium hover:text-zinc-900 dark:hover:text-zinc-100"
+                    className="font-medium hover:text-stone-900 dark:hover:text-stone-100"
                   >
                     Root
                   </button>
                   {breadcrumbs.map((b) => (
                     <div key={b.id} className="flex items-center gap-1">
-                      <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
+                      <ChevronRight className="h-3.5 w-3.5 text-stone-400" />
                       <button
                         type="button"
                         onClick={() => navigate(`/orgs/${orgId}/files/folder/${b.id}`)}
-                        className="font-medium hover:text-zinc-900 dark:hover:text-zinc-100"
+                        className="font-medium hover:text-stone-900 dark:hover:text-stone-100"
                       >
                         {b.name}
                       </button>
@@ -540,7 +564,7 @@ export function FileExplorerPage() {
         {loading ? (
           <div className="space-y-2">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-12 animate-pulse rounded-xl bg-zinc-200/70 dark:bg-zinc-900" />
+              <div key={i} className="h-12 animate-pulse rounded-xl bg-stone-200/70 dark:bg-stone-900" />
             ))}
           </div>
         ) : error ? (
@@ -607,7 +631,7 @@ export function FileExplorerPage() {
             {currentFolders.map((folder) => (
               <div
                 key={folder.id}
-                className="group flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3.5 transition-[border-color,box-shadow] hover:border-orange-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-orange-800"
+                className="group flex items-center justify-between rounded-xl border border-stone-200 bg-white px-4 py-3.5 transition-[border-color,box-shadow] hover:border-orange-300 hover:shadow-sm dark:border-stone-800 dark:bg-stone-900 dark:hover:border-orange-800"
               >
                 <button
                   type="button"
@@ -615,7 +639,7 @@ export function FileExplorerPage() {
                   className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                 >
                   <FolderIcon className="h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" />
-                  <span className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  <span className="truncate text-sm font-medium text-stone-900 dark:text-stone-100">
                     {folder.name}
                   </span>
                 </button>
@@ -623,7 +647,7 @@ export function FileExplorerPage() {
                   <button
                     type="button"
                     onClick={() => void handleDeleteFolder(folder)}
-                    className="rounded-lg p-1 text-zinc-400 opacity-0 transition-opacity hover:text-rose-600 group-hover:opacity-100"
+                    className="rounded-lg p-1 text-stone-400 opacity-0 transition-opacity hover:text-rose-600 group-hover:opacity-100"
                     title="Delete folder"
                     aria-label={`Delete folder ${folder.name}`}
                   >
@@ -638,7 +662,7 @@ export function FileExplorerPage() {
               return (
                 <div
                   key={file.id}
-                  className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 transition-[border-color,box-shadow] hover:border-orange-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-orange-800"
+                  className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 transition-[border-color,box-shadow] hover:border-orange-300 hover:shadow-sm dark:border-stone-800 dark:bg-stone-900 dark:hover:border-orange-800"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -646,7 +670,7 @@ export function FileExplorerPage() {
                       <button
                         type="button"
                         onClick={() => void handleToggleStar(file)}
-                        className="text-zinc-400 transition-colors hover:text-amber-500"
+                        className="text-stone-400 transition-colors hover:text-amber-500"
                         title="Toggle star"
                         aria-label={`Star ${file.name}`}
                       >
@@ -659,21 +683,21 @@ export function FileExplorerPage() {
                     </div>
                     <Link
                       to={`/orgs/${orgId}/files/${file.id}`}
-                      className="mt-3 block truncate text-sm font-medium text-zinc-900 hover:text-orange-600 hover:underline dark:text-zinc-100 dark:hover:text-orange-400"
+                      className="mt-3 block truncate text-sm font-medium text-stone-900 hover:text-orange-600 hover:underline dark:text-stone-100 dark:hover:text-orange-400"
                     >
                       {file.name}
                     </Link>
-                    <div className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                    <div className="tabular-nums mt-1 text-xs text-stone-500 dark:text-stone-400">
                       {formatBytes(file.size_bytes)} · v{file.current_version_number}
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-2.5 dark:border-zinc-800">
+                  <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-2.5 dark:border-stone-800">
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
                         onClick={() => void handleDownload(file)}
-                        className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="rounded-lg p-1.5 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-stone-100"
                         title="Download"
                         aria-label={`Download ${file.name}`}
                       >
@@ -681,7 +705,7 @@ export function FileExplorerPage() {
                       </button>
                       <Link
                         to={`/orgs/${orgId}/files/${file.id}/versions`}
-                        className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="rounded-lg p-1.5 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-stone-100"
                         title="Versions"
                         aria-label={`Version history for ${file.name}`}
                       >
@@ -694,7 +718,7 @@ export function FileExplorerPage() {
                             setShareTarget(file);
                             setGeneratedShareUrl(null);
                           }}
-                          className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                          className="rounded-lg p-1.5 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-stone-100"
                           title="Share"
                           aria-label={`Share ${file.name}`}
                         >
@@ -706,7 +730,7 @@ export function FileExplorerPage() {
                       <button
                         type="button"
                         onClick={() => void handleDeleteFile(file)}
-                        className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50"
+                        className="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50"
                         title="Delete"
                         aria-label={`Delete ${file.name}`}
                       >
@@ -719,9 +743,9 @@ export function FileExplorerPage() {
             })}
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
             <table className="tabular-nums w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
+              <thead className="border-b border-stone-200 bg-stone-50 text-xs font-medium text-stone-500 dark:border-stone-800 dark:bg-stone-950/60 dark:text-stone-400">
                 <tr>
                   <th className="py-3 pl-5 pr-4">Name</th>
                   <th className="px-3 py-3">Version</th>
@@ -730,25 +754,25 @@ export function FileExplorerPage() {
                   <th className="py-3 pl-3 pr-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+              <tbody className="divide-y divide-stone-100 dark:divide-stone-800/80">
                 {currentFolders.map((folder) => (
                   <tr
                     key={folder.id}
-                    className="transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-950/40"
+                    className="transition-colors hover:bg-stone-50/70 dark:hover:bg-stone-950/40"
                   >
                     <td className="py-3 pl-5 pr-4">
                       <button
                         type="button"
                         onClick={() => navigate(`/orgs/${orgId}/files/folder/${folder.id}`)}
-                        className="flex items-center gap-2.5 font-medium text-zinc-900 hover:text-orange-600 hover:underline dark:text-zinc-100 dark:hover:text-orange-400"
+                        className="flex items-center gap-2.5 font-medium text-stone-900 hover:text-orange-600 hover:underline dark:text-stone-100 dark:hover:text-orange-400"
                       >
                         <FolderIcon className="h-4 w-4 text-orange-600 dark:text-orange-400" />
                         <span>{folder.name}</span>
                       </button>
                     </td>
-                    <td className="px-3 py-3 text-xs text-zinc-400">Folder</td>
-                    <td className="px-3 py-3 text-xs text-zinc-400">—</td>
-                    <td className="px-3 py-3 text-xs text-zinc-500 dark:text-zinc-400">
+                    <td className="px-3 py-3 text-xs text-stone-400">Folder</td>
+                    <td className="px-3 py-3 text-xs text-stone-400">—</td>
+                    <td className="px-3 py-3 text-xs text-stone-500 dark:text-stone-400">
                       {new Date(folder.created_at).toLocaleDateString()}
                     </td>
                     <td className="py-3 pl-3 pr-5 text-right">
@@ -756,7 +780,7 @@ export function FileExplorerPage() {
                         <button
                           type="button"
                           onClick={() => void handleDeleteFolder(folder)}
-                          className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50"
+                          className="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50"
                           title="Delete folder"
                           aria-label={`Delete folder ${folder.name}`}
                         >
@@ -772,14 +796,14 @@ export function FileExplorerPage() {
                   return (
                     <tr
                       key={file.id}
-                      className="transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-950/40"
+                      className="transition-colors hover:bg-stone-50/70 dark:hover:bg-stone-950/40"
                     >
                       <td className="py-3 pl-5 pr-4">
                         <div className="flex items-center gap-2.5">
                           <button
                             type="button"
                             onClick={() => void handleToggleStar(file)}
-                            className="text-zinc-300 transition-colors hover:text-amber-500 dark:text-zinc-600"
+                            className="text-stone-300 transition-colors hover:text-amber-500 dark:text-stone-600"
                             title="Toggle star"
                             aria-label={`Star ${file.name}`}
                           >
@@ -792,19 +816,19 @@ export function FileExplorerPage() {
                           <FileIcon mime={file.mime_type} name={file.name} />
                           <Link
                             to={`/orgs/${orgId}/files/${file.id}`}
-                            className="font-medium text-zinc-900 hover:text-orange-600 hover:underline dark:text-zinc-100 dark:hover:text-orange-400"
+                            className="font-medium text-stone-900 hover:text-orange-600 hover:underline dark:text-stone-100 dark:hover:text-orange-400"
                           >
                             {file.name}
                           </Link>
                         </div>
                       </td>
-                      <td className="px-3 py-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                      <td className="px-3 py-3 font-mono text-xs text-stone-500 dark:text-stone-400">
                         v{file.current_version_number}
                       </td>
-                      <td className="px-3 py-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                      <td className="px-3 py-3 font-mono text-xs text-stone-500 dark:text-stone-400">
                         {formatBytes(file.size_bytes)}
                       </td>
-                      <td className="px-3 py-3 text-xs text-zinc-500 dark:text-zinc-400">
+                      <td className="px-3 py-3 text-xs text-stone-500 dark:text-stone-400">
                         {new Date(file.updated_at).toLocaleDateString()}
                       </td>
                       <td className="py-3 pl-3 pr-5">
@@ -812,7 +836,7 @@ export function FileExplorerPage() {
                           <button
                             type="button"
                             onClick={() => void handleDownload(file)}
-                            className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                            className="rounded-lg p-1.5 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-stone-100"
                             title="Download"
                             aria-label={`Download ${file.name}`}
                           >
@@ -820,7 +844,7 @@ export function FileExplorerPage() {
                           </button>
                           <Link
                             to={`/orgs/${orgId}/files/${file.id}/versions`}
-                            className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                            className="rounded-lg p-1.5 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-stone-100"
                             title="Versions"
                             aria-label={`Version history for ${file.name}`}
                           >
@@ -833,7 +857,7 @@ export function FileExplorerPage() {
                                 setShareTarget(file);
                                 setGeneratedShareUrl(null);
                               }}
-                              className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                              className="rounded-lg p-1.5 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-stone-100"
                               title="Share"
                               aria-label={`Share ${file.name}`}
                             >
@@ -844,7 +868,7 @@ export function FileExplorerPage() {
                             <button
                               type="button"
                               onClick={() => void handleDeleteFile(file)}
-                              className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50"
+                              className="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50"
                               title="Delete"
                               aria-label={`Delete ${file.name}`}
                             >
@@ -863,17 +887,26 @@ export function FileExplorerPage() {
       </div>
 
       {newFolderOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/50 p-4 backdrop-blur-[1px]">
-          <div className="animate-modal-in w-full max-w-sm rounded-xl border border-zinc-200 bg-white p-5 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+        <div
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4 backdrop-blur-xs"
+          onClick={() => setNewFolderOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="new-folder-title"
+            onClick={(e) => e.stopPropagation()}
+            className="animate-modal-in w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-5 shadow-xl dark:border-stone-800 dark:bg-stone-900"
+          >
             <div className="flex items-center justify-between">
-              <h3 className="ts-title text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <h3 id="new-folder-title" className="ts-title text-sm font-semibold text-stone-900 dark:text-stone-100">
                 Create folder
               </h3>
               <button
                 type="button"
                 onClick={() => setNewFolderOpen(false)}
                 aria-label="Close"
-                className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800"
+                className="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -891,13 +924,13 @@ export function FileExplorerPage() {
                 if (e.key === 'Enter') void handleCreateFolder();
               }}
               placeholder="e.g. Semester Notes"
-              className="mt-3 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-orange-500"
+              className="mt-3 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950 dark:focus:border-orange-500"
             />
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setNewFolderOpen(false)}
-                className="rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
               >
                 Cancel
               </button>
@@ -914,23 +947,32 @@ export function FileExplorerPage() {
       )}
 
       {shareTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/50 p-4 backdrop-blur-[1px]">
-          <div className="animate-modal-in w-full max-w-md rounded-xl border border-zinc-200 bg-white p-5 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+        <div
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4 backdrop-blur-xs"
+          onClick={() => setShareTarget(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="share-file-title"
+            onClick={(e) => e.stopPropagation()}
+            className="animate-modal-in w-full max-w-md rounded-2xl border border-stone-200 bg-white p-5 shadow-xl dark:border-stone-800 dark:bg-stone-900"
+          >
             <div className="flex items-center justify-between">
-              <h3 className="ts-title text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <h3 id="share-file-title" className="ts-title text-sm font-semibold text-stone-900 dark:text-stone-100">
                 Share &ldquo;{shareTarget.name}&rdquo;
               </h3>
               <button
                 type="button"
                 onClick={() => setShareTarget(null)}
                 aria-label="Close"
-                className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800"
+                className="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              Generates a 256-bit random token (only its SHA-256 hash is stored). Downloads expire in 60 seconds.
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+              Anyone with this link can download the file until it expires. You can revoke access anytime.
             </p>
 
             {!generatedShareUrl ? (
@@ -944,7 +986,7 @@ export function FileExplorerPage() {
                       className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                         shareDuration === dur
                           ? 'border-orange-600 bg-orange-600 text-white'
-                          : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
+                          : 'border-stone-200 text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800'
                       }`}
                     >
                       {SHARE_DURATION_LABELS[dur]}
@@ -955,7 +997,7 @@ export function FileExplorerPage() {
                   <button
                     type="button"
                     onClick={() => setShareTarget(null)}
-                    className="rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    className="rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
                   >
                     Close
                   </button>
@@ -971,7 +1013,7 @@ export function FileExplorerPage() {
               </div>
             ) : (
               <div className="mt-4 space-y-3">
-                <div className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-700 dark:bg-zinc-950">
+                <div className="flex items-center gap-2 rounded-lg border border-stone-200 bg-stone-50 p-2 dark:border-stone-700 dark:bg-stone-950">
                   <input
                     type="text"
                     readOnly

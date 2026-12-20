@@ -160,13 +160,21 @@ export function OrganizationsPage() {
           />
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredOrgs.map((org) => {
+            {filteredOrgs.map((org, idx) => {
               const suspended = org.status === 'suspended';
+              const staggerClass =
+                idx === 0
+                  ? 'stagger-1'
+                  : idx === 1
+                    ? 'stagger-2'
+                    : idx === 2
+                      ? 'stagger-3'
+                      : 'stagger-4';
 
               return (
                 <div
                   key={org.id}
-                  className="org-card-mesh group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200/90 p-5 shadow-2xs transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-orange-300/90 hover:shadow-md dark:border-stone-800 dark:hover:border-orange-800/70"
+                  className={`org-card-mesh card-lift animate-fade-in ${staggerClass} group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200/90 p-5 shadow-2xs hover:border-orange-300/90 hover:shadow-md dark:border-stone-800 dark:hover:border-orange-800/70`}
                 >
                   <div>
                     {/* Top row: Type + Role */}

@@ -40,12 +40,12 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             width="104"
             height="68"
             rx="14"
-            className="fill-white/60 stroke-zinc-300/80 dark:fill-zinc-800/50 dark:stroke-zinc-700/80"
+            className="fill-white/60 stroke-stone-300/80 dark:fill-stone-800/50 dark:stroke-stone-700/80"
             strokeWidth="1.2"
           />
-          <rect x="44" y="34" width="52" height="6" rx="3" className="fill-zinc-300/70 dark:fill-zinc-600/70" />
-          <rect x="44" y="47" width="38" height="5" rx="2.5" className="fill-zinc-200/80 dark:fill-zinc-700/80" />
-          <rect x="44" y="59" width="60" height="5" rx="2.5" className="fill-zinc-200/60 dark:fill-zinc-700/60" />
+          <rect x="44" y="34" width="52" height="6" rx="3" className="fill-stone-300/70 dark:fill-stone-600/70" />
+          <rect x="44" y="47" width="38" height="5" rx="2.5" className="fill-stone-200/80 dark:fill-stone-700/80" />
+          <rect x="44" y="59" width="60" height="5" rx="2.5" className="fill-stone-200/60 dark:fill-stone-700/60" />
           {/* Frosted magnifying glass overlay */}
           <circle
             cx="118"
@@ -69,7 +69,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
   if (variant === 'shares') {
     return (
       <div className="relative mx-auto flex h-28 w-44 items-center justify-center">
-        <div className="absolute inset-x-4 top-3 bottom-3 rounded-full bg-indigo-500/12 blur-xl dark:bg-indigo-400/15" />
+        <div className="absolute inset-x-4 top-3 bottom-3 rounded-full bg-orange-500/12 blur-xl dark:bg-orange-400/15" />
         <svg
           viewBox="0 0 180 112"
           fill="none"
@@ -82,7 +82,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             width="136"
             height="56"
             rx="16"
-            className="fill-white/60 stroke-zinc-300/80 dark:fill-zinc-800/50 dark:stroke-zinc-700/80"
+            className="fill-white/60 stroke-stone-300/80 dark:fill-stone-800/50 dark:stroke-stone-700/80"
             strokeWidth="1.2"
             strokeDasharray="4 4"
           />
@@ -118,7 +118,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             width="50"
             height="68"
             rx="10"
-            className="fill-white/70 stroke-zinc-300/80 dark:fill-zinc-800/60 dark:stroke-zinc-700"
+            className="fill-white/70 stroke-stone-300/80 dark:fill-stone-800/60 dark:stroke-stone-700"
             strokeWidth="1.2"
           />
           <rect
@@ -127,12 +127,12 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             width="70"
             height="78"
             rx="12"
-            className="fill-white/85 stroke-orange-300/80 dark:fill-zinc-900/75 dark:stroke-orange-700/70"
+            className="fill-white/85 stroke-orange-300/80 dark:fill-stone-900/75 dark:stroke-orange-700/70"
             strokeWidth="1.2"
           />
           <rect x="90" y="30" width="42" height="8" rx="4" className="fill-orange-500/25" />
-          <rect x="90" y="46" width="28" height="6" rx="3" className="fill-zinc-300/70 dark:fill-zinc-700" />
-          <rect x="90" y="58" width="36" height="6" rx="3" className="fill-zinc-200/80 dark:fill-zinc-800" />
+          <rect x="90" y="46" width="28" height="6" rx="3" className="fill-stone-300/70 dark:fill-stone-700" />
+          <rect x="90" y="58" width="36" height="6" rx="3" className="fill-stone-200/80 dark:fill-stone-800" />
         </svg>
       </div>
     );
@@ -151,7 +151,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
         {/* Back open box flap */}
         <path
           d="M52 54L100 32L148 54L100 74L52 54Z"
-          className="fill-zinc-200/55 stroke-zinc-300/90 dark:fill-zinc-800/60 dark:stroke-zinc-700"
+          className="fill-stone-200/55 stroke-stone-300/90 dark:fill-stone-800/60 dark:stroke-stone-700"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
@@ -164,11 +164,11 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             width="40"
             height="48"
             rx="8"
-            className="fill-white/75 stroke-zinc-300/85 dark:fill-zinc-800/70 dark:stroke-zinc-600/80"
+            className="fill-white/75 stroke-stone-300/85 dark:fill-stone-800/70 dark:stroke-stone-600/80"
             strokeWidth="1.2"
           />
           <rect x="64" y="29" width="22" height="4" rx="2" className="fill-orange-500/45" />
-          <rect x="64" y="38" width="16" height="3.5" rx="1.75" className="fill-zinc-300 dark:fill-zinc-600" />
+          <rect x="64" y="38" width="16" height="3.5" rx="1.75" className="fill-stone-300 dark:fill-stone-600" />
         </g>
 
         {/* Floating translucent card center-right */}
@@ -179,24 +179,24 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             width="44"
             height="54"
             rx="9"
-            className="fill-white/85 stroke-orange-300/90 dark:fill-zinc-800/80 dark:stroke-orange-500/50"
+            className="fill-white/85 stroke-orange-300/90 dark:fill-stone-800/80 dark:stroke-orange-500/50"
             strokeWidth="1.2"
           />
           <circle cx="112" cy="28" r="5.5" className="fill-orange-500/25 stroke-orange-500/70" strokeWidth="1.2" />
-          <rect x="106" y="40" width="26" height="4" rx="2" className="fill-zinc-300/90 dark:fill-zinc-600" />
-          <rect x="106" y="48" width="18" height="3.5" rx="1.75" className="fill-zinc-200 dark:fill-zinc-700" />
+          <rect x="106" y="40" width="26" height="4" rx="2" className="fill-stone-300/90 dark:fill-stone-600" />
+          <rect x="106" y="48" width="18" height="3.5" rx="1.75" className="fill-stone-200 dark:fill-stone-700" />
         </g>
 
         {/* Front translucent frosted box body (left & right facets) */}
         <path
           d="M52 54L100 74V114L52 93V54Z"
-          className="fill-white/65 stroke-zinc-300/90 dark:fill-zinc-900/65 dark:stroke-zinc-600/80"
+          className="fill-white/65 stroke-stone-300/90 dark:fill-stone-900/65 dark:stroke-stone-600/80"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
         <path
           d="M148 54L100 74V114L148 93V54Z"
-          className="fill-zinc-100/65 stroke-zinc-300/90 dark:fill-zinc-800/65 dark:stroke-zinc-600/80"
+          className="fill-stone-100/65 stroke-stone-300/90 dark:fill-stone-800/65 dark:stroke-stone-600/80"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
@@ -204,7 +204,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
         {/* Subtle front rim highlight */}
         <path
           d="M52 54L100 74L148 54"
-          className="stroke-white dark:stroke-zinc-500/70"
+          className="stroke-white dark:stroke-stone-500/70"
           strokeWidth="1.5"
           strokeLinecap="round"
         />
@@ -237,7 +237,7 @@ function ActionButton({
 }) {
   const cls = primary
     ? 'inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-orange-700'
-    : 'inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/90 bg-white/80 px-3.5 py-2 text-xs font-medium text-zinc-700 backdrop-blur-sm transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800';
+    : 'inline-flex items-center gap-1.5 rounded-lg border border-stone-200/90 bg-white/80 px-3.5 py-2 text-xs font-medium text-stone-700 backdrop-blur-sm transition-colors hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900/80 dark:text-stone-200 dark:hover:bg-stone-800';
 
   if (to) {
     return (
@@ -277,7 +277,7 @@ export function EmptyStateBox({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-dashed border-zinc-300/90 bg-white/55 text-center backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-900/45 ${
+      className={`relative overflow-hidden rounded-2xl border border-dashed border-stone-300/90 bg-white/55 text-center backdrop-blur-md dark:border-stone-700/80 dark:bg-stone-900/45 ${
         compact ? 'px-5 py-8' : 'px-6 py-12 sm:py-14'
       }`}
     >
@@ -287,10 +287,10 @@ export function EmptyStateBox({
       <div className="relative mx-auto max-w-md">
         <GlassEmptyVaultArtwork variant={variant} />
 
-        <h2 className="ts-title mt-2 text-base font-semibold text-zinc-900 dark:text-zinc-100">
+        <h2 className="ts-title mt-2 text-base font-semibold text-stone-900 dark:text-stone-100">
           {title}
         </h2>
-        <p className="mt-1.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1.5 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
           {description}
         </p>
 
@@ -299,7 +299,7 @@ export function EmptyStateBox({
             {badges.map((badge) => (
               <span
                 key={badge}
-                className="rounded-full border border-zinc-200/80 bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 backdrop-blur-sm dark:border-zinc-700/80 dark:bg-zinc-800/70 dark:text-zinc-300"
+                className="rounded-full border border-stone-200/80 bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-stone-600 backdrop-blur-sm dark:border-stone-700/80 dark:bg-stone-800/70 dark:text-stone-300"
               >
                 {badge}
               </span>

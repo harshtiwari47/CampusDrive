@@ -54,10 +54,9 @@ export function CircularQuotaGauge({
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (animatedPct / 100) * circumference;
 
-  // Compute endpoint dot angle so small values visibly anchor on the dial
-  const angleRad = ((animatedPct / 100) * 360 - 90) * (Math.PI / 180);
-  const tipX = cx + radius * Math.cos(angleRad);
-  const tipY = cx + radius * Math.sin(angleRad);
+  // Rotate the tip bead with the exact same easing curve & duration as the arc
+  // so it rides smoothly on the leading edge instead of snapping ahead.
+  const sweepDeg = (animatedPct / 100) * 360 - 90;
 
   const gradStart = exactPct >= 90 ? '#fb7185' : exactPct >= 75 ? '#fbbf24' : '#fdba74';
   const gradEnd = exactPct >= 90 ? '#e11d48' : exactPct >= 75 ? '#d97706' : '#ea580c';
@@ -138,21 +137,29 @@ export function CircularQuotaGauge({
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
-            className="transition-[stroke-dashoffset] duration-700 ease-out"
+            className="transition-[stroke-dashoffset] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
           />
         </g>
 
-        {/* Endpoint indicator bead when non-zero */}
-        {animatedPct > 0 && (
-          <circle
-            cx={tipX}
-            cy={tipY}
-            r={isLarge ? 4.5 : 3.2}
-            fill={gradEnd}
-            stroke="white"
-            strokeWidth={1.5}
-            className="transition-opacity duration-500"
-          />
+        {/* Endpoint indicator bead rotates in lockstep with the progress arc */}
+        {visualPct > 0 && (
+          <g
+            style={{
+              transform: `rotate(${sweepDeg}deg)`,
+              transformOrigin: `${cx}px ${cx}px`,
+              opacity: animatedPct > 0 ? 1 : 0,
+            }}
+            className="transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+          >
+            <circle
+              cx={cx + radius}
+              cy={cx}
+              r={isLarge ? 4.5 : 3.2}
+              fill={gradEnd}
+              stroke="white"
+              strokeWidth={1.5}
+            />
+          </g>
         )}
       </svg>
 

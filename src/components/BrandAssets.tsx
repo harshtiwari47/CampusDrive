@@ -56,13 +56,9 @@ export function BrandSplashLoader({
     <div
       role="status"
       aria-live="polite"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white transition-opacity duration-350 ease-out dark:bg-[#11100F] ${
+      className={`bg-landing-canvas fixed inset-0 z-[100] flex flex-col items-center justify-center transition-opacity duration-200 ease-out ${
         exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
-      style={{
-        backgroundImage:
-          'radial-gradient(circle at 82% 18%, rgba(254, 215, 170, 0.28) 0%, transparent 48%), radial-gradient(circle at 18% 84%, rgba(255, 237, 213, 0.26) 0%, transparent 46%)',
-      }}
     >
       {/* Orbiting SVG rings around transparent BrandMark */}
       <div className="relative flex h-36 w-36 items-center justify-center">

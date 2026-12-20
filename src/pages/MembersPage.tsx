@@ -98,16 +98,16 @@ export function MembersPage() {
   return (
     <AppShell>
       <div className="space-y-6 animate-fade-in">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 pb-5 dark:border-stone-800">
           <div>
-            <h1 className="ts-title text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <h1 className="ts-title text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
               Members
             </h1>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
               Manage access and upload/share permissions for {activeOrg?.name || 'this tenant'}.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600 tabular-nums dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-600 tabular-nums dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
             <Users className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
             {members.length} {members.length === 1 ? 'member' : 'members'}
           </span>
@@ -116,12 +116,12 @@ export function MembersPage() {
         {isAdmin && (
           <form
             onSubmit={handleAddMember}
-            className="grid gap-4 rounded-xl border border-zinc-200 bg-white p-5 sm:grid-cols-12 sm:items-end dark:border-zinc-800 dark:bg-zinc-900"
+            className="grid gap-4 rounded-xl border border-stone-200 bg-white p-5 sm:grid-cols-12 sm:items-end dark:border-stone-800 dark:bg-stone-900"
           >
             <div className="sm:col-span-5">
               <label
                 htmlFor="invite-member-email"
-                className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="mb-1.5 block text-xs font-medium text-stone-700 dark:text-stone-300"
               >
                 Registered user email
               </label>
@@ -132,14 +132,14 @@ export function MembersPage() {
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 placeholder="member@abes.ac.in"
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-orange-500"
+                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950 dark:focus:border-orange-500"
               />
             </div>
 
             <div className="sm:col-span-2">
               <label
                 htmlFor="invite-member-role"
-                className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="mb-1.5 block text-xs font-medium text-stone-700 dark:text-stone-300"
               >
                 Role
               </label>
@@ -147,7 +147,7 @@ export function MembersPage() {
                 id="invite-member-role"
                 value={inviteRole}
                 onChange={(e) => setInviteRole(e.target.value as OrgRole)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-2 text-xs outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
+                className="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
               >
                 <option value="member">Member</option>
                 <option value="org_admin">Org Admin</option>
@@ -157,7 +157,7 @@ export function MembersPage() {
             <div className="flex items-center gap-5 pb-2 sm:col-span-3">
               <label
                 htmlFor="invite-can-upload"
-                className="flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-700 dark:text-stone-300"
               >
                 <input
                   id="invite-can-upload"
@@ -171,7 +171,7 @@ export function MembersPage() {
               </label>
               <label
                 htmlFor="invite-can-share"
-                className="flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-700 dark:text-stone-300"
               >
                 <input
                   id="invite-can-share"
@@ -199,15 +199,15 @@ export function MembersPage() {
         )}
 
         {loading ? (
-          <div className="h-44 animate-pulse rounded-xl bg-zinc-200/70 dark:bg-zinc-900" />
+          <div className="h-44 animate-pulse rounded-xl bg-stone-200/70 dark:bg-stone-900" />
         ) : error ? (
           <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
             {error}
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
             <table className="tabular-nums w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
+              <thead className="border-b border-stone-200 bg-stone-50 text-xs font-medium text-stone-500 dark:border-stone-800 dark:bg-stone-950/60 dark:text-stone-400">
                 <tr>
                   <th className="py-3 pl-5 pr-4">Member</th>
                   <th className="px-3 py-3">Role</th>
@@ -217,17 +217,17 @@ export function MembersPage() {
                   {isAdmin && <th className="py-3 pl-3 pr-5 text-right">Remove</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+              <tbody className="divide-y divide-stone-100 dark:divide-stone-800/80">
                 {members.map((m) => (
                   <tr
                     key={m.id}
-                    className="transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-950/40"
+                    className="transition-colors hover:bg-stone-50/70 dark:hover:bg-stone-950/40"
                   >
                     <td className="py-3.5 pl-5 pr-4">
-                      <div className="font-medium text-zinc-900 dark:text-zinc-100">
+                      <div className="font-medium text-stone-900 dark:text-stone-100">
                         {m.profile.full_name || 'User'}
                       </div>
-                      <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                      <div className="text-xs text-stone-500 dark:text-stone-400">
                         {m.profile.email}
                         {m.profile.roll_number ? ` · ${m.profile.roll_number}` : ''}
                       </div>
@@ -240,7 +240,7 @@ export function MembersPage() {
                           onChange={(e) =>
                             void handleUpdateMember(m, { role: e.target.value as OrgRole })
                           }
-                          className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs outline-none focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
+                          className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs outline-none focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
                         >
                           <option value="member">Member</option>
                           <option value="org_admin">Org Admin</option>
@@ -250,7 +250,7 @@ export function MembersPage() {
                           className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
                             m.role === 'org_admin'
                               ? 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300'
-                              : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+                              : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300'
                           }`}
                         >
                           {m.role === 'org_admin' ? 'Org Admin' : 'Member'}
@@ -274,7 +274,7 @@ export function MembersPage() {
                           className={
                             m.can_upload
                               ? 'font-medium text-stone-900 dark:text-stone-100'
-                              : 'text-zinc-400'
+                              : 'text-stone-400'
                           }
                         >
                           {m.can_upload ? 'Allowed' : 'Disabled'}
@@ -298,14 +298,14 @@ export function MembersPage() {
                           className={
                             m.can_share
                               ? 'font-medium text-stone-900 dark:text-stone-100'
-                              : 'text-zinc-400'
+                              : 'text-stone-400'
                           }
                         >
                           {m.can_share ? 'Allowed' : 'Disabled'}
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-3.5 text-xs text-zinc-500 dark:text-zinc-400">
+                    <td className="px-3 py-3.5 text-xs text-stone-500 dark:text-stone-400">
                       {new Date(m.joined_at).toLocaleDateString()}
                     </td>
                     {isAdmin && (
@@ -314,7 +314,7 @@ export function MembersPage() {
                           type="button"
                           onClick={() => void handleRemove(m)}
                           aria-label={`Remove ${m.profile.full_name || m.profile.email}`}
-                          className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
+                          className="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
                           title="Remove member"
                         >
                           <Trash2 className="h-4 w-4" />

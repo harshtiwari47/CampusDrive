@@ -71,8 +71,18 @@ export function AppShell({ children }: { children: ReactNode }) {
         setSwitcherOpen(false);
       }
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSwitcherOpen(false);
+        setMobileOpen(false);
+      }
+    };
     document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
   }, []);
 
   const toggleCollapsed = () => {
@@ -186,7 +196,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </button>
 
               {switcherOpen && (
-                <div className="animate-modal-in absolute right-0 left-0 z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg dark:border-stone-800 dark:bg-stone-900">
+                <div className="animate-popover-in absolute right-0 left-0 z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg dark:border-stone-800 dark:bg-stone-900">
                   <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-stone-400 uppercase">
                     Your workspaces
                   </div>
@@ -246,14 +256,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800">
                 <div
-                  className={`h-full rounded-full transition-[width] ${
+                  className={`progress-gpu h-full w-full rounded-full ${
                     usagePct >= 90
                       ? 'bg-rose-600'
                       : usagePct >= 75
                         ? 'bg-amber-500'
                         : 'bg-orange-600 dark:bg-orange-500'
                   }`}
-                  style={{ width: `${Math.max(activeOrg.storage_used_bytes > 0 ? 3 : 0, usagePct)}%` }}
+                  style={{
+                    transform: `scaleX(${Math.max(activeOrg.storage_used_bytes > 0 ? 3 : 0, usagePct) / 100})`,
+                  }}
                 />
               </div>
             </Link>
@@ -336,6 +348,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => setWorkspacesOpen((v) => !v)}
+                aria-expanded={workspacesOpen}
                 className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-semibold tracking-wider text-stone-400 uppercase transition-colors hover:text-stone-700 dark:hover:text-stone-200"
               >
                 <span>Workspaces ({memberships.length})</span>
@@ -458,10 +471,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-stone-950/40 backdrop-blur-xs"
+            className="animate-backdrop-in fixed inset-0 bg-stone-950/40 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-50 h-dvh w-64 overflow-hidden border-r border-stone-200 dark:border-stone-800">
+          <aside className="animate-drawer-in relative z-50 h-dvh w-64 overflow-hidden border-r border-stone-200 dark:border-stone-800">
             {renderSidebar(true)}
           </aside>
         </div>

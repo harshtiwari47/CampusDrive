@@ -4,11 +4,12 @@
 
 @layer base {
   :root {
-    --font-sans: "Plus Jakarta Sans", "Public Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-serif-editorial: "Instrument Serif", Georgia, "Times New Roman", serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   body {
@@ -23,11 +24,21 @@
 
   button:not(:disabled),
   a[role="button"] {
-    transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
   }
 
-  button:not(:disabled):active {
+  button:not(:disabled):active,
+  a[role="button"]:active {
     transform: scale(0.97);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(234, 88, 12, 0.55);
+    outline-offset: 2px;
   }
 }
 
@@ -43,6 +54,21 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift {
+    transition: transform 180ms var(--ease-out), border-color 180ms ease, box-shadow 180ms ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.progress-gpu {
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-out);
+  will-change: transform;
 }
 
 @keyframes fadeSlideIn {
@@ -64,6 +90,35 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes popoverEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -119,12 +174,36 @@
 }
 
 .animate-modal-in {
-  animation: modalEnter 200ms var(--ease-out) both;
+  animation: modalEnter 180ms var(--ease-out) both;
+}
+
+.animate-popover-in {
+  transform-origin: top center;
+  animation: popoverEnter 160ms var(--ease-out) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 240ms var(--ease-drawer) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 180ms ease both;
 }
 
 .animate-toast-in {
-  animation: toastEnter 240ms var(--ease-out) both;
+  animation: toastEnter 220ms var(--ease-out) both;
 }
+
+.animate-toast-out {
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  transition: opacity 180ms ease, transform 180ms var(--ease-out);
+}
+
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 40ms; }
+.stagger-3 { animation-delay: 75ms; }
+.stagger-4 { animation-delay: 110ms; }
 
 .animate-float-gentle {
   animation: floatGentle 4.5s ease-in-out infinite;
@@ -142,9 +221,20 @@
   animation: shimmerTrack 1.4s ease-in-out infinite;
 }
 
+/* Gentle press feedback even when Tailwind transition-colors utilities are present */
+button.transition-colors:not(:disabled),
+a.transition-colors:not(:disabled) {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, transform;
+  transition-timing-function: var(--ease-out);
+  transition-duration: 150ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .animate-modal-in,
+  .animate-popover-in,
+  .animate-drawer-in,
+  .animate-backdrop-in,
   .animate-toast-in,
   .animate-float-gentle,
   .animate-orbit-slow,
@@ -152,13 +242,24 @@
   .animate-shimmer-track {
     animation: none !important;
   }
-  button:not(:disabled):active {
+  .animate-toast-out {
+    transition: opacity 120ms ease !important;
+    transform: none !important;
+  }
+  .card-lift:hover {
+    transform: none !important;
+  }
+  .progress-gpu {
+    transition: none !important;
+  }
+  button:not(:disabled):active,
+  a[role="button"]:active {
     transform: none !important;
   }
 }
 
 .bg-dot-grid {
-  background-image: radial-gradient(rgba(113, 113, 122, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(120, 113, 108, 0.16) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -200,10 +301,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.3);
+  background: rgba(120, 113, 108, 0.3);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(113, 113, 122, 0.5);
+  background: rgba(120, 113, 108, 0.5);
 }

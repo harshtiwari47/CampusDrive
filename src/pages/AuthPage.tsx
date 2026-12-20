@@ -73,47 +73,47 @@ export function AuthPage() {
 
   return (
     <div className="bg-dot-grid flex min-h-screen flex-col justify-center bg-[#F5F4F0] px-4 py-10 dark:bg-[#0D0C0B]">
-      <div className="animate-fade-in mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm lg:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="animate-fade-in mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:grid-cols-2 dark:border-stone-800 dark:bg-stone-900">
         {/* Left Architectural Showcase */}
-        <div className="hidden flex-col justify-between border-r border-zinc-200 bg-zinc-900 p-8 text-zinc-100 lg:flex dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="hidden flex-col justify-between border-r border-stone-200 bg-stone-900 p-8 text-stone-100 lg:flex dark:border-stone-800 dark:bg-stone-950">
           <BrandLogo variant="full" size="md" tone="light" surface="dark" subtitle="ABES Multi-Tenant Cloud Vault" />
 
           <div className="space-y-6">
             <h2 className="ts-title text-2xl leading-snug text-white">
               Shared file storage for ABES clubs and departments.
             </h2>
-            <div className="space-y-4 text-xs text-zinc-300">
+            <div className="space-y-4 text-xs text-stone-300">
               <div className="flex items-start gap-3">
-                <div className="rounded-md bg-zinc-800 p-1.5 text-orange-400">
+                <div className="rounded-md bg-stone-800 p-1.5 text-orange-400">
                   <ShieldCheck className="h-4 w-4" />
                 </div>
                 <div>
                   <div className="font-medium text-white">Separate organization vaults</div>
-                  <div className="mt-0.5 text-zinc-400">
+                  <div className="mt-0.5 text-stone-400">
                     Members only see files, folders, and quotas for their own club or department.
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="rounded-md bg-zinc-800 p-1.5 text-orange-300">
+                <div className="rounded-md bg-stone-800 p-1.5 text-orange-300">
                   <HardDrive className="h-4 w-4" />
                 </div>
                 <div>
                   <div className="font-medium text-white">Enforced storage quotas</div>
-                  <div className="mt-0.5 text-zinc-400">
+                  <div className="mt-0.5 text-stone-400">
                     Uploads stop automatically once an organization reaches its MB or GB limit.
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="rounded-md bg-zinc-800 p-1.5 text-amber-400">
+                <div className="rounded-md bg-stone-800 p-1.5 text-amber-400">
                   <History className="h-4 w-4" />
                 </div>
                 <div>
                   <div className="font-medium text-white">Version history and expiring links</div>
-                  <div className="mt-0.5 text-zinc-400">
+                  <div className="mt-0.5 text-stone-400">
                     Restore any previous file version or share time-limited download links.
                   </div>
                 </div>
@@ -132,7 +132,7 @@ export function AuthPage() {
             </div>
             <Link
               to="/"
-              className="hidden items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 lg:inline-flex dark:text-zinc-400 dark:hover:text-zinc-100"
+              className="hidden items-center gap-1.5 text-xs font-medium text-stone-500 transition-colors hover:text-stone-900 lg:inline-flex dark:text-stone-400 dark:hover:text-stone-100"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to home</span>
@@ -140,23 +140,23 @@ export function AuthPage() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="rounded-lg border border-zinc-200 p-2 text-zinc-600 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="rounded-lg border border-stone-200 p-2 text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-800 dark:text-stone-300 dark:hover:bg-stone-800"
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
 
-          <h1 className="ts-title text-xl text-zinc-900 dark:text-zinc-100">
+          <h1 className="ts-title text-xl text-stone-900 dark:text-stone-100">
             {mode === 'login' ? 'Sign in to CampusDrive' : 'Create your account'}
           </h1>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
             {mode === 'login'
               ? 'Use your registered email and password.'
               : 'Register with your email to join an organization.'}
           </p>
 
-          <div className="mt-5 flex rounded-lg border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="mt-5 flex rounded-lg border border-stone-200 bg-stone-50 p-1 dark:border-stone-800 dark:bg-stone-950">
             <button
               type="button"
               onClick={() => {
@@ -165,8 +165,8 @@ export function AuthPage() {
               }}
               className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors ${
                 mode === 'login'
-                  ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
-                  : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400'
+                  ? 'bg-white text-stone-900 shadow-xs dark:bg-stone-800 dark:text-stone-100'
+                  : 'text-stone-500 hover:text-stone-800 dark:text-stone-400'
               }`}
             >
               Sign in
@@ -179,8 +179,8 @@ export function AuthPage() {
               }}
               className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors ${
                 mode === 'register'
-                  ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100'
-                  : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400'
+                  ? 'bg-white text-stone-900 shadow-xs dark:bg-stone-800 dark:text-stone-100'
+                  : 'text-stone-500 hover:text-stone-800 dark:text-stone-400'
               }`}
             >
               Create account
@@ -218,12 +218,12 @@ export function AuthPage() {
                 <div>
                   <label
                     htmlFor="auth-fullname"
-                    className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                    className="mb-1.5 block text-xs font-medium text-stone-700 dark:text-stone-300"
                   >
                     Full name
                   </label>
                   <div className="relative">
-                    <User className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-400" />
+                    <User className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-stone-400" />
                     <input
                       id="auth-fullname"
                       type="text"
@@ -231,7 +231,7 @@ export function AuthPage() {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Harsh Tiwari"
-                      className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
+                      className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
                     />
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export function AuthPage() {
                 <div>
                   <label
                     htmlFor="auth-roll"
-                    className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                    className="mb-1.5 block text-xs font-medium text-stone-700 dark:text-stone-300"
                   >
                     Roll number (optional)
                   </label>
@@ -249,7 +249,7 @@ export function AuthPage() {
                     value={rollNumber}
                     onChange={(e) => setRollNumber(e.target.value)}
                     placeholder="e.g. 2200320100047"
-                    className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
+                    className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
                   />
                 </div>
               </>
@@ -258,12 +258,12 @@ export function AuthPage() {
             <div>
               <label
                 htmlFor="auth-email"
-                className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="mb-1.5 block text-xs font-medium text-stone-700 dark:text-stone-300"
               >
                 Email
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-400" />
+                <Mail className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-stone-400" />
                 <input
                   id="auth-email"
                   type="email"
@@ -271,7 +271,7 @@ export function AuthPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="student@abes.ac.in"
-                  className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
+                  className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
                 />
               </div>
             </div>
@@ -279,12 +279,12 @@ export function AuthPage() {
             <div>
               <label
                 htmlFor="auth-password"
-                className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="mb-1.5 block text-xs font-medium text-stone-700 dark:text-stone-300"
               >
                 Password
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-400" />
+                <Lock className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-stone-400" />
                 <input
                   id="auth-password"
                   type="password"
@@ -293,7 +293,7 @@ export function AuthPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
+                  className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-stone-700 dark:bg-stone-950"
                 />
               </div>
             </div>
