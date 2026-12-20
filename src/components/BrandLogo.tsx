@@ -6,13 +6,13 @@ interface BrandMarkProps {
 }
 
 /**
- * Custom geometric multi-tenant vault mark representing isolated stacked layers
- * inside a unified campus drive emblem (sage green + light orange).
+ * Custom geometric multi-tenant vault mark with orange as primary color
+ * paired with muted powder-blue (#a4bbdb) base layering.
  */
 export function BrandMark({ size = 32, className = '' }: BrandMarkProps) {
   const uid = useId().replace(/:/g, '');
   const bgId = `cd-bg-${uid}`;
-  const mintId = `cd-mint-${uid}`;
+  const steelId = `cd-steel-${uid}`;
   const orangeId = `cd-orange-${uid}`;
 
   return (
@@ -26,16 +26,17 @@ export function BrandMark({ size = 32, className = '' }: BrandMarkProps) {
     >
       <defs>
         <linearGradient id={bgId} x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#13221C" />
-          <stop offset="100%" stopColor="#1F1B17" />
+          <stop offset="0%" stopColor="#16191F" />
+          <stop offset="100%" stopColor="#231A14" />
         </linearGradient>
-        <linearGradient id={mintId} x1="8" y1="16" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#BBF7D0" />
-          <stop offset="100%" stopColor="#22C55E" />
+        <linearGradient id={orangeId} x1="10" y1="10" x2="30" y2="23" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FDBA74" />
+          <stop offset="52%" stopColor="#F97316" />
+          <stop offset="100%" stopColor="#EA580C" />
         </linearGradient>
-        <linearGradient id={orangeId} x1="12" y1="10" x2="30" y2="23" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FED7AA" />
-          <stop offset="100%" stopColor="#F97316" />
+        <linearGradient id={steelId} x1="10" y1="18" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#D3E1F2" />
+          <stop offset="100%" stopColor="#A4BBDB" />
         </linearGradient>
       </defs>
 
@@ -47,22 +48,22 @@ export function BrandMark({ size = 32, className = '' }: BrandMarkProps) {
         width="38.5"
         height="38.5"
         rx="10.25"
-        stroke="white"
-        strokeOpacity="0.12"
+        stroke="#F97316"
+        strokeOpacity="0.24"
         strokeWidth="1.2"
       />
 
-      {/* Base tenant vault layer (mint green) */}
+      {/* Base tenant vault layer (#a4bbdb) */}
       <path
         d="M10.5 23.2L20 18L29.5 23.2L20 28.4L10.5 23.2Z"
-        fill={`url(#${mintId})`}
-        fillOpacity="0.28"
-        stroke={`url(#${mintId})`}
+        fill={`url(#${steelId})`}
+        fillOpacity="0.26"
+        stroke={`url(#${steelId})`}
         strokeWidth="1.4"
         strokeLinejoin="round"
       />
 
-      {/* Upper active vault layer (light orange -> vibrant orange) */}
+      {/* Upper active vault layer (orange primary) */}
       <path
         d="M10.5 17.6L20 12.2L29.5 17.6L20 23L10.5 17.6Z"
         fill={`url(#${orangeId})`}
@@ -77,10 +78,10 @@ export function BrandMark({ size = 32, className = '' }: BrandMarkProps) {
         strokeLinecap="round"
       />
 
-      {/* Bottom sync underline (mint) */}
+      {/* Bottom sync underline (orange accent) */}
       <path
         d="M14.5 27.6L20 30.6L27.5 26.5"
-        stroke="#86EFAC"
+        stroke="#FB923C"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -98,6 +99,7 @@ interface BrandLogoProps {
 
 /**
  * Full SVG Logo combining BrandMark and an inline SVG wordmark "Campus Drive".
+ * Primary accent color: Orange.
  */
 export function BrandLogo({
   variant = 'full',
@@ -131,9 +133,9 @@ export function BrandLogo({
         >
           <defs>
             <linearGradient id={driveGradId} x1="84" y1="4" x2="148" y2="24" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor={tone === 'light' ? '#86EFAC' : '#16A34A'} />
-              <stop offset="55%" stopColor={tone === 'light' ? '#FDBA74' : '#EA580C'} />
-              <stop offset="100%" stopColor={tone === 'light' ? '#FB923C' : '#F97316'} />
+              <stop offset="0%" stopColor={tone === 'light' ? '#FDBA74' : '#EA580C'} />
+              <stop offset="55%" stopColor={tone === 'light' ? '#FB923C' : '#F97316'} />
+              <stop offset="100%" stopColor={tone === 'light' ? '#F97316' : '#FB923C'} />
             </linearGradient>
           </defs>
           <text

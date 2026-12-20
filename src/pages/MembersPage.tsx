@@ -273,7 +273,7 @@ export function MembersPage() {
                         <span
                           className={
                             m.can_upload
-                              ? 'font-medium text-emerald-600 dark:text-emerald-400'
+                              ? 'font-medium text-[#3b597f] dark:text-[#a4bbdb]'
                               : 'text-zinc-400'
                           }
                         >
@@ -297,7 +297,7 @@ export function MembersPage() {
                         <span
                           className={
                             m.can_share
-                              ? 'font-medium text-emerald-600 dark:text-emerald-400'
+                              ? 'font-medium text-[#3b597f] dark:text-[#a4bbdb]'
                               : 'text-zinc-400'
                           }
                         >

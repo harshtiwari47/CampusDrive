@@ -75,7 +75,7 @@ export function AnalyticsPage() {
                 <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                   Active head versions
                 </span>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#a4bbdb]/25 text-[#2d4666] dark:bg-[#a4bbdb]/15 dark:text-[#d6e3f5]">
                   <FileText className="h-4 w-4" />
                 </div>
               </div>

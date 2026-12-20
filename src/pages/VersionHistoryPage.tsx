@@ -204,7 +204,7 @@ export function VersionHistoryPage() {
                             v{ver.version_number}
                           </span>
                           {isCurrent && (
-                            <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                            <span className="rounded-md bg-[#a4bbdb]/25 px-2 py-0.5 text-[11px] font-medium text-[#2d4666] dark:bg-[#a4bbdb]/15 dark:text-[#d6e3f5]">
                               Current
                             </span>
                           )}

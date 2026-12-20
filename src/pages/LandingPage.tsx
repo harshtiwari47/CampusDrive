@@ -92,7 +92,7 @@ export function LandingPage() {
 
               <Link
                 to={session ? '/orgs' : '/auth'}
-                className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-800 via-stone-900 to-orange-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-95 sm:inline-flex dark:from-emerald-600 dark:via-orange-600 dark:to-amber-600"
+                className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#233247] via-stone-900 to-orange-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-95 sm:inline-flex dark:from-orange-600 dark:via-orange-600 dark:to-amber-600"
               >
                 <span>{session ? 'Open Vault' : 'Login / Register'}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -155,7 +155,7 @@ export function LandingPage() {
                 <div className="flex shrink-0 -space-x-2">
                   {[
                     { code: 'CS', bg: 'bg-orange-600' },
-                    { code: 'IT', bg: 'bg-emerald-600' },
+                    { code: 'IT', bg: 'bg-[#5c7ea8]' },
                     { code: 'AC', bg: 'bg-amber-600' },
                     { code: 'EC', bg: 'bg-indigo-600' },
                   ].map((b) => (
@@ -185,7 +185,7 @@ export function LandingPage() {
                 </span>
                 <br />
                 clean and{' '}
-                <span className="font-editorial bg-gradient-to-r from-emerald-600 via-amber-500 to-orange-500 bg-clip-text pr-1 text-4xl italic text-transparent sm:text-6xl lg:text-[4rem]">
+                <span className="font-editorial bg-gradient-to-r from-[#4d6f9a] via-orange-500 to-amber-500 bg-clip-text pr-1 text-4xl italic text-transparent sm:text-6xl lg:text-[4rem]">
                   organized
                 </span>
                 .
@@ -267,7 +267,7 @@ export function LandingPage() {
                   <div className="mt-2.5 space-y-1.5">
                     {[
                       { name: 'OS_Unit3_Handout.pdf', meta: 'v2 · 2.4 MB', color: 'text-orange-600' },
-                      { name: 'Lab_Evaluation_Sheet.xlsx', meta: 'v4 · 640 KB', color: 'text-emerald-600' },
+                      { name: 'Lab_Evaluation_Sheet.xlsx', meta: 'v4 · 640 KB', color: 'text-[#52739c]' },
                     ].map((row) => (
                       <div
                         key={row.name}
@@ -343,7 +343,7 @@ export function LandingPage() {
 
                     <div className="flex flex-wrap gap-2 pt-0.5">
                       <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-medium text-zinc-100 backdrop-blur-sm">
-                        <FileCheck2 className="h-3 w-3 text-emerald-400" /> 60s Signed URL
+                        <FileCheck2 className="h-3 w-3 text-[#a4bbdb]" /> 60s Signed URL
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-medium text-zinc-100 backdrop-blur-sm">
                         <Link2 className="h-3 w-3 text-sky-400" /> SHA-256 Token
@@ -444,7 +444,7 @@ export function LandingPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-emerald-400">
+              <span className="text-xs font-semibold tracking-wider text-orange-600 uppercase dark:text-orange-400">
                 Stateless Cloud Architecture
               </span>
               <h2 className="ts-title mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">

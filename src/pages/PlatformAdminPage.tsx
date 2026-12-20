@@ -154,7 +154,7 @@ export function PlatformAdminPage() {
                   <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                     Platform used
                   </span>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#a4bbdb]/25 text-[#2d4666] dark:bg-[#a4bbdb]/15 dark:text-[#d6e3f5]">
                     <HardDrive className="h-4 w-4" />
                   </div>
                 </div>
@@ -333,7 +333,7 @@ export function PlatformAdminPage() {
                         <span
                           className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
                             org.status === 'active'
-                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400'
+                              ? 'bg-[#a4bbdb]/25 text-[#2d4666] dark:bg-[#a4bbdb]/15 dark:text-[#d6e3f5]'
                               : 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-400'
                           }`}
                         >
@@ -394,7 +394,7 @@ export function PlatformAdminPage() {
                             className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                               org.status === 'active'
                                 ? 'border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-900/60 dark:text-rose-400 dark:hover:bg-rose-950/40'
-                                : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-900/60 dark:text-emerald-400 dark:hover:bg-emerald-950/40'
+                                : 'border-[#a4bbdb]/70 text-[#2d4666] hover:bg-[#a4bbdb]/15 dark:border-[#a4bbdb]/40 dark:text-[#d6e3f5] dark:hover:bg-[#a4bbdb]/10'
                             }`}
                           >
                             {org.status === 'active' ? 'Suspend' : 'Activate'}

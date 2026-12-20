@@ -59,8 +59,8 @@ export function CircularQuotaGauge({
   const tipX = cx + radius * Math.cos(angleRad);
   const tipY = cx + radius * Math.sin(angleRad);
 
-  const gradStart = exactPct >= 90 ? '#fb7185' : exactPct >= 75 ? '#fbbf24' : '#34d399';
-  const gradEnd = exactPct >= 90 ? '#e11d48' : exactPct >= 75 ? '#d97706' : '#f97316';
+  const gradStart = exactPct >= 90 ? '#fb7185' : exactPct >= 75 ? '#fbbf24' : '#fdba74';
+  const gradEnd = exactPct >= 90 ? '#e11d48' : exactPct >= 75 ? '#d97706' : '#ea580c';
 
   const tickCount = isLarge ? 24 : 16;
 
@@ -113,7 +113,7 @@ export function CircularQuotaGauge({
           r={radius}
           fill="none"
           strokeWidth={strokeWidth}
-          className="stroke-stone-900/8 dark:stroke-white/10"
+          className="stroke-[#a4bbdb]/30 dark:stroke-[#a4bbdb]/18"
         />
 
         {/* Inner hairline dial bezel */}

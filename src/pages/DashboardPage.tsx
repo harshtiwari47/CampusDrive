@@ -17,7 +17,7 @@ import { api } from '@/lib/api';
 
 const CATEGORY_COLORS: Record<string, string> = {
   document: 'bg-orange-600',
-  image: 'bg-emerald-600',
+  image: 'bg-[#6f8fb8]',
   archive: 'bg-amber-500',
   media: 'bg-rose-500',
   code: 'bg-stone-700 dark:bg-stone-300',
@@ -80,13 +80,13 @@ export function DashboardPage() {
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
                     usage.status === 'active'
-                      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      ? 'bg-[#a4bbdb]/25 text-[#2d4666] dark:bg-[#a4bbdb]/15 dark:text-[#d6e3f5]'
                       : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
                   }`}
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      usage.status === 'active' ? 'bg-emerald-600' : 'bg-rose-600'
+                      usage.status === 'active' ? 'bg-[#5c7ea8]' : 'bg-rose-600'
                     }`}
                   />
                   {usage.status === 'active' ? 'Active tenant' : 'Suspended'}
@@ -166,7 +166,7 @@ export function DashboardPage() {
                   </div>
                   <div>
                     <div className="text-stone-500 dark:text-stone-400">Remaining headroom</div>
-                    <div className="mt-0.5 font-mono text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                    <div className="mt-0.5 font-mono text-sm font-medium text-[#3b597f] dark:text-[#a4bbdb]">
                       {formatBytes(usage.storage_remaining_bytes)}
                     </div>
                   </div>

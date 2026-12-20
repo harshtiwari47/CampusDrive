@@ -96,7 +96,7 @@ export function AuthPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="rounded-md bg-zinc-800 p-1.5 text-emerald-400">
+                <div className="rounded-md bg-zinc-800 p-1.5 text-[#a4bbdb]">
                   <HardDrive className="h-4 w-4" />
                 </div>
                 <div>
@@ -207,7 +207,7 @@ export function AuthPage() {
           )}
 
           {infoMessage && (
-            <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-200">
+            <div className="mt-4 rounded-lg border border-[#a4bbdb]/60 bg-[#a4bbdb]/15 px-3 py-2 text-xs text-[#233852] dark:border-[#a4bbdb]/30 dark:bg-[#a4bbdb]/10 dark:text-[#d6e3f5]">
               {infoMessage}
             </div>
           )}
