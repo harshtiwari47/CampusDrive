@@ -102,7 +102,7 @@ npm run dev
 See [docs/academic/PAGE_B_HOW_TO_BUILD_AND_DEPLOY.md](docs/academic/PAGE_B_HOW_TO_BUILD_AND_DEPLOY.md) for step-by-step Supabase + GitHub + Vercel Hobby deployment instructions.
 
 - **GitHub Repository**: `https://github.com/harshtiwari47/CampusDrive.git`
-- **Live Vercel URL**: *Pending deployment after Supabase project keys are configured in Vercel.*
+- **Live Vercel URL**: `https://campusdrive-eight.vercel.app` *(frontend and `/api/health` live; requires Supabase environment variables in Vercel Project Settings to activate auth, PostgreSQL, and Storage).*
 
 ## 13. Testing Instructions
 

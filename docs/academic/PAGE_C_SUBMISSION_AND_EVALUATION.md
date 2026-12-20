@@ -7,7 +7,7 @@
 | **Project Title** | CampusDrive — Multi-Tenant Cloud Vault for ABES Clubs & Departments |
 | **Student Name & Roll Number** | Harsh Tiwari (Update with official roll number) |
 | **GitHub Repository URL** | `https://github.com/harshtiwari47/CampusDrive.git` |
-| **Live Deployment URL (Vercel)** | `[Deploy to Vercel and paste live URL here]` |
+| **Live Deployment URL (Vercel)** | `https://campusdrive-eight.vercel.app` |
 | **Backend Provider** | Supabase (Free Tier: Auth + PostgreSQL + RLS + Private Storage) |
 | **Frontend Stack** | React 19, TypeScript, Vite, Tailwind CSS v4, React Router v7, Lucide Icons |
 | **Personal Variant ID** | `[Pending roll-number suffix & formula — see Page A]` |
