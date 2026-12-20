@@ -1350,13 +1350,7 @@ export class SupabaseVaultBackend implements VaultBackend {
     };
   }
 
-  async resolvePublicShareToken(rawToken: string): Promise<{
-    file: Pick<FileItem, 'id' | 'name' | 'mime_type' | 'size_bytes' | 'current_version_number'>;
-    organizationName: string;
-    expiresAt: string;
-    downloadUrl: string;
-    expiresInSeconds: number;
-  }> {
+  private async validateActiveShareLink(rawToken: string) {
     if (!rawToken || rawToken.length < 16) {
       throw new ApiError(404, 'SHARE_NOT_FOUND', 'Share link is invalid.');
     }
@@ -1404,10 +1398,43 @@ export class SupabaseVaultBackend implements VaultBackend {
       throw new ApiError(404, 'FILE_UNAVAILABLE', 'The shared file is no longer available.');
     }
 
+    return { link, org, file };
+  }
+
+  async resolvePublicShareToken(rawToken: string): Promise<{
+    file: Pick<FileItem, 'id' | 'name' | 'mime_type' | 'size_bytes' | 'current_version_number'>;
+    organizationName: string;
+    expiresAt: string;
+    expiresInSeconds: number;
+  }> {
+    const { link, org, file } = await this.validateActiveShareLink(rawToken);
+    // Viewing metadata must NOT increment access_count — only explicit downloads count.
+    return {
+      file: {
+        id: file.id,
+        name: file.name,
+        mime_type: file.mime_type,
+        size_bytes: Number(file.size_bytes),
+        current_version_number: file.current_version_number,
+      },
+      organizationName: org.name,
+      expiresAt: link.expires_at as string,
+      expiresInSeconds: 60,
+    };
+  }
+
+  async downloadPublicShareToken(rawToken: string): Promise<{
+    downloadUrl: string;
+    expiresInSeconds: number;
+    fileName: string;
+  }> {
+    const admin = this.getAdmin();
+    const { link, file } = await this.validateActiveShareLink(rawToken);
+
     const { data: version } = await admin
       .from('file_versions')
       .select('storage_path')
-      .eq('id', file.current_version_id)
+      .eq('id', file.current_version_id!)
       .single();
 
     if (!version) {
@@ -1434,17 +1461,9 @@ export class SupabaseVaultBackend implements VaultBackend {
       .eq('id', link.id);
 
     return {
-      file: {
-        id: file.id,
-        name: file.name,
-        mime_type: file.mime_type,
-        size_bytes: Number(file.size_bytes),
-        current_version_number: file.current_version_number,
-      },
-      organizationName: org.name,
-      expiresAt: link.expires_at as string,
       downloadUrl: signed.signedUrl,
       expiresInSeconds,
+      fileName: file.name,
     };
   }
 

@@ -38,6 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [workspacesOpen, setWorkspacesOpen] = useState(true);
+  const [scrollState, setScrollState] = useState({ top: false, bottom: false });
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
       return localStorage.getItem('campusdrive-sidebar-collapsed') === '1';
@@ -46,6 +47,23 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
   });
   const switcherRef = useRef<HTMLDivElement | null>(null);
+  const navScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const updateScrollIndicators = () => {
+    const el = navScrollRef.current;
+    if (!el) return;
+    const top = el.scrollTop > 4;
+    const bottom = el.scrollHeight - el.scrollTop - el.clientHeight > 6;
+    setScrollState((prev) =>
+      prev.top === top && prev.bottom === bottom ? prev : { top, bottom }
+    );
+  };
+
+  useEffect(() => {
+    updateScrollIndicators();
+    window.addEventListener('resize', updateScrollIndicators);
+    return () => window.removeEventListener('resize', updateScrollIndicators);
+  }, [memberships.length, workspacesOpen, collapsed, orgId]);
 
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
@@ -200,9 +218,20 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
         </div>
 
-        {/* Scrollable Middle Navigation Region */}
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pr-0.5 pb-3">
-          {/* Active Organization Quota Pill */}
+        {/* Scrollable Middle Navigation Region with Top/Bottom Scroll Glow Indicators */}
+        <div className="relative min-h-0 flex-1">
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-gradient-to-b from-white via-white/85 to-transparent transition-opacity duration-200 dark:from-stone-950 dark:via-stone-950/85 ${
+              !isMobile && scrollState.top ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          <div
+            ref={isMobile ? undefined : navScrollRef}
+            onScroll={isMobile ? undefined : updateScrollIndicators}
+            className="h-full space-y-3 overflow-y-auto overscroll-contain pr-0.5 pb-4"
+          >
+            {/* Active Organization Quota Pill */}
           {!compact && activeOrg && (
             <Link
               to={`/orgs/${activeOrg.id}/analytics`}
@@ -264,6 +293,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="space-y-1 border-t border-stone-200 pt-3 dark:border-stone-800">
             <NavLink
               to="/orgs"
+              end
               title={compact ? 'Organizations' : undefined}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
@@ -351,6 +381,15 @@ export function AppShell({ children }: { children: ReactNode }) {
               )}
             </div>
           )}
+          </div>
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-9 items-end justify-center bg-gradient-to-t from-white via-white/90 to-transparent pb-0.5 transition-opacity duration-200 dark:from-stone-950 dark:via-stone-950/90 ${
+              !isMobile && scrollState.bottom ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <ChevronDown className="h-3.5 w-3.5 text-orange-500/80" />
+          </div>
         </div>
 
         {/* Pinned User Profile Card + Theme / Logout Controls */}

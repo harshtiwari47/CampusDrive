@@ -271,16 +271,26 @@ describe('CampusDrive Core Multi-Tenant, Quota, Versioning, Share & Security Tes
     expect(stored.token_hash).toBe(hashShareToken(rawToken));
     expect(stored.token_hash).not.toBe(rawToken);
 
-    // Valid access works
+    // Viewing the share page does NOT increment download count
     const okResolve = await apiCall(backend, 'GET', `/api/share/${rawToken}`);
     expect(okResolve.status).toBe(200);
-    expect(okResolve.data.downloadUrl).toContain('exp=60');
+    expect(okResolve.data.file.name).toBe('handbook.pdf');
+    expect(okResolve.data.downloadUrl).toBeUndefined();
+    expect(stored.access_count).toBe(0);
+
+    // Explicit download mints signed URL and increments download count
+    const okDownload = await apiCall(backend, 'POST', `/api/share/${rawToken}/download`);
+    expect(okDownload.status).toBe(200);
+    expect(okDownload.data.downloadUrl).toContain('exp=60');
+    expect(stored.access_count).toBe(1);
 
     // Revoke link -> rejected
     const rev = await apiCall(backend, 'DELETE', `/api/share/${created.data.share.id}`, 'tok-orgA-member');
     expect(rev.status).toBe(200);
     const afterRevoke = await apiCall(backend, 'GET', `/api/share/${rawToken}`);
     expect(afterRevoke.status).toBe(410);
+    const downloadAfterRevoke = await apiCall(backend, 'POST', `/api/share/${rawToken}/download`);
+    expect(downloadAfterRevoke.status).toBe(410);
 
     // New link -> expire clock by 2 hours -> rejected
     const created2 = await apiCall(backend, 'POST', `/api/files/${up.data.file_id}/share`, 'tok-orgA-member', {

@@ -65,6 +65,13 @@ export async function handleApiRequest(
       return jsonResponse(resolved);
     }
 
+    const publicShareDownloadMatch = pathname.match(/^\/api\/share\/([^/]+)\/download$/);
+    if (method === 'POST' && publicShareDownloadMatch) {
+      const token = decodeURIComponent(publicShareDownloadMatch[1]);
+      const result = await backend.downloadPublicShareToken(token);
+      return jsonResponse(result);
+    }
+
     // All remaining endpoints require a valid authenticated session
     const token = getBearerToken(request);
     const auth: AuthContext = await backend.authenticate(token);

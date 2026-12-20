@@ -292,9 +292,15 @@ export const api = {
       file: Pick<FileItem, 'id' | 'name' | 'mime_type' | 'size_bytes' | 'current_version_number'>;
       organizationName: string;
       expiresAt: string;
-      downloadUrl: string;
       expiresInSeconds: number;
     }>(`/api/share/${encodeURIComponent(token)}`, {}, false),
+
+  downloadShareToken: (token: string) =>
+    apiFetch<{
+      downloadUrl: string;
+      expiresInSeconds: number;
+      fileName: string;
+    }>(`/api/share/${encodeURIComponent(token)}/download`, { method: 'POST' }, false),
 
   revokeShareLink: (shareId: string) =>
     apiFetch<{ share: ShareLinkRecord }>(`/api/share/${shareId}`, { method: 'DELETE' }),

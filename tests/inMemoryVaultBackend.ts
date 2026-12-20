@@ -738,9 +738,6 @@ export class InMemoryVaultBackend implements VaultBackend {
     const org = this.organizations.get(share.organization_id)!;
     if (org.status !== 'active') throw new ApiError(403, 'ORG_SUSPENDED', 'Organization is suspended.');
     const file = this.files.get(share.file_id)!;
-    const ver = this.versions.get(file.current_version_id!)!;
-    share.access_count += 1;
-    share.last_accessed_at = this.now().toISOString();
     return {
       file: {
         id: file.id,
@@ -751,8 +748,28 @@ export class InMemoryVaultBackend implements VaultBackend {
       },
       organizationName: org.name,
       expiresAt: share.expires_at,
+      expiresInSeconds: 60,
+    };
+  }
+
+  async downloadPublicShareToken(rawToken: string) {
+    const hash = hashShareToken(rawToken);
+    const share = Array.from(this.shares.values()).find((s) => s.token_hash === hash);
+    if (!share) throw new ApiError(404, 'SHARE_NOT_FOUND', 'Share link not found.');
+    if (share.revoked_at) throw new ApiError(410, 'SHARE_REVOKED', 'Share link has been revoked.');
+    if (new Date(share.expires_at).getTime() <= this.now().getTime()) {
+      throw new ApiError(410, 'SHARE_EXPIRED', 'Share link has expired.');
+    }
+    const org = this.organizations.get(share.organization_id)!;
+    if (org.status !== 'active') throw new ApiError(403, 'ORG_SUSPENDED', 'Organization is suspended.');
+    const file = this.files.get(share.file_id)!;
+    const ver = this.versions.get(file.current_version_id!)!;
+    share.access_count += 1;
+    share.last_accessed_at = this.now().toISOString();
+    return {
       downloadUrl: `https://storage.local/signed/${ver.storage_path}?exp=60`,
       expiresInSeconds: 60,
+      fileName: file.name,
     };
   }
 

@@ -142,8 +142,12 @@ export interface VaultBackend {
     file: Pick<FileItem, 'id' | 'name' | 'mime_type' | 'size_bytes' | 'current_version_number'>;
     organizationName: string;
     expiresAt: string;
+    expiresInSeconds: number;
+  }>;
+  downloadPublicShareToken(rawToken: string): Promise<{
     downloadUrl: string;
     expiresInSeconds: number;
+    fileName: string;
   }>;
   revokeShareLink(auth: AuthContext, shareId: string): Promise<ShareLinkRecord>;
 
