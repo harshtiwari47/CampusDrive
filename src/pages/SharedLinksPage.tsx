@@ -1,9 +1,10 @@
 import type { ShareLinkRecord } from '@shared/types';
 import { formatBytes } from '@shared/validation';
-import { Ban, Link2 } from 'lucide-react';
+import { Ban } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
+import { EmptyStateBox } from '@/components/EmptyStateBox';
 import { useFeedback } from '@/components/ToastAndConfirm';
 import { useAuth } from '@/contexts/AuthContext';
 import { api } from '@/lib/api';
@@ -92,13 +93,16 @@ export function SharedLinksPage() {
             {error}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-zinc-300 bg-white py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
-            <Link2 className="mx-auto h-9 w-9 text-zinc-400" />
-            <p className="mt-3 text-sm font-medium">No share links found</p>
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              Generate expiring links from any file in the explorer.
-            </p>
-          </div>
+          <EmptyStateBox
+            variant="shares"
+            title="No share links created yet"
+            description="Generate time-limited download links (1h, 24h, 7d, or 30d) for any file inside your club vault."
+            badges={['256-bit SHA-256 tokens', 'Instant revocation']}
+            primaryAction={{
+              label: 'Browse files to share',
+              to: `/orgs/${orgId}/files`,
+            }}
+          />
         ) : (
           <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
             <table className="tabular-nums w-full text-left text-sm">

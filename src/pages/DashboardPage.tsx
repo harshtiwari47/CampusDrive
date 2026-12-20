@@ -12,6 +12,7 @@ import {
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
+import { EmptyStateBox } from '@/components/EmptyStateBox';
 import { api } from '@/lib/api';
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -298,8 +299,17 @@ export function DashboardPage() {
               </div>
 
               {usage.recent_files.length === 0 ? (
-                <div className="mt-6 rounded-lg border border-dashed border-zinc-200 py-10 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-                  No recent uploads in this organization.
+                <div className="mt-4">
+                  <EmptyStateBox
+                    variant="uploads"
+                    compact
+                    title="No files uploaded yet"
+                    description="Start filling this organization's cloud vault with documents, notes, media, or code."
+                    primaryAction={{
+                      label: 'Upload your first file',
+                      to: `/orgs/${usage.organization_id}/files`,
+                    }}
+                  />
                 </div>
               ) : (
                 <div className="mt-4 divide-y divide-zinc-100 dark:divide-zinc-800">

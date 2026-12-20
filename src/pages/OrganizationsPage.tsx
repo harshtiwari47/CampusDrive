@@ -3,6 +3,7 @@ import { ArrowRight, Building2, RefreshCw, ShieldAlert, ShieldCheck, Users } fro
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
+import { EmptyStateBox } from '@/components/EmptyStateBox';
 import { useAuth } from '@/contexts/AuthContext';
 
 export function OrganizationsPage() {
@@ -51,19 +52,15 @@ export function OrganizationsPage() {
         </div>
 
         {memberships.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100 text-zinc-500 dark:bg-zinc-800">
-              <Building2 className="h-6 w-6" />
-            </div>
-            <h2 className="ts-title mt-4 text-base">No organization memberships yet</h2>
-            <p className="mx-auto mt-1.5 max-w-md text-sm text-zinc-500 dark:text-zinc-400">
-              Ask your organization admin or platform administrator to add{' '}
-              <span className="font-mono text-xs text-zinc-800 dark:text-zinc-200">
-                {profile?.email}
-              </span>{' '}
-              to an organization, then click Refresh.
-            </p>
-          </div>
+          <EmptyStateBox
+            variant="orgs"
+            title="No organization memberships yet"
+            description={`Ask your organization or platform administrator to add ${profile?.email || 'your account'} to a club or department, then click Refresh above.`}
+            primaryAction={{
+              label: refreshing ? 'Refreshing...' : 'Refresh memberships',
+              onClick: () => void handleRefresh(),
+            }}
+          />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {memberships.map((org) => {

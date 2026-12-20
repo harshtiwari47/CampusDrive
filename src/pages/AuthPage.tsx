@@ -1,6 +1,6 @@
-import { AlertCircle, Cloud, HardDrive, History, Lock, Mail, Moon, ShieldCheck, Sun, User } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { AlertCircle, ArrowLeft, Cloud, HardDrive, History, Lock, Mail, Moon, ShieldCheck, Sun, User } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useFeedback } from '@/components/ToastAndConfirm';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -10,9 +10,20 @@ export function AuthPage() {
   const { theme, toggleTheme } = useTheme();
   const { notify } = useFeedback();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const redirectTo = (location.state as { from?: string } | null)?.from || '/orgs';
 
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [mode, setMode] = useState<'login' | 'register'>(() =>
+    searchParams.get('mode') === 'register' ? 'register' : 'login'
+  );
+
+  useEffect(() => {
+    if (searchParams.get('mode') === 'register') {
+      setMode('register');
+    } else if (searchParams.get('mode') === 'login') {
+      setMode('login');
+    }
+  }, [searchParams]);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
@@ -128,7 +139,13 @@ export function AuthPage() {
               </div>
               <span className="ts-title text-sm">CampusDrive</span>
             </div>
-            <div className="hidden lg:block" />
+            <Link
+              to="/"
+              className="hidden items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 lg:inline-flex dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Back to home</span>
+            </Link>
             <button
               type="button"
               onClick={toggleTheme}

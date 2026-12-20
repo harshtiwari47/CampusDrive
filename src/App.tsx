@@ -8,6 +8,7 @@ import { AuthPage } from '@/pages/AuthPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { FileDetailsPage } from '@/pages/FileDetailsPage';
 import { FileExplorerPage } from '@/pages/FileExplorerPage';
+import { LandingPage } from '@/pages/LandingPage';
 import { MembersPage } from '@/pages/MembersPage';
 import { OrganizationsPage } from '@/pages/OrganizationsPage';
 import { PlatformAdminPage } from '@/pages/PlatformAdminPage';
@@ -22,6 +23,7 @@ export function App() {
         <AuthProvider>
           <BrowserRouter>
             <Routes>
+              <Route path="/" element={<LandingPage />} />
               <Route path="/auth" element={<AuthPage />} />
               <Route path="/share/:token" element={<PublicSharePage />} />
 
@@ -108,7 +110,7 @@ export function App() {
                 }
               />
 
-              <Route path="*" element={<Navigate to="/orgs" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </BrowserRouter>
         </AuthProvider>

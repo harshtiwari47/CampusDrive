@@ -37,6 +37,7 @@ import {
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
+import { EmptyStateBox } from '@/components/EmptyStateBox';
 import { useFeedback } from '@/components/ToastAndConfirm';
 import { useAuth } from '@/contexts/AuthContext';
 import { api, uploadFileWithProgress } from '@/lib/api';
@@ -547,14 +548,60 @@ export function FileExplorerPage() {
             {error}
           </div>
         ) : currentFolders.length === 0 && files.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-zinc-300 bg-white py-14 text-center dark:border-zinc-800 dark:bg-zinc-900">
-            <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-              No files or folders here
-            </p>
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              {canUpload ? 'Drop files anywhere on this page or click Upload file.' : 'Try adjusting your filter.'}
-            </p>
-          </div>
+          search.trim() || category !== 'all' || tab !== 'browse' ? (
+            <EmptyStateBox
+              variant="search"
+              title={
+                tab === 'starred'
+                  ? 'No starred files yet'
+                  : tab === 'recent'
+                    ? 'No recent uploads yet'
+                    : 'No matching files or folders'
+              }
+              description={
+                tab === 'starred'
+                  ? 'Star important files in the explorer to pin them here for quick access.'
+                  : tab === 'recent'
+                    ? 'Recently uploaded files across this organization appear here.'
+                    : 'Try adjusting your search query or switching back to All types.'
+              }
+              primaryAction={{
+                label: 'Show all files',
+                onClick: () => {
+                  setSearch('');
+                  setCategory('all');
+                  setTab('browse');
+                },
+              }}
+            />
+          ) : (
+            <EmptyStateBox
+              variant="vault"
+              title="No files uploaded yet"
+              description={
+                canUpload
+                  ? `Drop files anywhere into ${breadcrumbs[breadcrumbs.length - 1]?.name || 'this vault'}, or upload documents, slides, images, and archives.`
+                  : 'This folder does not contain any uploaded files yet.'
+              }
+              badges={[`Max ${MAX_FILE_SIZE_MB} MB / file`, 'Versioned automatically', 'Quota protected']}
+              primaryAction={
+                canUpload
+                  ? {
+                      label: 'Upload your first file',
+                      onClick: () => fileInputRef.current?.click(),
+                    }
+                  : undefined
+              }
+              secondaryAction={
+                canUpload
+                  ? {
+                      label: 'New folder',
+                      onClick: () => setNewFolderOpen(true),
+                    }
+                  : undefined
+              }
+            />
+          )
         ) : viewMode === 'grid' ? (
           <div className="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {currentFolders.map((folder) => (
