@@ -44,12 +44,39 @@ import { api, uploadFileWithProgress } from '@/lib/api';
 function FileIcon({ mime, name }: { mime: string; name: string }) {
   const m = mime.toLowerCase();
   const n = name.toLowerCase();
-  const cls = 'h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400';
-  if (m.startsWith('image/')) return <FileImage className={cls} />;
-  if (m.startsWith('video/') || m.startsWith('audio/')) return <FileVideo className={cls} />;
-  if (m.includes('zip') || m.includes('tar') || n.endsWith('.zip')) return <FileArchive className={cls} />;
-  if (/\.(ts|tsx|js|py|java|cpp|json|sql|md)$/.test(n)) return <FileCode2 className={cls} />;
-  return <FileText className={cls} />;
+  if (m.startsWith('image/')) {
+    return (
+      <div className="rounded-md bg-emerald-50 p-1.5 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
+        <FileImage className="h-4 w-4" />
+      </div>
+    );
+  }
+  if (m.startsWith('video/') || m.startsWith('audio/')) {
+    return (
+      <div className="rounded-md bg-violet-50 p-1.5 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400">
+        <FileVideo className="h-4 w-4" />
+      </div>
+    );
+  }
+  if (m.includes('zip') || m.includes('tar') || n.endsWith('.zip')) {
+    return (
+      <div className="rounded-md bg-amber-50 p-1.5 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
+        <FileArchive className="h-4 w-4" />
+      </div>
+    );
+  }
+  if (/\.(ts|tsx|js|py|java|cpp|json|sql|md)$/.test(n)) {
+    return (
+      <div className="rounded-md bg-sky-50 p-1.5 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400">
+        <FileCode2 className="h-4 w-4" />
+      </div>
+    );
+  }
+  return (
+    <div className="rounded-md bg-blue-50 p-1.5 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+      <FileText className="h-4 w-4" />
+    </div>
+  );
 }
 
 export function FileExplorerPage() {
@@ -328,7 +355,7 @@ export function FileExplorerPage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700"
               >
                 <UploadCloud className="h-3.5 w-3.5" />
                 <span>Upload file</span>

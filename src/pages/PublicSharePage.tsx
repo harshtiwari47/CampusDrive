@@ -1,5 +1,5 @@
 import { formatBytes } from '@shared/validation';
-import { AlertTriangle, Download, FileText } from 'lucide-react';
+import { AlertTriangle, Cloud, Download, FileText, Lock, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '@/lib/api';
@@ -46,37 +46,47 @@ export function PublicSharePage() {
   }, [token]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 py-12 dark:bg-zinc-950">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-          CampusDrive
+    <div className="bg-dot-grid flex min-h-screen flex-col items-center justify-center bg-zinc-50 px-4 py-12 dark:bg-zinc-950">
+      <div className="mb-6 flex items-center gap-2">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
+          <Cloud className="h-4 w-4" />
         </div>
+        <span className="ts-title text-sm text-zinc-900 dark:text-zinc-100">
+          CampusDrive Secure Share
+        </span>
+      </div>
 
+      <div className="animate-fade-in w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         {loading ? (
-          <div className="py-10 text-sm text-zinc-500">Checking link...</div>
+          <div className="flex items-center justify-center gap-2 py-10 text-sm text-zinc-500">
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+            <span>Validating token...</span>
+          </div>
         ) : error || !data ? (
-          <div className="space-y-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-            <AlertTriangle className="h-6 w-6 text-rose-600" />
-            <h1 className="ts-title text-lg">Link unavailable</h1>
+          <div className="space-y-3 text-center">
+            <AlertTriangle className="mx-auto h-10 w-10 text-rose-500" />
+            <h1 className="ts-title text-base">Link unavailable</h1>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
               {error || 'This share link is invalid, expired, or has been revoked.'}
             </p>
             <Link
               to="/auth"
-              className="inline-block pt-2 text-xs font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100"
+              className="mt-2 inline-block text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
             >
               Sign in to CampusDrive
             </Link>
           </div>
         ) : (
-          <div className="space-y-6 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+          <div className="space-y-5">
             <div className="flex items-start gap-3">
-              <FileText className="mt-0.5 h-5 w-5 shrink-0 text-zinc-500" />
+              <div className="rounded-lg bg-blue-50 p-2.5 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+                <FileText className="h-6 w-6" />
+              </div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                <div className="text-xs font-medium text-blue-600 dark:text-blue-400">
                   {data.organizationName}
                 </div>
-                <h1 className="ts-title truncate text-lg text-zinc-900 dark:text-zinc-100">
+                <h1 className="ts-title truncate text-base text-zinc-900 dark:text-zinc-100">
                   {data.file.name}
                 </h1>
                 <div className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
@@ -85,20 +95,31 @@ export function PublicSharePage() {
               </div>
             </div>
 
-            <div className="tabular-nums text-xs text-zinc-500 dark:text-zinc-400">
-              Expires {new Date(data.expiresAt).toLocaleString()} · Signed download URL valid for{' '}
-              {data.expiresInSeconds}s
+            <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+              <div className="flex items-center gap-1.5 font-medium text-zinc-800 dark:text-zinc-200">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                <span>Time-limited Signed Download</span>
+              </div>
+              <p className="tabular-nums mt-1">
+                Expires {new Date(data.expiresAt).toLocaleString()}. Signed URL valid for{' '}
+                {data.expiresInSeconds}s.
+              </p>
             </div>
 
             <a
               href={data.downloadUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
             >
               <Download className="h-4 w-4" />
               <span>Download file</span>
             </a>
+
+            <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-400">
+              <Lock className="h-3 w-3" />
+              <span>Protected by SHA-256 token verification</span>
+            </div>
           </div>
         )}
       </div>

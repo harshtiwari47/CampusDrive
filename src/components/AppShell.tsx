@@ -2,6 +2,7 @@ import { bytesToGB, bytesToMB } from '@shared/validation';
 import {
   BarChart3,
   Building2,
+  Cloud,
   FolderOpen,
   LayoutDashboard,
   Link2,
@@ -49,8 +50,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex h-full flex-col justify-between bg-zinc-50/70 px-3 py-5 dark:bg-zinc-950">
       <div className="space-y-6">
         <div className="flex items-center justify-between px-2">
-          <Link to="/orgs" className="ts-title text-sm text-zinc-900 dark:text-zinc-100">
-            CampusDrive
+          <Link to="/orgs" className="flex items-center gap-2">
+            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-600 text-white">
+              <Cloud className="h-4 w-4" />
+            </div>
+            <span className="ts-title text-sm text-zinc-900 dark:text-zinc-100">CampusDrive</span>
           </Link>
           <button
             type="button"
