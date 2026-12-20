@@ -74,7 +74,7 @@ function FileIcon({ mime, name }: { mime: string; name: string }) {
     );
   }
   return (
-    <div className="rounded-md bg-blue-50 p-1.5 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+    <div className="rounded-md bg-orange-50 p-1.5 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
       <FileText className="h-4 w-4" />
     </div>
   );
@@ -361,7 +361,7 @@ export function FileExplorerPage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-orange-700"
               >
                 <UploadCloud className="h-3.5 w-3.5" />
                 <span>Upload file</span>
@@ -390,7 +390,7 @@ export function FileExplorerPage() {
             </div>
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
               <div
-                className="h-full rounded-full bg-blue-600 transition-[width] dark:bg-blue-500"
+                className="h-full rounded-full bg-orange-600 transition-[width] dark:bg-orange-500"
                 style={{ width: `${uploadProgress.percent}%` }}
               />
             </div>
@@ -398,7 +398,7 @@ export function FileExplorerPage() {
         )}
 
         {isDragging && (
-          <div className="rounded-xl border-2 border-dashed border-blue-500 bg-blue-50/70 p-6 text-center text-sm font-medium text-blue-700 dark:border-blue-500 dark:bg-blue-950/30 dark:text-blue-300">
+          <div className="rounded-xl border-2 border-dashed border-orange-500 bg-orange-50/70 p-6 text-center text-sm font-medium text-orange-700 dark:border-orange-500 dark:bg-orange-950/30 dark:text-orange-300">
             Drop files to upload into {breadcrumbs[breadcrumbs.length - 1]?.name || 'Root'}
           </div>
         )}
@@ -414,7 +414,7 @@ export function FileExplorerPage() {
                   onClick={() => setTab(t)}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
                     tab === t
-                      ? 'bg-blue-600 text-white'
+                      ? 'bg-orange-600 text-white'
                       : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                   }`}
                 >
@@ -432,7 +432,7 @@ export function FileExplorerPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search..."
-                  className="w-full rounded-lg border border-zinc-200 bg-white py-1.5 pr-2.5 pl-8 text-xs outline-none transition-colors focus:border-blue-600 sm:w-52 dark:border-zinc-800 dark:bg-zinc-900 dark:focus:border-blue-500"
+                  className="w-full rounded-lg border border-zinc-200 bg-white py-1.5 pr-2.5 pl-8 text-xs outline-none transition-colors focus:border-orange-600 sm:w-52 dark:border-zinc-800 dark:bg-zinc-900 dark:focus:border-orange-500"
                 />
               </div>
 
@@ -440,7 +440,7 @@ export function FileExplorerPage() {
                 aria-label="Filter by file type"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as FileCategory)}
-                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-blue-600 dark:border-zinc-800 dark:bg-zinc-900"
+                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-orange-600 dark:border-zinc-800 dark:bg-zinc-900"
               >
                 <option value="all">All types</option>
                 <option value="document">Documents</option>
@@ -454,7 +454,7 @@ export function FileExplorerPage() {
                 aria-label="Sort files by"
                 value={sortField}
                 onChange={(e) => setSortField(e.target.value as SortField)}
-                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-blue-600 dark:border-zinc-800 dark:bg-zinc-900"
+                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-orange-600 dark:border-zinc-800 dark:bg-zinc-900"
               >
                 <option value="date">Date</option>
                 <option value="name">Name</option>
@@ -477,7 +477,7 @@ export function FileExplorerPage() {
                   onClick={() => setViewMode('list')}
                   className={`p-1.5 transition-colors ${
                     viewMode === 'list'
-                      ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400'
+                      ? 'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400'
                       : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
                   }`}
                   title="List view"
@@ -490,7 +490,7 @@ export function FileExplorerPage() {
                   onClick={() => setViewMode('grid')}
                   className={`p-1.5 transition-colors ${
                     viewMode === 'grid'
-                      ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400'
+                      ? 'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400'
                       : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
                   }`}
                   title="Grid view"
@@ -531,8 +531,8 @@ export function FileExplorerPage() {
               )}
             </div>
             <span className="tabular-nums">
-              {currentFolders.length > 0 ? `${currentFolders.length} folders · ` : ''}
-              {files.length} {files.length === 1 ? 'file' : 'files'} · {formatBytes(filteredBytes)}
+              {currentFolders.length > 0 ? `${currentFolders.length} folders Â· ` : ''}
+              {files.length} {files.length === 1 ? 'file' : 'files'} Â· {formatBytes(filteredBytes)}
             </span>
           </div>
         </div>
@@ -607,14 +607,14 @@ export function FileExplorerPage() {
             {currentFolders.map((folder) => (
               <div
                 key={folder.id}
-                className="group flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3.5 transition-[border-color,box-shadow] hover:border-blue-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-blue-800"
+                className="group flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3.5 transition-[border-color,box-shadow] hover:border-orange-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-orange-800"
               >
                 <button
                   type="button"
                   onClick={() => navigate(`/orgs/${orgId}/files/folder/${folder.id}`)}
                   className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                 >
-                  <FolderIcon className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                  <FolderIcon className="h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" />
                   <span className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">
                     {folder.name}
                   </span>
@@ -638,7 +638,7 @@ export function FileExplorerPage() {
               return (
                 <div
                   key={file.id}
-                  className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 transition-[border-color,box-shadow] hover:border-blue-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-blue-800"
+                  className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 transition-[border-color,box-shadow] hover:border-orange-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-orange-800"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -659,12 +659,12 @@ export function FileExplorerPage() {
                     </div>
                     <Link
                       to={`/orgs/${orgId}/files/${file.id}`}
-                      className="mt-3 block truncate text-sm font-medium text-zinc-900 hover:text-blue-600 hover:underline dark:text-zinc-100 dark:hover:text-blue-400"
+                      className="mt-3 block truncate text-sm font-medium text-zinc-900 hover:text-orange-600 hover:underline dark:text-zinc-100 dark:hover:text-orange-400"
                     >
                       {file.name}
                     </Link>
                     <div className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                      {formatBytes(file.size_bytes)} · v{file.current_version_number}
+                      {formatBytes(file.size_bytes)} Â· v{file.current_version_number}
                     </div>
                   </div>
 
@@ -740,14 +740,14 @@ export function FileExplorerPage() {
                       <button
                         type="button"
                         onClick={() => navigate(`/orgs/${orgId}/files/folder/${folder.id}`)}
-                        className="flex items-center gap-2.5 font-medium text-zinc-900 hover:text-blue-600 hover:underline dark:text-zinc-100 dark:hover:text-blue-400"
+                        className="flex items-center gap-2.5 font-medium text-zinc-900 hover:text-orange-600 hover:underline dark:text-zinc-100 dark:hover:text-orange-400"
                       >
-                        <FolderIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                        <FolderIcon className="h-4 w-4 text-orange-600 dark:text-orange-400" />
                         <span>{folder.name}</span>
                       </button>
                     </td>
                     <td className="px-3 py-3 text-xs text-zinc-400">Folder</td>
-                    <td className="px-3 py-3 text-xs text-zinc-400">—</td>
+                    <td className="px-3 py-3 text-xs text-zinc-400">â€”</td>
                     <td className="px-3 py-3 text-xs text-zinc-500 dark:text-zinc-400">
                       {new Date(folder.created_at).toLocaleDateString()}
                     </td>
@@ -792,7 +792,7 @@ export function FileExplorerPage() {
                           <FileIcon mime={file.mime_type} name={file.name} />
                           <Link
                             to={`/orgs/${orgId}/files/${file.id}`}
-                            className="font-medium text-zinc-900 hover:text-blue-600 hover:underline dark:text-zinc-100 dark:hover:text-blue-400"
+                            className="font-medium text-zinc-900 hover:text-orange-600 hover:underline dark:text-zinc-100 dark:hover:text-orange-400"
                           >
                             {file.name}
                           </Link>
@@ -891,7 +891,7 @@ export function FileExplorerPage() {
                 if (e.key === 'Enter') void handleCreateFolder();
               }}
               placeholder="e.g. Semester Notes"
-              className="mt-3 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-blue-500"
+              className="mt-3 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-orange-500"
             />
             <div className="mt-4 flex justify-end gap-2">
               <button
@@ -904,7 +904,7 @@ export function FileExplorerPage() {
               <button
                 type="button"
                 onClick={() => void handleCreateFolder()}
-                className="rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                className="rounded-lg bg-orange-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-orange-700"
               >
                 Create
               </button>
@@ -943,7 +943,7 @@ export function FileExplorerPage() {
                       onClick={() => setShareDuration(dur)}
                       className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                         shareDuration === dur
-                          ? 'border-blue-600 bg-blue-600 text-white'
+                          ? 'border-orange-600 bg-orange-600 text-white'
                           : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
                       }`}
                     >
@@ -963,7 +963,7 @@ export function FileExplorerPage() {
                     type="button"
                     disabled={creatingShare}
                     onClick={() => void handleCreateShare()}
-                    className="rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                    className="rounded-lg bg-orange-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
                   >
                     {creatingShare ? 'Creating...' : 'Create link'}
                   </button>
@@ -982,7 +982,7 @@ export function FileExplorerPage() {
                   <button
                     type="button"
                     onClick={() => void copyShareUrl()}
-                    className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-blue-700"
+                    className="inline-flex items-center gap-1 rounded-lg bg-orange-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-orange-700"
                   >
                     <Copy className="h-3 w-3" />
                     Copy

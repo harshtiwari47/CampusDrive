@@ -70,12 +70,12 @@ export function AuthPage() {
   };
 
   return (
-    <div className="bg-dot-grid flex min-h-screen flex-col justify-center bg-zinc-50 px-4 py-10 dark:bg-zinc-950">
+    <div className="bg-dot-grid flex min-h-screen flex-col justify-center bg-[#F5F4F0] px-4 py-10 dark:bg-[#0D0C0B]">
       <div className="animate-fade-in mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm lg:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900">
         {/* Left Architectural Showcase */}
         <div className="hidden flex-col justify-between border-r border-zinc-200 bg-zinc-900 p-8 text-zinc-100 lg:flex dark:border-zinc-800 dark:bg-zinc-950">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-600 text-white">
               <Cloud className="h-5 w-5" />
             </div>
             <div>
@@ -90,7 +90,7 @@ export function AuthPage() {
             </h2>
             <div className="space-y-4 text-xs text-zinc-300">
               <div className="flex items-start gap-3">
-                <div className="rounded-md bg-zinc-800 p-1.5 text-blue-400">
+                <div className="rounded-md bg-zinc-800 p-1.5 text-orange-400">
                   <ShieldCheck className="h-4 w-4" />
                 </div>
                 <div>
@@ -134,7 +134,7 @@ export function AuthPage() {
         <div className="p-6 sm:p-8">
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-2 lg:hidden">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-600 text-white">
                 <Cloud className="h-4 w-4" />
               </div>
               <span className="ts-title text-sm">CampusDrive</span>
@@ -240,7 +240,7 @@ export function AuthPage() {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Harsh Tiwari"
-                      className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950"
+                      className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
                     />
                   </div>
                 </div>
@@ -258,7 +258,7 @@ export function AuthPage() {
                     value={rollNumber}
                     onChange={(e) => setRollNumber(e.target.value)}
                     placeholder="e.g. 2200320100047"
-                    className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950"
+                    className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
                   />
                 </div>
               </>
@@ -280,7 +280,7 @@ export function AuthPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="student@abes.ac.in"
-                  className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950"
+                  className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
                 />
               </div>
             </div>
@@ -302,7 +302,7 @@ export function AuthPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950"
+                  className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
                 />
               </div>
             </div>
@@ -310,7 +310,7 @@ export function AuthPage() {
             <button
               type="submit"
               disabled={submitting || !configured}
-              className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-[background-color,transform] hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-medium text-white transition-[background-color,transform] hover:bg-orange-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
                 ? mode === 'login'

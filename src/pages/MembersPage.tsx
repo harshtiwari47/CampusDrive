@@ -82,7 +82,7 @@ export function MembersPage() {
     if (!orgId) return;
     const ok = await confirm({
       title: `Remove ${member.profile.full_name || member.profile.email}?`,
-      description: 'They will immediately lose access to this organization’s files and metadata.',
+      description: 'They will immediately lose access to this organizationâ€™s files and metadata.',
       confirmLabel: 'Remove member',
     });
     if (!ok) return;
@@ -108,7 +108,7 @@ export function MembersPage() {
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600 tabular-nums dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-            <Users className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <Users className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
             {members.length} {members.length === 1 ? 'member' : 'members'}
           </span>
         </div>
@@ -132,7 +132,7 @@ export function MembersPage() {
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 placeholder="member@abes.ac.in"
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs outline-none transition-colors focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-blue-500"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-orange-500"
               />
             </div>
 
@@ -147,7 +147,7 @@ export function MembersPage() {
                 id="invite-member-role"
                 value={inviteRole}
                 onChange={(e) => setInviteRole(e.target.value as OrgRole)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-2 text-xs outline-none transition-colors focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-2 text-xs outline-none transition-colors focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
               >
                 <option value="member">Member</option>
                 <option value="org_admin">Org Admin</option>
@@ -165,7 +165,7 @@ export function MembersPage() {
                   checked={inviteRole === 'org_admin' || canUpload}
                   disabled={inviteRole === 'org_admin'}
                   onChange={(e) => setCanUpload(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-blue-600"
+                  className="h-3.5 w-3.5 rounded accent-orange-600"
                 />
                 Upload
               </label>
@@ -179,7 +179,7 @@ export function MembersPage() {
                   checked={inviteRole === 'org_admin' || canShare}
                   disabled={inviteRole === 'org_admin'}
                   onChange={(e) => setCanShare(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-blue-600"
+                  className="h-3.5 w-3.5 rounded accent-orange-600"
                 />
                 Share
               </label>
@@ -189,7 +189,7 @@ export function MembersPage() {
               <button
                 type="submit"
                 disabled={adding}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-orange-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-orange-700 disabled:opacity-50"
               >
                 <UserPlus className="h-3.5 w-3.5" />
                 <span>{adding ? 'Adding...' : 'Add member'}</span>
@@ -229,7 +229,7 @@ export function MembersPage() {
                       </div>
                       <div className="text-xs text-zinc-500 dark:text-zinc-400">
                         {m.profile.email}
-                        {m.profile.roll_number ? ` · ${m.profile.roll_number}` : ''}
+                        {m.profile.roll_number ? ` Â· ${m.profile.roll_number}` : ''}
                       </div>
                     </td>
                     <td className="px-3 py-3.5">
@@ -240,7 +240,7 @@ export function MembersPage() {
                           onChange={(e) =>
                             void handleUpdateMember(m, { role: e.target.value as OrgRole })
                           }
-                          className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs outline-none focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-950"
+                          className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs outline-none focus:border-orange-600 dark:border-zinc-700 dark:bg-zinc-950"
                         >
                           <option value="member">Member</option>
                           <option value="org_admin">Org Admin</option>
@@ -249,7 +249,7 @@ export function MembersPage() {
                         <span
                           className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
                             m.role === 'org_admin'
-                              ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                              ? 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300'
                               : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
                           }`}
                         >
@@ -267,7 +267,7 @@ export function MembersPage() {
                           onChange={(e) =>
                             void handleUpdateMember(m, { canUpload: e.target.checked })
                           }
-                          className="h-3.5 w-3.5 rounded accent-blue-600"
+                          className="h-3.5 w-3.5 rounded accent-orange-600"
                         />
                       ) : (
                         <span
@@ -291,7 +291,7 @@ export function MembersPage() {
                           onChange={(e) =>
                             void handleUpdateMember(m, { canShare: e.target.checked })
                           }
-                          className="h-3.5 w-3.5 rounded accent-blue-600"
+                          className="h-3.5 w-3.5 rounded accent-orange-600"
                         />
                       ) : (
                         <span

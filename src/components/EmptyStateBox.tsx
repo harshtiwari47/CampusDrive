@@ -26,7 +26,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
   if (variant === 'search') {
     return (
       <div className="relative mx-auto flex h-28 w-44 items-center justify-center">
-        <div className="absolute inset-x-4 top-3 bottom-3 rounded-full bg-blue-500/12 blur-xl dark:bg-blue-400/15" />
+        <div className="absolute inset-x-4 top-3 bottom-3 rounded-full bg-orange-500/12 blur-xl dark:bg-orange-400/15" />
         <svg
           viewBox="0 0 180 112"
           fill="none"
@@ -51,16 +51,16 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             cx="118"
             cy="64"
             r="24"
-            className="fill-blue-50/75 stroke-blue-500/70 dark:fill-blue-950/60 dark:stroke-blue-400/70"
+            className="fill-orange-50/75 stroke-orange-500/70 dark:fill-orange-950/60 dark:stroke-orange-400/70"
             strokeWidth="1.5"
           />
           <path
             d="M135 81L149 95"
-            className="stroke-blue-600 dark:stroke-blue-400"
+            className="stroke-orange-600 dark:stroke-orange-400"
             strokeWidth="4"
             strokeLinecap="round"
           />
-          <circle cx="112" cy="58" r="5" className="fill-blue-500/20" />
+          <circle cx="112" cy="58" r="5" className="fill-orange-500/20" />
         </svg>
       </div>
     );
@@ -92,11 +92,11 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             width="100"
             height="28"
             rx="14"
-            className="fill-blue-50/85 stroke-blue-300 dark:fill-blue-950/60 dark:stroke-blue-800"
+            className="fill-orange-50/85 stroke-orange-300 dark:fill-orange-950/60 dark:stroke-orange-800"
             strokeWidth="1.2"
           />
-          <circle cx="57" cy="56" r="7" className="fill-blue-600/90" />
-          <rect x="72" y="53" width="52" height="6" rx="3" className="fill-blue-400/50 dark:fill-blue-400/40" />
+          <circle cx="57" cy="56" r="7" className="fill-orange-600/90" />
+          <rect x="72" y="53" width="52" height="6" rx="3" className="fill-orange-400/50 dark:fill-orange-400/40" />
         </svg>
       </div>
     );
@@ -105,7 +105,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
   if (variant === 'orgs') {
     return (
       <div className="relative mx-auto flex h-28 w-44 items-center justify-center">
-        <div className="absolute inset-x-4 top-3 bottom-3 rounded-full bg-blue-500/12 blur-xl dark:bg-blue-400/15" />
+        <div className="absolute inset-x-4 top-3 bottom-3 rounded-full bg-orange-500/12 blur-xl dark:bg-orange-400/15" />
         <svg
           viewBox="0 0 180 112"
           fill="none"
@@ -127,10 +127,10 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             width="70"
             height="78"
             rx="12"
-            className="fill-white/85 stroke-blue-300/80 dark:fill-zinc-900/75 dark:stroke-blue-700/70"
+            className="fill-white/85 stroke-orange-300/80 dark:fill-zinc-900/75 dark:stroke-orange-700/70"
             strokeWidth="1.2"
           />
-          <rect x="90" y="30" width="42" height="8" rx="4" className="fill-blue-500/25" />
+          <rect x="90" y="30" width="42" height="8" rx="4" className="fill-orange-500/25" />
           <rect x="90" y="46" width="28" height="6" rx="3" className="fill-zinc-300/70 dark:fill-zinc-700" />
           <rect x="90" y="58" width="36" height="6" rx="3" className="fill-zinc-200/80 dark:fill-zinc-800" />
         </svg>
@@ -141,7 +141,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
   /* Default: Translucent frosted isometric empty vault box with lifting floating file cards */
   return (
     <div className="relative mx-auto flex h-32 w-48 items-center justify-center">
-      <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-blue-500/20 via-sky-400/15 to-amber-400/15 blur-xl dark:from-blue-500/25 dark:via-indigo-500/15" />
+      <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-orange-500/20 via-sky-400/15 to-amber-400/15 blur-xl dark:from-orange-500/25 dark:via-indigo-500/15" />
       <svg
         viewBox="0 0 200 132"
         fill="none"
@@ -167,7 +167,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             className="fill-white/75 stroke-zinc-300/85 dark:fill-zinc-800/70 dark:stroke-zinc-600/80"
             strokeWidth="1.2"
           />
-          <rect x="64" y="29" width="22" height="4" rx="2" className="fill-blue-500/45" />
+          <rect x="64" y="29" width="22" height="4" rx="2" className="fill-orange-500/45" />
           <rect x="64" y="38" width="16" height="3.5" rx="1.75" className="fill-zinc-300 dark:fill-zinc-600" />
         </g>
 
@@ -179,10 +179,10 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
             width="44"
             height="54"
             rx="9"
-            className="fill-white/85 stroke-blue-300/90 dark:fill-zinc-800/80 dark:stroke-blue-500/50"
+            className="fill-white/85 stroke-orange-300/90 dark:fill-zinc-800/80 dark:stroke-orange-500/50"
             strokeWidth="1.2"
           />
-          <circle cx="112" cy="28" r="5.5" className="fill-blue-500/25 stroke-blue-500/70" strokeWidth="1.2" />
+          <circle cx="112" cy="28" r="5.5" className="fill-orange-500/25 stroke-orange-500/70" strokeWidth="1.2" />
           <rect x="106" y="40" width="26" height="4" rx="2" className="fill-zinc-300/90 dark:fill-zinc-600" />
           <rect x="106" y="48" width="18" height="3.5" rx="1.75" className="fill-zinc-200 dark:fill-zinc-700" />
         </g>
@@ -212,7 +212,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
         {/* Dashed upload guide arc */}
         <path
           d="M100 58V44"
-          className="stroke-blue-600/75 dark:stroke-blue-400/80"
+          className="stroke-orange-600/75 dark:stroke-orange-400/80"
           strokeWidth="1.6"
           strokeLinecap="round"
           strokeDasharray="2.5 3"
@@ -236,7 +236,7 @@ function ActionButton({
   icon?: ReactNode;
 }) {
   const cls = primary
-    ? 'inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700'
+    ? 'inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-orange-700'
     : 'inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/90 bg-white/80 px-3.5 py-2 text-xs font-medium text-zinc-700 backdrop-blur-sm transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800';
 
   if (to) {
@@ -282,7 +282,7 @@ export function EmptyStateBox({
       }`}
     >
       {/* Subtle translucent corner highlights */}
-      <div className="pointer-events-none absolute -top-16 left-1/2 h-40 w-80 -translate-x-1/2 rounded-full bg-blue-500/8 blur-2xl dark:bg-blue-500/12" />
+      <div className="pointer-events-none absolute -top-16 left-1/2 h-40 w-80 -translate-x-1/2 rounded-full bg-orange-500/8 blur-2xl dark:bg-orange-500/12" />
 
       <div className="relative mx-auto max-w-md">
         <GlassEmptyVaultArtwork variant={variant} />

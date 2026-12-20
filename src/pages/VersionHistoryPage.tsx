@@ -128,11 +128,11 @@ export function VersionHistoryPage() {
               <span>File details</span>
             </Link>
             <h1 className="ts-title mt-1 flex items-center gap-2 text-2xl">
-              <History className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+              <History className="h-5 w-5 text-orange-600 dark:text-orange-400" />
               <span>Version history{file ? `: ${file.name}` : ''}</span>
             </h1>
             <p className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              {versions.length} immutable objects · {formatBytes(totalVersionBytes)} counted toward quota
+              {versions.length} immutable objects Â· {formatBytes(totalVersionBytes)} counted toward quota
             </p>
           </div>
 
@@ -141,7 +141,7 @@ export function VersionHistoryPage() {
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-blue-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-orange-700"
               >
                 <UploadCloud className="h-3.5 w-3.5" />
                 <span>Upload new version</span>
@@ -163,13 +163,13 @@ export function VersionHistoryPage() {
         </div>
 
         {uploadingPct !== null && (
-          <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 dark:border-blue-900/60 dark:bg-blue-950/40">
-            <div className="tabular-nums flex justify-between text-xs font-medium text-blue-900 dark:text-blue-200">
+          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-3.5 dark:border-orange-900/60 dark:bg-orange-950/40">
+            <div className="tabular-nums flex justify-between text-xs font-medium text-orange-900 dark:text-orange-200">
               <span>Uploading new version</span>
               <span>{uploadingPct}%</span>
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-blue-200 dark:bg-blue-900">
-              <div className="h-full bg-blue-600" style={{ width: `${uploadingPct}%` }} />
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-orange-200 dark:bg-orange-900">
+              <div className="h-full bg-orange-600" style={{ width: `${uploadingPct}%` }} />
             </div>
           </div>
         )}
@@ -209,7 +209,7 @@ export function VersionHistoryPage() {
                             </span>
                           )}
                           {ver.restored_from_version_id && (
-                            <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                            <span className="rounded-md bg-orange-50 px-2 py-0.5 text-[11px] font-medium text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">
                               Restored
                             </span>
                           )}
@@ -239,7 +239,7 @@ export function VersionHistoryPage() {
                             <button
                               type="button"
                               onClick={() => void handleRestore(ver)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-blue-700"
+                              className="inline-flex items-center gap-1 rounded-lg bg-orange-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-orange-700"
                             >
                               <RotateCcw className="h-3 w-3" />
                               Restore

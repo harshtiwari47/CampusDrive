@@ -65,7 +65,7 @@ export function SharedLinksPage() {
           <div>
             <h1 className="ts-title text-2xl">Shared links</h1>
             <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              SHA-256 hashed tokens · 60s signed download URLs · {filtered.length} shown
+              SHA-256 hashed tokens Â· 60s signed download URLs Â· {filtered.length} shown
             </p>
           </div>
           <div className="flex rounded-lg border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900">
@@ -76,7 +76,7 @@ export function SharedLinksPage() {
                 onClick={() => setFilter(tab)}
                 className={`rounded-md px-3 py-1 text-xs font-medium capitalize transition-colors ${
                   filter === tab
-                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                    ? 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300'
                     : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400'
                 }`}
               >
@@ -126,7 +126,7 @@ export function SharedLinksPage() {
                         {s.file ? (
                           <Link
                             to={`/orgs/${orgId}/files/${s.file.id}`}
-                            className="font-medium text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
+                            className="font-medium text-zinc-900 hover:text-orange-600 dark:text-zinc-100 dark:hover:text-orange-400"
                           >
                             {s.file.name}
                           </Link>
@@ -140,7 +140,7 @@ export function SharedLinksPage() {
                         )}
                       </td>
                       <td className="px-4 py-3 font-mono text-xs text-zinc-500">
-                        {s.token_prefix}••••
+                        {s.token_prefix}â€¢â€¢â€¢â€¢
                       </td>
                       <td className="px-4 py-3">
                         <span

@@ -46,9 +46,9 @@ export function PublicSharePage() {
   }, [token]);
 
   return (
-    <div className="bg-dot-grid flex min-h-screen flex-col items-center justify-center bg-zinc-50 px-4 py-12 dark:bg-zinc-950">
+    <div className="bg-dot-grid flex min-h-screen flex-col items-center justify-center bg-[#F5F4F0] px-4 py-12 dark:bg-[#0D0C0B]">
       <div className="mb-6 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-600 text-white">
           <Cloud className="h-4 w-4" />
         </div>
         <span className="ts-title text-sm text-zinc-900 dark:text-zinc-100">
@@ -59,7 +59,7 @@ export function PublicSharePage() {
       <div className="animate-fade-in w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         {loading ? (
           <div className="flex items-center justify-center gap-2 py-10 text-sm text-zinc-500">
-            <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-orange-600 border-t-transparent" />
             <span>Validating token...</span>
           </div>
         ) : error || !data ? (
@@ -71,7 +71,7 @@ export function PublicSharePage() {
             </p>
             <Link
               to="/auth"
-              className="mt-2 inline-block text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
+              className="mt-2 inline-block text-xs font-medium text-orange-600 hover:underline dark:text-orange-400"
             >
               Sign in to CampusDrive
             </Link>
@@ -79,18 +79,18 @@ export function PublicSharePage() {
         ) : (
           <div className="space-y-5">
             <div className="flex items-start gap-3">
-              <div className="rounded-lg bg-blue-50 p-2.5 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+              <div className="rounded-lg bg-orange-50 p-2.5 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
                 <FileText className="h-6 w-6" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-medium text-blue-600 dark:text-blue-400">
+                <div className="text-xs font-medium text-orange-600 dark:text-orange-400">
                   {data.organizationName}
                 </div>
                 <h1 className="ts-title truncate text-base text-zinc-900 dark:text-zinc-100">
                   {data.file.name}
                 </h1>
                 <div className="tabular-nums mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                  {formatBytes(data.file.size_bytes)} · v{data.file.current_version_number}
+                  {formatBytes(data.file.size_bytes)} Â· v{data.file.current_version_number}
                 </div>
               </div>
             </div>
@@ -110,7 +110,7 @@ export function PublicSharePage() {
               href={data.downloadUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-orange-700"
             >
               <Download className="h-4 w-4" />
               <span>Download file</span>

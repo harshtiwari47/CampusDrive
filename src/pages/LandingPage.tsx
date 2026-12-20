@@ -38,13 +38,13 @@ export function LandingPage() {
   const primaryLabel = session ? 'Open Vault' : 'Get Started';
 
   return (
-    <div className="bg-dot-grid min-h-screen overflow-x-hidden bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="bg-dot-grid min-h-screen overflow-x-hidden bg-[#F5F4F0] text-stone-900 dark:bg-[#0D0C0B] dark:text-stone-100">
       <div className="bg-landing-canvas">
         {/* Top Floating Navigation Bar */}
         <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/80">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
             <Link to="/" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-600 text-white shadow-sm">
                 <Cloud className="h-4 w-4" />
               </div>
               <span className="ts-title text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -60,7 +60,7 @@ export function LandingPage() {
                 href="#top"
                 className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100"
               >
-                <Home className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                <Home className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                 <span>Home</span>
               </a>
               <a
@@ -95,7 +95,7 @@ export function LandingPage() {
 
               <Link
                 to={session ? '/orgs' : '/auth'}
-                className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-zinc-900 via-slate-800 to-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-95 sm:inline-flex dark:from-blue-600 dark:via-blue-600 dark:to-indigo-600"
+                className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-zinc-900 via-slate-800 to-orange-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-95 sm:inline-flex dark:from-orange-600 dark:via-orange-600 dark:to-indigo-600"
               >
                 <span>{session ? 'Open Vault' : 'Login / Register'}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -139,7 +139,7 @@ export function LandingPage() {
                 <Link
                   to={session ? '/orgs' : '/auth'}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white"
+                  className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-orange-600 px-3 py-2 text-xs font-semibold text-white"
                 >
                   <span>{session ? 'Open Workspace' : 'Login / Register'}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -157,7 +157,7 @@ export function LandingPage() {
               <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-zinc-200/90 bg-white/80 py-1 pr-3.5 pl-1.5 shadow-xs backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/75">
                 <div className="flex shrink-0 -space-x-2">
                   {[
-                    { code: 'CS', bg: 'bg-blue-600' },
+                    { code: 'CS', bg: 'bg-orange-600' },
                     { code: 'IT', bg: 'bg-emerald-600' },
                     { code: 'AC', bg: 'bg-amber-600' },
                     { code: 'EC', bg: 'bg-indigo-600' },
@@ -188,7 +188,7 @@ export function LandingPage() {
                 </span>
                 <br />
                 clean and{' '}
-                <span className="font-editorial bg-gradient-to-r from-blue-600 via-rose-500 to-amber-500 bg-clip-text pr-1 text-4xl italic text-transparent sm:text-6xl lg:text-[4rem]">
+                <span className="font-editorial bg-gradient-to-r from-orange-600 via-rose-500 to-amber-500 bg-clip-text pr-1 text-4xl italic text-transparent sm:text-6xl lg:text-[4rem]">
                   organized
                 </span>
                 .
@@ -201,7 +201,7 @@ export function LandingPage() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to={primaryHref}
-                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800 dark:bg-orange-600 dark:hover:bg-orange-700"
                 >
                   <span>{primaryLabel}</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -269,8 +269,8 @@ export function LandingPage() {
                   </div>
                   <div className="mt-2.5 space-y-1.5">
                     {[
-                      { name: 'OS_Unit3_Handout.pdf', meta: 'v2 · 2.4 MB', color: 'text-blue-600' },
-                      { name: 'Lab_Evaluation_Sheet.xlsx', meta: 'v4 · 640 KB', color: 'text-emerald-600' },
+                      { name: 'OS_Unit3_Handout.pdf', meta: 'v2 Â· 2.4 MB', color: 'text-orange-600' },
+                      { name: 'Lab_Evaluation_Sheet.xlsx', meta: 'v4 Â· 640 KB', color: 'text-emerald-600' },
                     ].map((row) => (
                       <div
                         key={row.name}
@@ -302,7 +302,7 @@ export function LandingPage() {
               <div className="rounded-2xl border border-zinc-200/90 bg-white/85 p-5 shadow-xs backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/80">
                 <div className="relative overflow-hidden rounded-xl bg-zinc-950 p-4 text-white">
                   <div className="pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-amber-500/30 blur-2xl" />
-                  <div className="pointer-events-none absolute -bottom-12 -left-8 h-36 w-36 rounded-full bg-blue-600/35 blur-2xl" />
+                  <div className="pointer-events-none absolute -bottom-12 -left-8 h-36 w-36 rounded-full bg-orange-600/35 blur-2xl" />
 
                   <div className="relative space-y-2.5">
                     <div className="flex items-center justify-between rounded-full bg-white/95 py-1 pr-1 pl-3 text-[11px] text-zinc-700 shadow-sm">
@@ -315,12 +315,12 @@ export function LandingPage() {
                     <div className="space-y-1.5 rounded-xl border border-white/15 bg-white/10 p-2.5 backdrop-blur-md">
                       <div className="flex items-center justify-between text-[11px]">
                         <div className="flex items-center gap-2">
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold">
                             AV
                           </span>
                           <div>
                             <div className="font-medium text-white">Ananya Verma</div>
-                            <div className="text-[10px] text-zinc-300">Org Admin · Upload &amp; Share</div>
+                            <div className="text-[10px] text-zinc-300">Org Admin Â· Upload &amp; Share</div>
                           </div>
                         </div>
                         <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200">
@@ -335,7 +335,7 @@ export function LandingPage() {
                           </span>
                           <div>
                             <div className="font-medium text-white">Rohan Gupta</div>
-                            <div className="text-[10px] text-zinc-300">Member · Read &amp; Download</div>
+                            <div className="text-[10px] text-zinc-300">Member Â· Read &amp; Download</div>
                           </div>
                         </div>
                         <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200">
@@ -375,7 +375,7 @@ export function LandingPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">
                 <UploadCloud className="h-3.5 w-3.5" /> Clean workspace experience
               </span>
               <h2 className="ts-title mt-4 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
@@ -383,7 +383,7 @@ export function LandingPage() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Every newly created club vault or subfolder opens with a clear, frosted upload
-                space—guiding coordinators with drag-and-drop uploads, size guardrails, and
+                spaceâ€”guiding coordinators with drag-and-drop uploads, size guardrails, and
                 automatic revision tracking from day one.
               </p>
 
@@ -392,7 +392,7 @@ export function LandingPage() {
                   {
                     icon: History,
                     title: 'Immutable version history',
-                    text: 'Every re-upload increments v1 → v2 without overwriting previous objects in Storage.',
+                    text: 'Every re-upload increments v1 â†’ v2 without overwriting previous objects in Storage.',
                   },
                   {
                     icon: Database,
@@ -406,7 +406,7 @@ export function LandingPage() {
                       key={item.title}
                       className="flex items-start gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/70"
                     >
-                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-2xs dark:bg-zinc-800 dark:text-blue-400">
+                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-orange-600 shadow-2xs dark:bg-zinc-800 dark:text-orange-400">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div>
@@ -424,7 +424,7 @@ export function LandingPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-zinc-50 via-blue-50/30 to-amber-50/30 p-5 sm:p-7 dark:border-zinc-800 dark:from-zinc-950 dark:via-blue-950/20 dark:to-zinc-900">
+              <div className="rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-zinc-50 via-orange-50/30 to-amber-50/30 p-5 sm:p-7 dark:border-zinc-800 dark:from-zinc-950 dark:via-orange-950/20 dark:to-zinc-900">
                 <EmptyStateBox
                   variant="vault"
                   compact
@@ -446,7 +446,7 @@ export function LandingPage() {
       <section id="architecture" className="border-t border-zinc-200/80 py-16 dark:border-zinc-800">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <span className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
+            <span className="text-xs font-semibold tracking-wider text-orange-600 uppercase dark:text-orange-400">
               Stateless Cloud Architecture
             </span>
             <h2 className="ts-title mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
@@ -473,7 +473,7 @@ export function LandingPage() {
                   className="relative flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
                       <Icon className="h-4 w-4" />
                     </div>
                     {i < 4 && (
@@ -528,7 +528,7 @@ export function LandingPage() {
                   key={card.title}
                   className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-900/70"
                 >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
                     <Icon className="h-4 w-4" />
                   </div>
                   <h3 className="ts-title mt-3.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -544,11 +544,11 @@ export function LandingPage() {
 
           <footer className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-200 pt-8 sm:flex-row sm:items-center dark:border-zinc-800">
             <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-600 text-white">
+              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-orange-600 text-white">
                 <Cloud className="h-3.5 w-3.5" />
               </div>
               <span className="font-medium text-zinc-800 dark:text-zinc-200">CampusDrive</span>
-              <span>· ABES Clubs &amp; Departments Cloud Vault</span>
+              <span>Â· ABES Clubs &amp; Departments Cloud Vault</span>
             </div>
 
             <div className="flex items-center gap-4 text-xs font-medium">
@@ -560,7 +560,7 @@ export function LandingPage() {
               </Link>
               <Link
                 to="/auth?mode=register"
-                className="text-blue-600 hover:text-blue-700 dark:text-blue-400"
+                className="text-orange-600 hover:text-orange-700 dark:text-orange-400"
               >
                 Create account
               </Link>

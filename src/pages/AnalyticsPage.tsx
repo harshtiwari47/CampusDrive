@@ -58,7 +58,7 @@ export function AnalyticsPage() {
                 <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                   Total consumed
                 </span>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
                   <Database className="h-4 w-4" />
                 </div>
               </div>
@@ -126,7 +126,7 @@ export function AnalyticsPage() {
                         <div className="tabular-nums flex items-center justify-between gap-3 text-xs">
                           <Link
                             to={`/orgs/${orgId}/files/${file.id}`}
-                            className="truncate font-medium text-zinc-900 hover:text-blue-600 hover:underline dark:text-zinc-100 dark:hover:text-blue-400"
+                            className="truncate font-medium text-zinc-900 hover:text-orange-600 hover:underline dark:text-zinc-100 dark:hover:text-orange-400"
                           >
                             {file.name}
                           </Link>
@@ -136,7 +136,7 @@ export function AnalyticsPage() {
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                           <div
-                            className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
+                            className="h-full rounded-full bg-orange-600 dark:bg-orange-500"
                             style={{ width: `${Math.max(ratio, 2)}%` }}
                           />
                         </div>
