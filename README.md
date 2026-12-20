@@ -51,6 +51,7 @@ Migrations are located in `supabase/migrations/`:
 - `002_rls_policies.sql`: `SECURITY DEFINER` helper functions and strict RLS policies across all 8 tables.
 - `003_storage_and_rpcs.sql`: Private `campusdrive` storage bucket (`50 MB` limit), `storage.objects` tenant isolation policies, and `FOR UPDATE` atomic quota RPCs (`prepare_file_upload`, `prepare_version_upload`, `commit_file_version`, `abort_file_version`, `restore_file_version_record`, `delete_file_with_usage_update`).
 - `004_seed_demo.sql`: Idempotent ABES demo clubs & departments (`CSE Department`, `ABES ACM Student Chapter`, `ABES Robotics & IoT Club`, `Training & Placement Cell`).
+- `005_grants_and_rpc_hardening.sql`: Explicit role grants for `service_role` and `authenticated`, plus `REVOKE EXECUTE` on privileged `SECURITY DEFINER` quota RPCs from `public`/`anon`/`authenticated`.
 
 ## 7. Core Features
 
