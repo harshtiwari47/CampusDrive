@@ -107,9 +107,9 @@ export function BrandSplashLoader({
         </div>
       </div>
 
-      {/* SVG Text Wordmark */}
+      {/* SVG Text Wordmark only (mark is rendered inside orbiting rings above) */}
       <div className="mt-4 flex flex-col items-center gap-3">
-        <BrandLogo size="lg" variant="full" />
+        <BrandLogo size="lg" variant="wordmark" />
 
         {/* Shimmer progress bar */}
         <div className="relative h-1 w-44 overflow-hidden rounded-full bg-stone-900/8 dark:bg-white/10">

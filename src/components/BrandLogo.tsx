@@ -90,7 +90,7 @@ export function BrandMark({ size = 32, className = '' }: BrandMarkProps) {
 }
 
 interface BrandLogoProps {
-  variant?: 'full' | 'mark';
+  variant?: 'full' | 'mark' | 'wordmark';
   size?: 'sm' | 'md' | 'lg';
   tone?: 'auto' | 'light';
   subtitle?: string;
@@ -118,7 +118,7 @@ export function BrandLogo({
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
-      <BrandMark size={markSize} />
+      {variant === 'full' && <BrandMark size={markSize} />}
       <span className="flex flex-col leading-none">
         <svg
           width={wordWidth}
