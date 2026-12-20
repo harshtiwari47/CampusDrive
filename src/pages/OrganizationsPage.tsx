@@ -14,7 +14,7 @@ import {
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
-import { CircularQuotaGauge, formatQuotaPercentage } from '@/components/CircularQuotaGauge';
+import { CircularQuotaGauge } from '@/components/CircularQuotaGauge';
 import { EmptyStateBox } from '@/components/EmptyStateBox';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -161,29 +161,18 @@ export function OrganizationsPage() {
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredOrgs.map((org) => {
-              const remainingBytes = Math.max(0, org.storage_quota_bytes - org.storage_used_bytes);
-              const { exactPct, visualPct } = formatQuotaPercentage(
-                org.storage_used_bytes,
-                org.storage_quota_bytes
-              );
               const suspended = org.status === 'suspended';
-              const barColor =
-                exactPct >= 90
-                  ? 'bg-rose-500'
-                  : exactPct >= 75
-                    ? 'bg-amber-500'
-                    : 'bg-orange-500';
 
               return (
                 <div
                   key={org.id}
-                  className="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-stone-400 hover:shadow-md dark:border-stone-800 dark:bg-[#161412] dark:hover:border-stone-600"
+                  className="org-card-mesh group flex flex-col justify-between rounded-2xl border border-stone-200/90 p-5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-orange-300/90 hover:shadow-md dark:border-stone-800 dark:hover:border-orange-800/70"
                 >
-                  {/* Card Top: Type icon + role pill */}
                   <div>
+                    {/* Top row: Type + Role */}
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 dark:text-stone-400">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-200">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 dark:text-stone-300">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-400">
                           {org.org_type === 'department' ? (
                             <Building2 className="h-3.5 w-3.5" />
                           ) : (
@@ -203,8 +192,8 @@ export function OrganizationsPage() {
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                             org.role === 'org_admin'
-                              ? 'bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300'
-                              : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300'
+                              ? 'bg-orange-100/80 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300'
+                              : 'bg-white/80 text-stone-700 ring-1 ring-stone-200/80 dark:bg-stone-800/80 dark:text-stone-300 dark:ring-stone-700'
                           }`}
                         >
                           {org.role === 'org_admin' ? 'Org Admin' : 'Member'}
@@ -213,72 +202,35 @@ export function OrganizationsPage() {
                     </div>
 
                     {/* Organization Name & Purpose */}
-                    <Link
-                      to={`/orgs/${org.id}/dashboard`}
-                      className="mt-4 block"
-                    >
+                    <Link to={`/orgs/${org.id}/dashboard`} className="mt-4 block">
                       <h2 className="ts-title text-lg font-semibold tracking-tight text-stone-900 transition-colors group-hover:text-orange-700 dark:text-stone-50 dark:group-hover:text-orange-400">
                         {org.name}
                       </h2>
-                      <p className="mt-1 line-clamp-2 min-h-[2.25rem] text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+                      <p className="mt-1 line-clamp-2 min-h-[2.25rem] text-xs leading-relaxed text-stone-600 dark:text-stone-400">
                         {org.description || `Tenant-isolated storage vault for ${org.name}.`}
                       </p>
                     </Link>
 
-                    {/* Purpose-Built Dark Obsidian Quota Instrument Widget (Solid base, clean contrast, real data) */}
-                    <div
-                      style={{
-                        backgroundColor: '#161412',
-                        backgroundImage:
-                          'radial-gradient(circle at 95% 0%, rgba(234, 88, 12, 0.22) 0%, transparent 55%)',
-                      }}
-                      className="mt-4 rounded-xl border border-stone-900/10 p-3.5 text-white dark:border-stone-800"
-                    >
-                      <div className="flex items-center gap-3.5">
-                        <CircularQuotaGauge
-                          usedBytes={org.storage_used_bytes}
-                          quotaBytes={org.storage_quota_bytes}
-                        />
-                        <div className="tabular-nums min-w-0 flex-1 space-y-1">
-                          <div className="flex items-baseline justify-between gap-2 text-xs">
-                            <span className="text-stone-400">Used</span>
-                            <span className="font-mono font-medium text-white">
-                              {formatBytes(org.storage_used_bytes)}
-                            </span>
-                          </div>
-                          <div className="flex items-baseline justify-between gap-2 text-xs">
-                            <span className="text-stone-400">Quota</span>
-                            <span className="font-mono text-stone-200">
-                              {formatBytes(org.storage_quota_bytes)}
-                            </span>
-                          </div>
-                          <div className="flex items-baseline justify-between gap-2 text-xs">
-                            <span className="text-stone-400">Free</span>
-                            <span className="font-mono text-emerald-400">
-                              {formatBytes(remainingBytes)}
-                            </span>
-                          </div>
+                    {/* Clean Minimal Storage Summary (No nested dark box, no redundant lines) */}
+                    <div className="mt-5 flex items-center gap-3.5 border-t border-stone-200/70 pt-4 dark:border-stone-800/80">
+                      <CircularQuotaGauge
+                        usedBytes={org.storage_used_bytes}
+                        quotaBytes={org.storage_quota_bytes}
+                        size="sm"
+                      />
+                      <div className="tabular-nums min-w-0">
+                        <div className="text-xs font-semibold text-stone-900 dark:text-stone-100">
+                          {formatBytes(org.storage_used_bytes)} used
                         </div>
-                      </div>
-
-                      {/* Real Animated Quota Bar */}
-                      <div className="mt-3 space-y-1">
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/12">
-                          <div
-                            className={`h-full rounded-full transition-[width] duration-700 ease-out ${barColor}`}
-                            style={{ width: `${visualPct}%` }}
-                          />
-                        </div>
-                        <div className="tabular-nums flex justify-between text-[10px] text-stone-400">
-                          <span>0%</span>
-                          <span>Allocated ceiling</span>
+                        <div className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                          of {formatBytes(org.storage_quota_bytes)} quota
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Card Footer: Direct Workspace Navigation */}
-                  <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3.5 text-xs dark:border-stone-800">
+                  {/* Card Footer */}
+                  <div className="mt-4 flex items-center justify-between border-t border-stone-200/70 pt-3.5 text-xs dark:border-stone-800/80">
                     <Link
                       to={`/orgs/${org.id}/files`}
                       className="inline-flex items-center gap-1.5 font-medium text-stone-600 transition-colors hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"

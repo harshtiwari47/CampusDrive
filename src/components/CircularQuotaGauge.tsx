@@ -21,7 +21,6 @@ export function formatQuotaPercentage(usedBytes: number, quotaBytes: number): {
       : exactPct < 10
         ? `${exactPct.toFixed(1)}%`
         : `${Math.round(exactPct)}%`;
-  // Ensure tiny non-zero usage (e.g. 358 KB of 2 GB) displays a visible sliver cleanly distinct from 0%
   const visualPct = Math.max(2, exactPct);
   return { exactPct, label, visualPct };
 }
@@ -47,19 +46,19 @@ export function CircularQuotaGauge({
   }, [visualPct]);
 
   const isLarge = size === 'lg';
-  const viewSize = isLarge ? 104 : 68;
-  const strokeWidth = isLarge ? 8 : 6;
+  const viewSize = isLarge ? 100 : 54;
+  const strokeWidth = isLarge ? 8 : 5;
   const radius = (viewSize - strokeWidth) / 2 - 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (animatedPct / 100) * circumference;
 
   const arcColor =
-    exactPct >= 90 ? '#f43f5e' : exactPct >= 75 ? '#f59e0b' : '#ea580c';
+    exactPct >= 90 ? '#e11d48' : exactPct >= 75 ? '#d97706' : '#ea580c';
 
   return (
     <div
       className={`relative flex shrink-0 items-center justify-center ${
-        isLarge ? 'h-26 w-26' : 'h-[68px] w-[68px]'
+        isLarge ? 'h-[100px] w-[100px]' : 'h-[54px] w-[54px]'
       }`}
     >
       <svg
@@ -69,14 +68,14 @@ export function CircularQuotaGauge({
         className="-rotate-90"
         aria-label={`Storage usage ${label}`}
       >
-        {/* Background track */}
+        {/* Adaptive track for light mesh and dark mesh */}
         <circle
           cx={viewSize / 2}
           cy={viewSize / 2}
           r={radius}
           fill="none"
-          stroke="rgba(255,255,255,0.14)"
           strokeWidth={strokeWidth}
+          className="stroke-stone-900/10 dark:stroke-white/15"
         />
         {/* Animated progress arc */}
         <circle
@@ -95,14 +94,16 @@ export function CircularQuotaGauge({
 
       <div className="tabular-nums absolute text-center">
         <span
-          className={`block font-semibold tracking-tight text-white ${
-            isLarge ? 'text-xl' : 'text-[11px]'
+          className={`block font-semibold tracking-tight text-stone-900 dark:text-white ${
+            isLarge ? 'text-xl' : 'text-[10px]'
           }`}
         >
           {label}
         </span>
         {isLarge && (
-          <span className="block text-[10px] font-medium text-stone-400">used</span>
+          <span className="block text-[10px] font-medium text-stone-500 dark:text-stone-400">
+            used
+          </span>
         )}
       </div>
     </div>

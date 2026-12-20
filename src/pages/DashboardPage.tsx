@@ -124,34 +124,27 @@ export function DashboardPage() {
             </div>
           )}
 
-          {/* Asymmetric Editorial Grid: Hero Dark Quota Instrument Card + Light Surface Ledger */}
+          {/* Asymmetric Editorial Grid: Mesh Quota Card + Surface Ledger */}
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Hero Dark Atmospheric Capacity Card (Solid obsidian base, crisp border, live circular gauge) */}
-            <div
-              style={{
-                backgroundColor: '#161412',
-                backgroundImage:
-                  usage.usage_percentage >= 90
-                    ? 'radial-gradient(circle at 90% 5%, rgba(225, 29, 72, 0.28) 0%, transparent 60%)'
-                    : 'radial-gradient(circle at 90% 5%, rgba(234, 88, 12, 0.24) 0%, transparent 60%)',
-              }}
-              className="flex flex-col justify-between rounded-2xl border border-stone-900/15 p-6 text-white lg:col-span-5 dark:border-stone-800"
-            >
+            {/* Storage Quota Card (Light white-orange mesh in light mode; obsidian-copper mesh in dark mode) */}
+            <div className="org-card-mesh flex flex-col justify-between rounded-2xl border border-stone-200/90 p-6 lg:col-span-5 dark:border-stone-800">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100/80 text-orange-700 dark:bg-orange-950/60 dark:text-orange-400">
                     <HardDrive className="h-4 w-4" />
                   </div>
-                  <span className="text-xs font-medium text-stone-200">Storage Quota</span>
+                  <span className="text-xs font-medium text-stone-700 dark:text-stone-200">
+                    Storage Quota
+                  </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-stone-200">
+                  <span className="rounded-full border border-stone-200 bg-white/80 px-3 py-1 text-[11px] font-medium text-stone-700 dark:border-stone-700 dark:bg-stone-800/80 dark:text-stone-200">
                     {usage.quota_gb} GB Ceiling
                   </span>
                   <Link
                     to={`/orgs/${usage.organization_id}/analytics`}
                     aria-label="Open analytics"
-                    className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 text-stone-200 transition-colors hover:border-white/35 hover:bg-white/15"
+                    className="flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-white/80 text-stone-700 transition-colors hover:border-orange-300 hover:text-orange-700 dark:border-stone-700 dark:bg-stone-800/80 dark:text-stone-200 dark:hover:border-orange-600"
                   >
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
@@ -166,36 +159,36 @@ export function DashboardPage() {
                 />
                 <div className="tabular-nums min-w-0 flex-1 space-y-1.5 text-xs">
                   <div>
-                    <div className="text-stone-400">Consumed storage</div>
-                    <div className="mt-0.5 font-mono text-base font-semibold text-white">
+                    <div className="text-stone-500 dark:text-stone-400">Consumed storage</div>
+                    <div className="mt-0.5 font-mono text-base font-semibold text-stone-900 dark:text-white">
                       {formatBytes(usage.storage_used_bytes)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-stone-400">Remaining headroom</div>
-                    <div className="mt-0.5 font-mono text-sm font-medium text-emerald-400">
+                    <div className="text-stone-500 dark:text-stone-400">Remaining headroom</div>
+                    <div className="mt-0.5 font-mono text-sm font-medium text-emerald-700 dark:text-emerald-400">
                       {formatBytes(usage.storage_remaining_bytes)}
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-3 border-t border-white/10 pt-4">
-                <div className="tabular-nums flex items-center justify-between text-[11px] text-stone-400">
+              <div className="space-y-3 border-t border-stone-200/70 pt-4 dark:border-stone-800">
+                <div className="tabular-nums flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400">
                   <span>0%</span>
                   <span>
                     {usage.used_mb} MB of {usage.quota_mb} MB ({quotaVisual?.label})
                   </span>
                   <span>100%</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-white/12">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-stone-200/80 dark:bg-white/12">
                   <div
                     className={`h-full rounded-full transition-[width] duration-700 ease-out ${
                       usage.usage_percentage >= 90
                         ? 'bg-rose-500'
                         : usage.usage_percentage >= 75
                           ? 'bg-amber-500'
-                          : 'bg-orange-500'
+                          : 'bg-orange-600 dark:bg-orange-500'
                     }`}
                     style={{ width: `${quotaVisual?.visualPct ?? 0}%` }}
                   />
