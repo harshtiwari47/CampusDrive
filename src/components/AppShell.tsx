@@ -4,7 +4,6 @@ import {
   Building2,
   ChevronDown,
   ChevronsUpDown,
-  Cloud,
   FolderOpen,
   LayoutDashboard,
   Link2,
@@ -20,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
+import { BrandLogo } from '@/components/BrandLogo';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
 
@@ -99,22 +99,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className={`flex items-center ${compact ? 'justify-center' : 'justify-between px-1.5'}`}>
             <Link
               to="/"
-              title="CampusDrive Home"
-              className="flex items-center gap-2.5"
+              title="Campus Drive Home"
+              className="flex items-center"
             >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-stone-900 text-white shadow-xs dark:bg-orange-600">
-                <Cloud className="h-4 w-4" />
-              </div>
-              {!compact && (
-                <div className="min-w-0">
-                  <span className="ts-title block text-sm text-stone-900 dark:text-stone-100">
-                    CampusDrive
-                  </span>
-                  <span className="block text-[10px] font-medium text-stone-400">
-                    ABES Vault
-                  </span>
-                </div>
-              )}
+              <BrandLogo
+                variant={compact ? 'mark' : 'full'}
+                size="sm"
+                subtitle={compact ? undefined : 'ABES Vault'}
+              />
             </Link>
 
             {isMobile ? (

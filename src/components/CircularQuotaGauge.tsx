@@ -59,8 +59,8 @@ export function CircularQuotaGauge({
   const tipX = cx + radius * Math.cos(angleRad);
   const tipY = cx + radius * Math.sin(angleRad);
 
-  const gradStart = exactPct >= 90 ? '#fb7185' : exactPct >= 75 ? '#fbbf24' : '#fb923c';
-  const gradEnd = exactPct >= 90 ? '#e11d48' : exactPct >= 75 ? '#d97706' : '#ea580c';
+  const gradStart = exactPct >= 90 ? '#fb7185' : exactPct >= 75 ? '#fbbf24' : '#34d399';
+  const gradEnd = exactPct >= 90 ? '#e11d48' : exactPct >= 75 ? '#d97706' : '#f97316';
 
   const tickCount = isLarge ? 24 : 16;
 

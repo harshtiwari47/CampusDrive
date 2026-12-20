@@ -25,6 +25,8 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { VaultConstellationSvg } from '@/components/BrandAssets';
+import { BrandLogo } from '@/components/BrandLogo';
 import { EmptyStateBox } from '@/components/EmptyStateBox';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -43,13 +45,8 @@ export function LandingPage() {
         {/* Top Floating Navigation Bar */}
         <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/80">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-600 text-white shadow-sm">
-                <Cloud className="h-4 w-4" />
-              </div>
-              <span className="ts-title text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                CampusDrive
-              </span>
+            <Link to="/" className="flex items-center">
+              <BrandLogo variant="full" size="sm" />
             </Link>
 
             <nav
@@ -95,7 +92,7 @@ export function LandingPage() {
 
               <Link
                 to={session ? '/orgs' : '/auth'}
-                className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-zinc-900 via-slate-800 to-orange-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-95 sm:inline-flex dark:from-orange-600 dark:via-orange-600 dark:to-indigo-600"
+                className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-800 via-stone-900 to-orange-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-95 sm:inline-flex dark:from-emerald-600 dark:via-orange-600 dark:to-amber-600"
               >
                 <span>{session ? 'Open Vault' : 'Login / Register'}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -188,7 +185,7 @@ export function LandingPage() {
                 </span>
                 <br />
                 clean and{' '}
-                <span className="font-editorial bg-gradient-to-r from-orange-600 via-rose-500 to-amber-500 bg-clip-text pr-1 text-4xl italic text-transparent sm:text-6xl lg:text-[4rem]">
+                <span className="font-editorial bg-gradient-to-r from-emerald-600 via-amber-500 to-orange-500 bg-clip-text pr-1 text-4xl italic text-transparent sm:text-6xl lg:text-[4rem]">
                   organized
                 </span>
                 .
@@ -445,17 +442,22 @@ export function LandingPage() {
       {/* Architecture Pipeline Section */}
       <section id="architecture" className="border-t border-zinc-200/80 py-16 dark:border-zinc-800">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold tracking-wider text-orange-600 uppercase dark:text-orange-400">
-              Stateless Cloud Architecture
-            </span>
-            <h2 className="ts-title mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
-              Multi-tenant isolation from browser to object bucket.
-            </h2>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-              Zero server memory state. Every HTTP request carries a verified JWT through REST
-              endpoints into PostgreSQL RLS and private Supabase Storage.
-            </p>
+          <div className="grid items-end gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-emerald-400">
+                Stateless Cloud Architecture
+              </span>
+              <h2 className="ts-title mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+                Multi-tenant isolation from browser to object bucket.
+              </h2>
+              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                Zero server memory state. Every HTTP request carries a verified JWT through REST
+                endpoints into PostgreSQL RLS and private Supabase Storage.
+              </p>
+            </div>
+            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
+              <VaultConstellationSvg className="w-72 opacity-90" />
+            </div>
           </div>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -543,11 +545,8 @@ export function LandingPage() {
           </div>
 
           <footer className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-200 pt-8 sm:flex-row sm:items-center dark:border-zinc-800">
-            <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-orange-600 text-white">
-                <Cloud className="h-3.5 w-3.5" />
-              </div>
-              <span className="font-medium text-zinc-800 dark:text-zinc-200">CampusDrive</span>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+              <BrandLogo variant="full" size="sm" />
               <span>· ABES Clubs &amp; Departments Cloud Vault</span>
             </div>
 

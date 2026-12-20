@@ -141,7 +141,7 @@ function GlassEmptyVaultArtwork({ variant }: { variant: EmptyVariant }) {
   /* Default: Translucent frosted isometric empty vault box with lifting floating file cards */
   return (
     <div className="relative mx-auto flex h-32 w-48 items-center justify-center">
-      <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-orange-500/20 via-sky-400/15 to-amber-400/15 blur-xl dark:from-orange-500/25 dark:via-indigo-500/15" />
+      <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-emerald-300/28 via-white/30 to-orange-300/25 blur-xl dark:from-emerald-500/20 dark:via-stone-800/15 dark:to-orange-500/20" />
       <svg
         viewBox="0 0 200 132"
         fill="none"

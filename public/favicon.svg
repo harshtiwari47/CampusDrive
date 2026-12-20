@@ -1,4 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#18181B"/>
-  <path d="M9.5 21.5H22.25C24.3211 21.5 26 19.8211 26 17.75C26 15.8473 24.5829 14.2747 22.7437 14.0341C22.1715 11.1636 19.6386 9 16.6 9C13.1206 9 10.3 11.8206 10.3 15.3C10.3 15.4905 10.3084 15.679 10.3249 15.8651C8.44517 16.2156 7 17.8648 7 19.85C7 20.7613 7.73873 21.5 8.65 21.5H9.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="cd-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14231D" />
+      <stop offset="100%" stop-color="#1D1916" />
+    </linearGradient>
+    <linearGradient id="cd-mint" x1="8" y1="10" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#86EFAC" />
+      <stop offset="100%" stop-color="#22C55E" />
+    </linearGradient>
+    <linearGradient id="cd-orange" x1="16" y1="12" x2="32" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#cd-bg)" />
+  <path d="M11 22.5L20 17.5L29 22.5L20 27.5L11 22.5Z" fill="url(#cd-mint)" fill-opacity="0.38" stroke="url(#cd-mint)" stroke-width="1.4" stroke-linejoin="round" />
+  <path d="M11 17.5L20 12.5L29 17.5L20 22.5L11 17.5Z" fill="url(#cd-orange)" fill-opacity="0.92" />
+  <path d="M15.5 26.2L20 28.7L29 23.7" stroke="#86EFAC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

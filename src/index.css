@@ -87,6 +87,33 @@
   }
 }
 
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes shimmerTrack {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
 .animate-fade-in {
   animation: fadeSlideIn 200ms var(--ease-out) both;
 }
@@ -103,11 +130,26 @@
   animation: floatGentle 4.5s ease-in-out infinite;
 }
 
+.animate-orbit-slow {
+  animation: orbitSlow 14s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 9s linear infinite;
+}
+
+.animate-shimmer-track {
+  animation: shimmerTrack 1.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .animate-modal-in,
   .animate-toast-in,
-  .animate-float-gentle {
+  .animate-float-gentle,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-shimmer-track {
     animation: none !important;
   }
   button:not(:disabled):active {
@@ -116,38 +158,39 @@
 }
 
 .bg-dot-grid {
-  background-image: radial-gradient(rgba(113, 113, 122, 0.18) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(113, 113, 122, 0.16) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 .bg-landing-canvas {
   background-image:
-    radial-gradient(at 15% 15%, rgba(234, 88, 12, 0.10) 0px, transparent 48%),
-    radial-gradient(at 88% 12%, rgba(249, 115, 22, 0.12) 0px, transparent 42%),
-    radial-gradient(at 80% 82%, rgba(245, 158, 11, 0.08) 0px, transparent 50%);
+    radial-gradient(at 12% 14%, rgba(187, 247, 208, 0.42) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(254, 215, 170, 0.36) 0px, transparent 44%),
+    radial-gradient(at 78% 84%, rgba(220, 252, 231, 0.35) 0px, transparent 50%);
 }
 
 .dark .bg-landing-canvas {
   background-image:
-    radial-gradient(at 15% 15%, rgba(234, 88, 12, 0.18) 0px, transparent 48%),
-    radial-gradient(at 88% 12%, rgba(249, 115, 22, 0.12) 0px, transparent 42%),
-    radial-gradient(at 80% 82%, rgba(245, 158, 11, 0.10) 0px, transparent 50%);
+    radial-gradient(at 12% 14%, rgba(16, 185, 129, 0.16) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(234, 88, 12, 0.16) 0px, transparent 44%),
+    radial-gradient(at 78% 84%, rgba(20, 83, 45, 0.18) 0px, transparent 50%);
 }
 
 .org-card-mesh {
   background-color: #ffffff;
   background-image:
-    radial-gradient(at 94% 6%, rgba(251, 146, 60, 0.20) 0px, transparent 48%),
-    radial-gradient(at 8% 92%, rgba(253, 186, 116, 0.14) 0px, transparent 44%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 249, 245, 0.72) 100%);
+    radial-gradient(at 6% 6%, rgba(187, 247, 208, 0.36) 0px, transparent 52%),
+    radial-gradient(at 94% 10%, rgba(254, 215, 170, 0.34) 0px, transparent 50%),
+    radial-gradient(at 82% 94%, rgba(220, 252, 231, 0.28) 0px, transparent 52%),
+    linear-gradient(135deg, rgba(248, 253, 249, 0.85) 0%, rgba(255, 255, 255, 0.92) 52%, rgba(255, 249, 242, 0.88) 100%);
 }
 
 .dark .org-card-mesh {
-  background-color: #161412;
+  background-color: #141715;
   background-image:
-    radial-gradient(at 94% 6%, rgba(234, 88, 12, 0.22) 0px, transparent 48%),
-    radial-gradient(at 8% 92%, rgba(180, 83, 9, 0.12) 0px, transparent 44%),
-    linear-gradient(180deg, rgba(28, 25, 23, 0.92) 0%, rgba(20, 18, 16, 0.96) 100%);
+    radial-gradient(at 8% 8%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
+    radial-gradient(at 94% 12%, rgba(234, 88, 12, 0.18) 0px, transparent 50%),
+    linear-gradient(135deg, rgba(18, 24, 20, 0.94) 0%, rgba(22, 20, 18, 0.96) 100%);
 }
 
 ::-webkit-scrollbar {

@@ -1,6 +1,8 @@
-import { AlertCircle, ArrowLeft, Cloud, HardDrive, History, Lock, Mail, Moon, ShieldCheck, Sun, User } from 'lucide-react';
+import { AlertCircle, ArrowLeft, HardDrive, History, Lock, Mail, Moon, ShieldCheck, Sun, User } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { VaultConstellationSvg } from '@/components/BrandAssets';
+import { BrandLogo } from '@/components/BrandLogo';
 import { useFeedback } from '@/components/ToastAndConfirm';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -74,15 +76,7 @@ export function AuthPage() {
       <div className="animate-fade-in mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm lg:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900">
         {/* Left Architectural Showcase */}
         <div className="hidden flex-col justify-between border-r border-zinc-200 bg-zinc-900 p-8 text-zinc-100 lg:flex dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-600 text-white">
-              <Cloud className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="ts-title text-base text-white">CampusDrive</div>
-              <div className="text-xs text-zinc-400">ABES Multi-Tenant Cloud Vault</div>
-            </div>
-          </div>
+          <BrandLogo variant="full" size="md" tone="light" subtitle="ABES Multi-Tenant Cloud Vault" />
 
           <div className="space-y-6">
             <h2 className="ts-title text-2xl leading-snug text-white">
@@ -127,17 +121,14 @@ export function AuthPage() {
             </div>
           </div>
 
-          <div />
+          <VaultConstellationSvg className="w-full opacity-90" />
         </div>
 
         {/* Right Auth Form */}
         <div className="p-6 sm:p-8">
           <div className="mb-6 flex items-center justify-between">
-            <div className="flex items-center gap-2 lg:hidden">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-600 text-white">
-                <Cloud className="h-4 w-4" />
-              </div>
-              <span className="ts-title text-sm">CampusDrive</span>
+            <div className="lg:hidden">
+              <BrandLogo variant="full" size="sm" />
             </div>
             <Link
               to="/"

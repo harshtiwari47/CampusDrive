@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
+import { BrandSplashLoader } from '@/components/BrandAssets';
 import { useAuth } from '@/contexts/AuthContext';
 
 export function ProtectedRoute({
@@ -17,14 +18,7 @@ export function ProtectedRoute({
   }
 
   if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
-        <div className="flex items-center gap-3 text-sm text-slate-500">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-orange-700 border-t-transparent" />
-          <span>Verifying session...</span>
-        </div>
-      </div>
-    );
+    return <BrandSplashLoader label="Verifying your session..." />;
   }
 
   if (!session) {

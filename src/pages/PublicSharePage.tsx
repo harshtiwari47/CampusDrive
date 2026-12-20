@@ -1,7 +1,9 @@
 import { formatBytes } from '@shared/validation';
-import { AlertTriangle, Cloud, Download, FileText, Lock, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, Download, FileText, Lock, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { CloudSyncSpinner } from '@/components/BrandAssets';
+import { BrandLogo } from '@/components/BrandLogo';
 import { api } from '@/lib/api';
 
 interface ResolvedShare {
@@ -48,18 +50,13 @@ export function PublicSharePage() {
   return (
     <div className="bg-dot-grid flex min-h-screen flex-col items-center justify-center bg-[#F5F4F0] px-4 py-12 dark:bg-[#0D0C0B]">
       <div className="mb-6 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-600 text-white">
-          <Cloud className="h-4 w-4" />
-        </div>
-        <span className="ts-title text-sm text-zinc-900 dark:text-zinc-100">
-          CampusDrive Secure Share
-        </span>
+        <BrandLogo variant="full" size="sm" subtitle="Secure Share" />
       </div>
 
       <div className="animate-fade-in w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         {loading ? (
-          <div className="flex items-center justify-center gap-2 py-10 text-sm text-zinc-500">
-            <div className="h-4 w-4 animate-spin rounded-full border-2 border-orange-600 border-t-transparent" />
+          <div className="flex items-center justify-center gap-2.5 py-10 text-sm text-zinc-500">
+            <CloudSyncSpinner size={18} />
             <span>Validating token...</span>
           </div>
         ) : error || !data ? (
