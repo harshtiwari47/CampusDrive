@@ -77,7 +77,7 @@ export function OrganizationsPage() {
                 <Link
                   key={org.id}
                   to={`/orgs/${org.id}/dashboard`}
-                  className="group flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-blue-500"
+                  className="group flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-blue-500"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
